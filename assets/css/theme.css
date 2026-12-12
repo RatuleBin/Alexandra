@@ -845,3 +845,141 @@ button { cursor: pointer; }
   .healing-testimonial-card { padding: 27px; }
   .healing-testimonial-label, .healing-testimonial-author { font-size: 11px; }
 }
+
+/* ===== AMERICAN REIKI ACADEMY / REIKI PAGE ===== */
+.reiki-hero .page-hero-content { flex-basis: 53%; width: 53%; }
+.reiki-hero .page-hero-image { flex-basis: 47%; width: 47%; overflow: visible; }
+.reiki-hero .page-hero-image::after { opacity: .5; }
+.reiki-hero .eyebrow { margin-bottom: 30px; }
+.reiki-hero .eyebrow-text { color: #9572B0; }
+.reiki-hero .page-hero-title { max-width: 650px; }
+.reiki-hero-subtitle { max-width: 640px; margin: 25px 0 18px; color: #493B53; font-family: 'Newsreader', serif; font-size: 36px; font-weight: 400; line-height: 1.12em; }
+.reiki-hero .page-hero-lead { max-width: 610px; margin: 0 0 30px; }
+.reiki-hero .page-hero-lead p { margin: 0; }
+.reiki-hero .page-hero-lead strong { font-weight: 700; }
+.reiki-badge { position: absolute; bottom: 70px; left: -60px; z-index: 3; display: flex; width: 150px; max-width: 150px; align-items: center; justify-content: center; padding: 55px 4px 55px 5px; border-radius: 50%; background: #B9A7D9; color: #493B53; text-align: center; }
+.reiki-badge p { margin: 0; color: inherit; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; line-height: 1.3em; letter-spacing: .8px; text-transform: uppercase; }
+
+.reiki-about { display: flex; align-items: flex-start; gap: 150px; padding: 120px 115px; background: #F5F0FA; }
+.reiki-about-heading { flex: 0 1 45%; width: 45%; min-width: 0; }
+.reiki-about-copy { display: flex; flex: 0 1 55%; width: 55%; min-width: 0; flex-direction: column; }
+.reiki-about .section-eyebrow { margin-bottom: 30px; }
+.reiki-about-heading .section-heading { margin: 0 0 40px; }
+.reiki-about-image { width: 100%; height: auto; aspect-ratio: 1024 / 779; border-radius: 25% 25% 0 0; }
+.reiki-about-copy .body-text { margin: 0 0 .9rem; }
+.reiki-about-copy .section-heading { margin: 20px 0; }
+.reiki-about-note { padding: 20px; border-left: 3px solid #B9A7D9; }
+
+.reiki-training { padding: 115px 101px 125px; background: #30263D; }
+.reiki-training-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding-bottom: 70px; border-bottom: 1px solid #FFFFFF2E; }
+.reiki-training-heading { flex: 0 1 50%; width: 50%; min-width: 0; }
+.reiki-training .section-eyebrow { margin-bottom: 20px; }
+.reiki-training .section-eyebrow .line { background: #FFFFFFAD; }
+.reiki-training .section-eyebrow .text { color: #FFFFFFAD; }
+.reiki-training .section-heading { margin: 0; color: #fff; }
+.reiki-training-intro { width: 390px; max-width: 390px; margin: 0; color: rgba(255,255,255,.62); font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 26px; }
+.reiki-level { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; padding: 65px 0; border-bottom: 1px solid #FFFFFF2E; }
+.reiki-level-intro { flex: 0 1 46%; width: 46%; min-width: 0; }
+.reiki-level-intro h3 { margin: 0; color: #fff; font-family: 'Newsreader', serif; font-size: 36px; font-weight: 400; line-height: 1.12em; }
+.reiki-level-intro p { margin: 0; color: rgba(255,255,255,.61); font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.7em; }
+.reiki-level-list { flex: 0 1 25%; width: 25%; min-width: 0; }
+.reiki-level-list h4 { margin: 0 0 22px; color: #B9A7D9; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; line-height: 16px; letter-spacing: 2px; text-transform: capitalize; }
+.reiki-level-list ul { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.reiki-level-list li { position: relative; padding-left: 12.5px; color: #FFFFFFC2; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; line-height: 20px; }
+.reiki-level-list li::before { position: absolute; top: 6px; left: 0; width: 6px; height: 6px; border-radius: 50%; background: #9572B0; content: ''; }
+.reiki-level-list-continuation { padding-top: 38px; }
+
+.reiki-options { padding: 115px 101px 125px; background: #F5F0FA; }
+.reiki-options > .section-heading { margin: 0; text-align: center; }
+.reiki-options-note { margin: 20px 0; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 26px; text-align: center; }
+.reiki-options-grid { display: flex; margin-bottom: 60px; border-top: 1px solid rgba(149,114,176,.2); border-left: 1px solid rgba(149,114,176,.2); }
+.reiki-option { display: flex; flex: 0 1 50%; width: 50%; min-width: 0; min-height: 470px; flex-direction: column; justify-content: space-between; padding: 38px 170px 38px 38px; border-right: 1px solid rgba(149,114,176,.2); border-bottom: 1px solid rgba(149,114,176,.2); background: #fff; }
+.reiki-option-label { margin: 0 0 30px; color: #9572B0; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; line-height: 16px; letter-spacing: 2px; text-transform: capitalize; }
+.reiki-option h3 { margin: 0 0 10px; color: #493B53; font-family: 'Newsreader', serif; font-size: 55px; font-weight: 400; line-height: 60px; }
+.reiki-option:nth-child(2) h3 { margin-bottom: 16px; }
+.reiki-option-level { margin: 0 0 30px; color: #9572B0; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; line-height: 16px; letter-spacing: 2px; text-transform: capitalize; }
+.reiki-option-copy { color: #696852; font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 26px; }
+.reiki-option-copy p { margin: 0 0 .9rem; }
+.reiki-option-action { margin-top: 0; }
+
+.reiki-circles { display: flex; align-items: flex-start; gap: 86px; padding: 120px 115px; background: #EEE8F8; }
+.reiki-circles-heading { flex: 0 1 31.5%; width: 31.5%; min-width: 0; }
+.reiki-circles-heading .section-eyebrow { margin-bottom: 30px; }
+.reiki-circles-heading .section-heading { max-width: 650px; margin: 0; }
+.reiki-circles-copy { flex: 0 1 47.5%; width: 47.5%; min-width: 0; }
+.reiki-circles-copy .body-text { margin: 0; }
+.reiki-circles-copy .body-text p { margin: 0; }
+.reiki-circles-action { margin-top: 38px; }
+.reiki-circles .btn-pill:hover { background: #554361; }
+
+.reiki-testimonials { padding: 115px 101px 125px; background: #F5F0FA; }
+.reiki-testimonials-label { padding-bottom: 17px; border-bottom: 1px solid rgba(149,114,176,.2); color: #696852; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; line-height: 16px; letter-spacing: 2px; text-transform: capitalize; }
+.reiki-testimonials > .section-heading { max-width: 700px; margin: 56px 0 65px; }
+.reiki-testimonials-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #F5F0FA; }
+.reiki-testimonial { display: flex; min-width: 0; min-height: 300px; flex-direction: column; justify-content: space-between; padding: 38px; border-right: 1px solid rgba(149,114,176,.2); border-bottom: 1px solid rgba(149,114,176,.2); background: #fff; }
+.reiki-testimonial blockquote { margin: 32px 0; color: #493B53; font-family: 'Newsreader', serif; font-size: 20px; font-weight: 400; line-height: 1.52em; }
+.reiki-testimonial blockquote p { margin: 0; }
+.reiki-testimonial figcaption { margin: 0; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 14px; font-style: normal; font-weight: 600; line-height: 16px; letter-spacing: 2px; text-transform: capitalize; }
+.reiki-dedication { padding: 20px 100px 100px; background: #F5F0FA; }
+.reiki-dedication p { margin: 0; padding: 20px; border-left: 2px solid #9572B0; background: #fff; color: #493B53; font-family: 'Newsreader', serif; font-size: 19px; font-weight: 400; line-height: 1.55em; }
+.reiki-disclaimer { display: flex; align-items: center; justify-content: center; gap: 144px; padding: 60px 50px; border-bottom: 2px solid #fff; background: #30263D; }
+.reiki-disclaimer-heading { flex: 0 1 30%; width: 30%; min-width: 0; }
+.reiki-disclaimer-heading h2 { margin: 0 0 10px; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; line-height: 16px; letter-spacing: 2px; text-align: right; text-transform: capitalize; }
+.reiki-disclaimer-copy { flex: 0 1 70%; width: 70%; min-width: 0; }
+.reiki-disclaimer-copy p { margin: 0; color: rgba(255,255,255,.61); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; line-height: 1.7em; }
+
+@media (max-width: 1024px) {
+  .reiki-hero { min-height: 0; flex-direction: column; }
+  .reiki-hero .page-hero-content, .reiki-hero .page-hero-image { flex: none; width: 100%; }
+  .reiki-hero .page-hero-content { padding: 85px 40px 70px; }
+  .reiki-hero .page-hero-image { min-height: 520px; }
+  .reiki-hero .page-hero-title { font-size: 62px; letter-spacing: -2.8px; }
+  .reiki-hero-subtitle { font-size: 32px; }
+  .reiki-badge { bottom: -55px; }
+  .reiki-about { flex-direction: column; gap: 35px; padding: 100px 40px; }
+  .reiki-about-heading, .reiki-about-copy { flex: none; width: 100%; }
+  .reiki-about-note { padding: 38px; }
+  .reiki-training, .reiki-options, .reiki-testimonials { padding: 100px 40px; }
+  .reiki-level-intro h3 { font-size: 32px; }
+  .reiki-level-intro p { max-width: 760px; }
+  .reiki-options-grid { flex-direction: column; }
+  .reiki-option { flex: none; width: 100%; min-height: 0; padding: 38px; }
+  .reiki-circles { flex-direction: column; gap: 35px; padding: 100px 40px; }
+  .reiki-circles-heading, .reiki-circles-copy { flex: none; width: 100%; }
+  .reiki-testimonial { min-height: 0; }
+  .reiki-dedication { padding: 38px; }
+  .reiki-disclaimer { flex-direction: column; gap: 45px; padding: 100px 40px; }
+  .reiki-disclaimer-heading, .reiki-disclaimer-copy { flex: none; width: 100%; }
+}
+@media (max-width: 767px) {
+  .reiki-hero .page-hero-content { padding: 85px 24px 70px; }
+  .reiki-hero .page-hero-image { min-height: 480px; }
+  .reiki-hero .page-hero-title { font-size: 55px; letter-spacing: -2.5px; }
+  .reiki-hero .eyebrow-text { font-size: 11px; }
+  .reiki-hero-subtitle { font-size: 29px; }
+  .reiki-hero .page-hero-lead { margin-top: 30px; }
+  .reiki-badge { left: 20px; }
+  .reiki-about { padding: 85px 24px; }
+  .reiki-about-note { padding: 27px; }
+  .reiki-training, .reiki-options, .reiki-testimonials { padding: 85px 24px; }
+  .reiki-training-header { flex-direction: column; align-items: flex-start; padding-bottom: 50px; }
+  .reiki-training-heading, .reiki-training-intro { width: 100%; max-width: 100%; }
+  .reiki-level { flex-direction: column; gap: 40px; padding: 50px 0; }
+  .reiki-level-intro, .reiki-level-list { flex: none; width: 100%; }
+  .reiki-level-intro h3 { font-size: 29px; }
+  .reiki-level-intro p { max-width: 100%; }
+  .reiki-level-list h4 { font-size: 11px; }
+  .reiki-level-list-continuation { padding-top: 0; }
+  .reiki-option { padding: 28px; }
+  .reiki-option h3 { font-size: 40px; line-height: 50px; }
+  .reiki-option-label, .reiki-option-level { font-size: 11px; }
+  .reiki-circles { padding: 85px 24px; }
+  .reiki-circles-heading .section-heading { font-size: 44px; letter-spacing: -1.5px; }
+  .reiki-testimonials-label { font-size: 11px; }
+  .reiki-testimonials-grid { grid-template-columns: minmax(0, 1fr); }
+  .reiki-testimonial { padding: 28px; }
+  .reiki-testimonial figcaption { font-size: 11px; }
+  .reiki-dedication { padding: 27px; }
+  .reiki-disclaimer { padding: 85px 24px; }
+  .reiki-disclaimer-heading h2 { font-size: 11px; text-align: left; }
+}

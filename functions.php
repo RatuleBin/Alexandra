@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ALEXANDRA_VERSION', '1.0.3' );
+define( 'ALEXANDRA_VERSION', '1.0.4' );
 
 function ara_content_pages() {
 	return array(
@@ -400,10 +400,78 @@ function ara_fix_imported_content( $content ) {
 
 add_filter( 'the_content', 'ara_fix_imported_content', 8 );
 
+function ara_reiki_content_fingerprint( $content ) {
+	if ( ! is_string( $content ) ) {
+		return '';
+	}
+	$content = preg_replace( '/<!--.*?-->/s', '', $content );
+	$content = preg_replace( '!(?:https?://[^/"\']+)?(?:/[a-z0-9._~%-]+)*/wp-content/themes/alexandra/assets/!i', '/wp-content/themes/alexandra/assets/', $content );
+	$content = html_entity_decode( $content, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$content = preg_replace( '/[\s\p{Z}]+/u', ' ', $content );
+	return is_string( $content ) ? hash( 'sha256', trim( $content ) ) : '';
+}
+
+function ara_is_legacy_reiki_content( $content ) {
+	// Only the unmodified 1.0.3 bundled page is eligible; editor changes are preserved.
+	return 'ce8137a845e4083338fff20a055243564689f5d593af1ad4874d76f9a7a43fbf' === ara_reiki_content_fingerprint( $content );
+}
+
+function ara_reiki_bundled_import_content() {
+	ob_start();
+	include get_template_directory() . '/template-parts/content-reiki.php';
+	$content = ob_get_clean();
+	return trim( str_replace( get_template_directory_uri(), '/wp-content/themes/alexandra', $content ) );
+}
+
+function ara_migrate_legacy_reiki_content( $post ) {
+	if ( ! $post instanceof WP_Post || ! ara_is_legacy_reiki_content( $post->post_content ) ) {
+		return false;
+	}
+	$fresh = get_post( $post->ID );
+	if ( ! $fresh || ! ara_is_legacy_reiki_content( $fresh->post_content ) ) {
+		return false;
+	}
+
+	// The replacement is trusted bundled markup; retain its SVG arrows for anonymous visitors too.
+	$priority = has_filter( 'content_save_pre', 'wp_filter_post_kses' );
+	if ( false !== $priority ) {
+		remove_filter( 'content_save_pre', 'wp_filter_post_kses', $priority );
+	}
+	$updated = wp_update_post( wp_slash( array( 'ID' => $fresh->ID, 'post_content' => ara_reiki_bundled_import_content() ) ), true );
+	if ( false !== $priority ) {
+		add_filter( 'content_save_pre', 'wp_filter_post_kses', $priority );
+	}
+	return ! is_wp_error( $updated ) && $updated;
+}
+
+function ara_migrate_reiki_editor() {
+	if ( empty( $_GET['post'] ) || ! is_scalar( $_GET['post'] ) ) {
+		return;
+	}
+	$post = get_post( absint( $_GET['post'] ) );
+	if ( $post && 'reiki' === ara_canonical_content_slug( $post ) && current_user_can( 'edit_post', $post->ID ) ) {
+		ara_migrate_legacy_reiki_content( $post );
+	}
+}
+add_action( 'load-post.php', 'ara_migrate_reiki_editor' );
+
 function ara_render_content( $slug ) {
 	$post = get_post();
 	if ( $post && $post->ID && ara_current_slug() === $slug && trim( $post->post_content ) !== '' && is_singular() ) {
+		if ( 'reiki' === $slug && ara_is_legacy_reiki_content( $post->post_content ) ) {
+			ara_migrate_legacy_reiki_content( $post );
+			get_template_part( 'template-parts/content', $slug );
+			return;
+		}
+		// The bundled Reiki layout already contains its paragraphs; avoid extra ones from wpautop.
+		$autop = 'reiki' === $slug && false !== strpos( $post->post_content, 'reiki-hero' ) ? has_filter( 'the_content', 'wpautop' ) : false;
+		if ( false !== $autop ) {
+			remove_filter( 'the_content', 'wpautop', $autop );
+		}
 		the_content();
+		if ( false !== $autop ) {
+			add_filter( 'the_content', 'wpautop', $autop );
+		}
 		return;
 	}
 	get_template_part( 'template-parts/content', $slug );
