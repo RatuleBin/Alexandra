@@ -12,10 +12,7 @@
     <div class="vedic-hero-copy"><p><strong>Founded by Alexandra Savithri Amba, M.A.</strong>, in 1999, the Vedic Healing Center offers classes, programs, and gatherings in traditional Vedic Healing practices. Drawing upon more than nineteen years of direct study with Guruji Amritapadananda in India, Alexandra shares these teachings through personal instruction, guided practice, and a deep commitment to honoring their traditional origins.</p></div>
   </div>
   <div class="page-hero-image">
-    <picture>
-      <source media="(max-width: 767px)" srcset="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Alexandra-Namaste-in-Lavender-Elegance-copy.jpg' ); ?>">
-      <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/image_main-5.png' ); ?>" alt="A flower-adorned Ganesha at the Vedic Healing Center" width="1065" height="1400" fetchpriority="high">
-    </picture>
+    <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/vedic-healing-center-shrine.jpg' ); ?>" alt="A flower-adorned Devi statue beneath an orange parasol in the garden shrine of the Vedic Healing Center, with a Nataraja statue and fruit trees behind" width="900" height="1032" fetchpriority="high" decoding="async">
   </div>
 </section>
 
