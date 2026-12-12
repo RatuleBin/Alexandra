@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ALEXANDRA_VERSION', '1.0.4' );
+define( 'ALEXANDRA_VERSION', '1.0.5' );
 
 function ara_content_pages() {
 	return array(
@@ -15,7 +15,7 @@ function ara_content_pages() {
 		'about' => 'About',
 		'private-sessions' => 'Private Sessions',
 		'reiki' => 'American Reiki Academy',
-		'vedic-healing' => 'Vedic Healing Center',
+		'vedic-healing' => 'Vedic Healing',
 		'spiritual-mentorship' => 'Spiritual Mentorship',
 		'gatherings' => 'Gatherings',
 		'pilgrimages-to-india' => 'Pilgrimages to India',
@@ -339,8 +339,21 @@ function ara_virtual_query_vars( $vars ) {
 }
 add_filter( 'query_vars', 'ara_virtual_query_vars' );
 
+function ara_is_bundled_vedic_title( $title ) {
+	return in_array( $title, array( 'Vedic Healing', 'Vedic Healing Center', 'Vedic Healing Center – American Reiki Academy' ), true );
+}
+
 function ara_virtual_document_title( $title ) {
 	$slug = get_query_var( 'ara_page' );
+	if ( 'vedic-healing' === $slug ) {
+		return 'Vedic Healing – ' . get_bloginfo( 'name' );
+	}
+	if ( 'vedic-healing' === ara_current_slug() ) {
+		$post = get_queried_object();
+		if ( $post instanceof WP_Post && ara_is_bundled_vedic_title( $post->post_title ) ) {
+			return 'Vedic Healing – ' . get_bloginfo( 'name' );
+		}
+	}
 	if ( ! ara_content_type( $slug ) ) {
 		return $title;
 	}
@@ -400,7 +413,7 @@ function ara_fix_imported_content( $content ) {
 
 add_filter( 'the_content', 'ara_fix_imported_content', 8 );
 
-function ara_reiki_content_fingerprint( $content ) {
+function ara_bundled_content_fingerprint( $content ) {
 	if ( ! is_string( $content ) ) {
 		return '';
 	}
@@ -411,24 +424,51 @@ function ara_reiki_content_fingerprint( $content ) {
 	return is_string( $content ) ? hash( 'sha256', trim( $content ) ) : '';
 }
 
-function ara_is_legacy_reiki_content( $content ) {
-	// Only the unmodified 1.0.3 bundled page is eligible; editor changes are preserved.
-	return 'ce8137a845e4083338fff20a055243564689f5d593af1ad4874d76f9a7a43fbf' === ara_reiki_content_fingerprint( $content );
+function ara_reiki_content_fingerprint( $content ) {
+	return ara_bundled_content_fingerprint( $content );
 }
 
-function ara_reiki_bundled_import_content() {
+function ara_is_legacy_bundled_content( $slug, $content ) {
+	$hashes = array(
+		'reiki' => 'ce8137a845e4083338fff20a055243564689f5d593af1ad4874d76f9a7a43fbf',
+		'vedic-healing' => 'df5216d651e6a25e72088ee2c85eaf87c2913a33176b50eb7600463bec78a6dc',
+	);
+	// Only unchanged bundled content is eligible; editor changes are preserved.
+	return isset( $hashes[ $slug ] ) && $hashes[ $slug ] === ara_bundled_content_fingerprint( $content );
+}
+
+function ara_is_legacy_reiki_content( $content ) {
+	return ara_is_legacy_bundled_content( 'reiki', $content );
+}
+
+function ara_is_legacy_vedic_content( $content ) {
+	return ara_is_legacy_bundled_content( 'vedic-healing', $content );
+}
+
+function ara_bundled_import_content( $slug ) {
+	if ( ! in_array( $slug, array( 'reiki', 'vedic-healing' ), true ) ) {
+		return '';
+	}
 	ob_start();
-	include get_template_directory() . '/template-parts/content-reiki.php';
+	include get_template_directory() . '/template-parts/content-' . $slug . '.php';
 	$content = ob_get_clean();
 	return trim( str_replace( get_template_directory_uri(), '/wp-content/themes/alexandra', $content ) );
 }
 
-function ara_migrate_legacy_reiki_content( $post ) {
-	if ( ! $post instanceof WP_Post || ! ara_is_legacy_reiki_content( $post->post_content ) ) {
+function ara_reiki_bundled_import_content() {
+	return ara_bundled_import_content( 'reiki' );
+}
+
+function ara_vedic_bundled_import_content() {
+	return ara_bundled_import_content( 'vedic-healing' );
+}
+
+function ara_migrate_legacy_bundled_content( $post, $slug ) {
+	if ( ! $post instanceof WP_Post || ! ara_is_legacy_bundled_content( $slug, $post->post_content ) ) {
 		return false;
 	}
 	$fresh = get_post( $post->ID );
-	if ( ! $fresh || ! ara_is_legacy_reiki_content( $fresh->post_content ) ) {
+	if ( ! $fresh || ! ara_is_legacy_bundled_content( $slug, $fresh->post_content ) ) {
 		return false;
 	}
 
@@ -437,34 +477,50 @@ function ara_migrate_legacy_reiki_content( $post ) {
 	if ( false !== $priority ) {
 		remove_filter( 'content_save_pre', 'wp_filter_post_kses', $priority );
 	}
-	$updated = wp_update_post( wp_slash( array( 'ID' => $fresh->ID, 'post_content' => ara_reiki_bundled_import_content() ) ), true );
+	$data = array( 'ID' => $fresh->ID, 'post_content' => ara_bundled_import_content( $slug ) );
+	if ( 'vedic-healing' === $slug && ara_is_bundled_vedic_title( $fresh->post_title ) ) {
+		$data['post_title'] = 'Vedic Healing';
+	}
+	$updated = wp_update_post( wp_slash( $data ), true );
 	if ( false !== $priority ) {
 		add_filter( 'content_save_pre', 'wp_filter_post_kses', $priority );
 	}
 	return ! is_wp_error( $updated ) && $updated;
 }
 
-function ara_migrate_reiki_editor() {
+function ara_migrate_legacy_reiki_content( $post ) {
+	return ara_migrate_legacy_bundled_content( $post, 'reiki' );
+}
+
+function ara_migrate_legacy_vedic_content( $post ) {
+	return ara_migrate_legacy_bundled_content( $post, 'vedic-healing' );
+}
+
+function ara_migrate_bundled_editor() {
 	if ( empty( $_GET['post'] ) || ! is_scalar( $_GET['post'] ) ) {
 		return;
 	}
 	$post = get_post( absint( $_GET['post'] ) );
-	if ( $post && 'reiki' === ara_canonical_content_slug( $post ) && current_user_can( 'edit_post', $post->ID ) ) {
-		ara_migrate_legacy_reiki_content( $post );
+	if ( $post && current_user_can( 'edit_post', $post->ID ) ) {
+		$slug = ara_canonical_content_slug( $post );
+		if ( in_array( $slug, array( 'reiki', 'vedic-healing' ), true ) ) {
+			ara_migrate_legacy_bundled_content( $post, $slug );
+		}
 	}
 }
-add_action( 'load-post.php', 'ara_migrate_reiki_editor' );
+add_action( 'load-post.php', 'ara_migrate_bundled_editor' );
 
 function ara_render_content( $slug ) {
 	$post = get_post();
 	if ( $post && $post->ID && ara_current_slug() === $slug && trim( $post->post_content ) !== '' && is_singular() ) {
-		if ( 'reiki' === $slug && ara_is_legacy_reiki_content( $post->post_content ) ) {
-			ara_migrate_legacy_reiki_content( $post );
+		if ( in_array( $slug, array( 'reiki', 'vedic-healing' ), true ) && ara_is_legacy_bundled_content( $slug, $post->post_content ) ) {
+			ara_migrate_legacy_bundled_content( $post, $slug );
 			get_template_part( 'template-parts/content', $slug );
 			return;
 		}
-		// The bundled Reiki layout already contains its paragraphs; avoid extra ones from wpautop.
-		$autop = 'reiki' === $slug && false !== strpos( $post->post_content, 'reiki-hero' ) ? has_filter( 'the_content', 'wpautop' ) : false;
+		// These bundled layouts already contain their paragraphs; avoid extra ones from wpautop.
+		$structured = ( 'reiki' === $slug && false !== strpos( $post->post_content, 'reiki-hero' ) ) || ( 'vedic-healing' === $slug && false !== strpos( $post->post_content, 'vedic-hero' ) );
+		$autop = $structured ? has_filter( 'the_content', 'wpautop' ) : false;
 		if ( false !== $autop ) {
 			remove_filter( 'the_content', 'wpautop', $autop );
 		}

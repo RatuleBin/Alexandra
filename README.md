@@ -45,7 +45,7 @@ The original site was exported as a static HTML workspace. This theme keeps **ev
 2. In WordPress, go to **Appearance → Themes** and activate **Alexandra**.
 3. (Recommended) Go to **Tools → Import → WordPress** and import `content/alexandra-content.xml` so the Pages/Posts exist in the database. Set the imported "Home" page as the static front page under **Settings → Reading**.
 4. The theme renders correctly even **without** the import because each page falls back to its `template-parts/content-<slug>.php`. The bundled links also work with WordPress’s default permalink setting; if you import the content, edits made in WordPress are displayed instead of the bundled copy.
-5. Existing installations that imported the unmodified 1.0.3 Reiki page receive the refreshed bundled Reiki content automatically; custom edits to that page are preserved. No re-import is necessary.
+5. Existing installations that imported the unmodified bundled Reiki or Vedic Healing pages receive the refreshed content automatically; custom edits to those pages are preserved. No re-import is necessary.
 
 ## Navigation
 
@@ -54,6 +54,6 @@ The primary menu is hard-coded in `functions.php` (`ara_nav_items()`) and mirror
 ## Notes
 
 - The WhatsApp channel, Instagram, Facebook and YouTube links are preserved from the original site.
-- Contact links use `mailto:hello@americanreikiacademy.com` as in the source.
+- General contact links use `mailto:hello@americanreikiacademy.com`; the Vedic Healing training inquiry links to `mailto:alexandrapj108@gmail.com` as on the current site.
 - The theme is self-contained; no build or conversion step is required.
 - The homepage newsletter form sends requests to the WordPress administration email. Configure WordPress mail delivery (for example, SMTP) so requests can be delivered; the `alexandra_newsletter_recipient` filter can override the recipient.
