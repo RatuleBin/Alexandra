@@ -4,19 +4,24 @@
  */
 ?>
 <footer class="site-footer">
+  <div class="footer-branding">
   <div class="footer-logo-wrap">
-    <img class="footer-logo" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Alexandra_Savithri_Amba_logo.png' ); ?>" alt="American Reiki &amp; Sound Healing Academy logo">
+    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="American Reiki Academy home"><img class="footer-logo" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Alexandra_Savithri_Amba_logo.png' ); ?>" alt="American Reiki &amp; Sound Healing Academy logo" width="150" height="150"></a>
   </div>
 
-  <a class="whatsapp-btn" href="https://whatsapp.com/channel/0029VbC2Lha6xCSXguvJKd1e" target="_blank" rel="noopener noreferrer">
+  <div class="whatsapp-btn-container">
+  <a class="whatsapp-btn" href="https://www.whatsapp.com/channel/0029VbEK80rFHWq3dywT2t1C" target="_blank" rel="noopener noreferrer">
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
       <path fill="#25D366" d="M12.04 2C6.58 2 2.14 6.44 2.13 11.9c0 1.75.46 3.46 1.33 4.97L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.64-1.03-5.13-2.9-7-1.87-1.87-4.36-2.9-7.01-2.93z"/>
       <path fill="#FFFFFF" d="M17.2 14.2c-.28-.14-1.66-.82-1.92-.91-.26-.1-.45-.14-.64.14-.19.28-.73.91-.9 1.1-.16.19-.33.21-.61.07-.28-.14-1.19-.44-2.27-1.4-.84-.75-1.41-1.68-1.57-1.96-.16-.28-.02-.43.12-.57.13-.12.28-.33.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.64-1.54-.88-2.11-.23-.55-.47-.48-.64-.49l-.55-.01c-.19 0-.49.07-.75.35-.26.28-.99.97-.99 2.36 0 1.39 1.01 2.74 1.15 2.93.14.19 1.99 3.04 4.82 4.26.67.29 1.2.46 1.61.59.68.22 1.29.19 1.78.11.54-.08 1.66-.68 1.9-1.34.23-.66.23-1.22.16-1.34-.07-.12-.26-.19-.54-.33z"/>
     </svg>
     <span>Join Our WhatsApp Channel</span>
   </a>
+  </div>
+  </div>
 
-  <p class="footer-org">American Reiki Academy &middot; Vedic Healing Center<br>Los Angeles, California &middot; Serving students worldwide</p>
+  <div class="footer-navigation">
+  <p class="footer-org">American Reiki Academy &middot; Vedic Healing Center<br><br>Los Angeles, California &middot; Serving students worldwide</p>
 
   <div class="footer-links">
     <a href="mailto:hello@americanreikiacademy.com">Contact</a>
@@ -35,8 +40,9 @@
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M23.5 6.2a3 3 0 00-2.11-2.13C19.55 3.57 12 3.57 12 3.57s-7.55 0-9.39.5A3 3 0 00.5 6.2 31.2 31.2 0 000 12a31.2 31.2 0 00.61 5.8 3 3 0 002.11 2.13c1.84.5 9.39.5 9.39.5s7.55 0 9.39-.5a3 3 0 002.11-2.13A31.2 31.2 0 0024 12a31.2 31.2 0 00-.5-5.8zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
     </a>
   </div>
+  </div>
 
-  <p class="footer-copy">&copy; 2026 Alexandra Savithri Amba. All rights reserved.</p>
+  <div class="footer-copyright"><p class="footer-copy">&copy; 2026 Alexandra Savithri Amba. All rights reserved.</p></div>
 </footer>
 <?php wp_footer(); ?>
 </body>

@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ALEXANDRA_VERSION', '1.0.1' );
+define( 'ALEXANDRA_VERSION', '1.0.2' );
 
 function ara_content_pages() {
 	return array(
@@ -370,17 +370,34 @@ function ara_virtual_canonical() {
 }
 
 function ara_fix_imported_content( $content ) {
-	$content = preg_replace_callback( '~\bhref=(["\'])(/?)([a-z0-9-]+)/?\1~i', function ( $match ) {
-		if ( ! ara_content_type( $match[3] ) ) {
+	$append_suffix = function ( $url, $suffix ) {
+		if ( ! $suffix ) {
+			return $url;
+		}
+		$fragment = '';
+		$hash = strpos( $suffix, '#' );
+		if ( false !== $hash ) {
+			$fragment = substr( $suffix, $hash );
+			$suffix = substr( $suffix, 0, $hash );
+		}
+		if ( $suffix ) {
+			$url .= ( false === strpos( $url, '?' ) ? '?' : '&' ) . substr( $suffix, 1 );
+		}
+		return $url . $fragment;
+	};
+	$content = preg_replace_callback( '~(?<![\w:-])href\s*=\s*(["\'])(/?)([a-z0-9-]+)/?([?#][^"\']*)?\1~i', function ( $match ) use ( $append_suffix ) {
+		$slug = strtolower( $match[3] );
+		if ( ! ara_content_type( $slug ) ) {
 			return $match[0];
 		}
-		return 'href=' . $match[1] . esc_url( ara_content_url( $match[3] ) ) . $match[1];
+		return 'href=' . $match[1] . esc_url( $append_suffix( ara_content_url( $slug ), isset( $match[4] ) ? $match[4] : '' ) ) . $match[1];
 	}, $content );
-	$content = preg_replace_callback( '~\bhref=(["\'])/\1~', function ( $match ) {
-		return 'href=' . $match[1] . esc_url( home_url( '/' ) ) . $match[1];
+	$content = preg_replace_callback( '~(?<![\w:-])href\s*=\s*(["\'])/([?#][^"\']*)?\1~i', function ( $match ) use ( $append_suffix ) {
+		return 'href=' . $match[1] . esc_url( $append_suffix( home_url( '/' ), isset( $match[2] ) ? $match[2] : '' ) ) . $match[1];
 	}, $content );
-	return preg_replace( '~(?:https?://[^/"\']+)?/wp-content/themes/alexandra/assets/~i', esc_url_raw( get_template_directory_uri() ) . '/assets/', $content );
+	return preg_replace( '!(?:https?://[^/"\']+)?(?:/[a-z0-9._~%-]+)*/wp-content/themes/alexandra/assets/!i', esc_url_raw( get_template_directory_uri() ) . '/assets/', $content );
 }
+
 add_filter( 'the_content', 'ara_fix_imported_content', 8 );
 
 function ara_render_content( $slug ) {

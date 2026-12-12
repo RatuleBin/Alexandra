@@ -8,7 +8,7 @@
     var toggle = header.querySelector('.mobile-nav-toggle');
     var drawer = header.querySelector('.mobile-nav-drawer');
     var dropdowns = [];
-    var desktop = window.matchMedia ? window.matchMedia('(min-width: 981px)') : null;
+    var desktop = window.matchMedia ? window.matchMedia('(min-width: 1025px)') : null;
     var hover = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : null;
 
     function setMobile(open, restoreFocus) {

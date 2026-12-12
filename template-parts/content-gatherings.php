@@ -3,7 +3,7 @@
  * Template part: gatherings
  */
 ?>
-<section class="page-hero">
+<section class="page-hero gatherings-hero">
     <div class="page-hero-image">
       <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gatherings.jpg" alt="Person in meditation holding a Tibetan singing bowl">
     </div>
@@ -16,13 +16,13 @@
     </div>
   </section>
 
-  <section class="quote-section">
+  <section class="quote-section gatherings-quote">
     <p class="quote-label">An Experiential Gathering</p>
     <hr class="quote-rule" aria-hidden="true">
     <h2 class="quote-heading">Drawing upon decades of experience, I lead gatherings that are both instructional and experiential, welcoming newcomers as well as those with an established spiritual practice.</h2>
   </section>
 
-  <section class="content-section cream">
+  <section class="content-section gatherings-practices">
     <div class="two-col">
       <div class="col narrow">
         <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">What To Expect</span></div>
@@ -68,7 +68,7 @@
     </div>
   </section>
 
-  <section class="content-section lavender">
+  <section class="content-section lavender gatherings-special">
     <div class="two-col">
       <div class="col">
         <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">Special Gatherings &amp; Celebrations</span></div>
@@ -81,7 +81,7 @@
     </div>
   </section>
 
-  <section class="cta-section">
+  <section class="cta-section gatherings-cta">
     <div class="cta-grid">
       <div class="cta-card">
         <div class="cta-card-top">
@@ -100,7 +100,7 @@
         <div class="cta-card-top">
           <span class="cta-card-label">Create An Experience</span>
           <h3 class="cta-card-title">Book a Private Gathering</h3>
-          <p class="cta-card-desc">I am also available to lead meditation, mantra, chanting, and sacred sound gatherings for private groups, retreats, wellness centers, and organizations.</p>
+          <p class="cta-card-desc">I am also available to lead meditation, mantra chanting, and sacred sound gatherings for private groups, retreats, wellness centers, and organizations.</p>
         </div>
         <div class="cta-card-bottom">
           <a class="btn-pill" href="mailto:hello@americanreikiacademy.com?subject=Private%20Gathering%20Inquiry">
