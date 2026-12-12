@@ -22,7 +22,9 @@ The repository root is the theme; there is no extra theme directory to unpack.
 │   └── content-<slug>.php    # Verbatim content of every original page & post
 ├── assets/
 │   ├── css/theme.css         # All original shared + page + home styles (no data lost)
-│   ├── js/nav.js             # Mobile navigation toggle
+│   ├── css/motion.css        # Progressive scroll reveals and hover effects
+│   ├── js/nav.js             # Navigation, filters and newsletter behavior
+│   ├── js/motion.js          # Scroll reveals and reading progress
 │   ├── images/               # Every original image (35 files)
 │   └── fonts/                # DM Sans + Newsreader (ttf + woff2)
 ├── content/
@@ -59,3 +61,4 @@ The primary menu is hard-coded in `functions.php` (`ara_nav_items()`) and mirror
 - The theme is self-contained; no build or conversion step is required.
 - The homepage newsletter form sends requests to the WordPress administration email. Configure WordPress mail delivery (for example, SMTP) so requests can be delivered; the `alexandra_newsletter_recipient` filter can override the recipient.
 - The journal supports native WordPress comments and replies when comments are open. Blog category and tag filters work with or without JavaScript; category `reiki` and tag `reiki` are distinct.
+- Scroll reveals, a reading-progress indicator, and subtle hover effects are progressive enhancements. They respect reduced-motion preferences; content stays visible without JavaScript. Add `data-ara-motion="off"` to a container to opt it out of scroll reveals.
