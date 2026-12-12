@@ -36,7 +36,7 @@ The original site was exported as a static HTML workspace. This theme keeps **ev
 1. **Page & post copy** lives verbatim in `template-parts/content-<slug>.php`, so the site renders exactly as the original with **no database import required**.
 2. **Images** are bundled in `assets/images/` (mapped 1:1 from the original by content hash, so nothing is dropped) and referenced through `get_template_directory_uri()`.
 3. **Styling** is preserved in `assets/css/theme.css`, built from the original shared, home and inner-page stylesheets.
-4. **Typography** (DM Sans / Newsreader) is loaded from Google Fonts, with the original font files also shipped in `assets/fonts/`.
+4. **Typography** (DM Sans / Newsreader) is loaded from the bundled font files in `assets/fonts/`; no external font service is required.
 5. **Database option**: `content/alexandra-content.xml` is a standard WordPress WXR file. Import it (Tools → Import → WordPress) to populate the Pages and Posts in the database while the theme still styles them.
 
 ## Installation
@@ -44,7 +44,7 @@ The original site was exported as a static HTML workspace. This theme keeps **ev
 1. Copy this repository's contents (with `style.css` at the top level) into `wp-content/themes/alexandra/`. If you download the GitHub ZIP, rename its top-level `Alexandra-<branch>` folder to `alexandra` before copying it; do not add another folder inside it.
 2. In WordPress, go to **Appearance → Themes** and activate **Alexandra**.
 3. (Recommended) Go to **Tools → Import → WordPress** and import `content/alexandra-content.xml` so the Pages/Posts exist in the database. Set the imported "Home" page as the static front page under **Settings → Reading**.
-4. The theme renders correctly even **without** the import because each page falls back to its `template-parts/content-<slug>.php`.
+4. The theme renders correctly even **without** the import because each page falls back to its `template-parts/content-<slug>.php`. The bundled links also work with WordPress’s default permalink setting; if you import the content, edits made in WordPress are displayed instead of the bundled copy.
 
 ## Navigation
 
@@ -55,3 +55,4 @@ The primary menu is hard-coded in `functions.php` (`ara_nav_items()`) and mirror
 - The WhatsApp channel, Instagram, Facebook and YouTube links are preserved from the original site.
 - Contact links use `mailto:hello@americanreikiacademy.com` as in the source.
 - The theme is self-contained; no build or conversion step is required.
+- The homepage newsletter form sends requests to the WordPress administration email. Configure WordPress mail delivery (for example, SMTP) so requests can be delivered; the `alexandra_newsletter_recipient` filter can override the recipient.

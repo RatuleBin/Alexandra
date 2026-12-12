@@ -32,13 +32,13 @@
         <p style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#9572B0;margin-bottom:14px;">Podcast</p>
         <h3>Spiritual Wealth</h3>
         <p style="margin-bottom:22px;">Conversations, guided practices, and reflections on Reiki, Vedic Healing, meditation, mantra, and the spiritual path.</p>
-        <a class="btn-outline" href="<?php echo home_url('spiritual-wealth-podcast'); ?>"><span>Listen Now</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn-outline" href="<?php echo esc_url( ara_content_url('spiritual-wealth-podcast') ); ?>"><span>Listen Now</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="offer-card">
         <p style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#9572B0;margin-bottom:14px;">Stay informed</p>
         <h3>More Coming Soon</h3>
         <p style="margin-bottom:22px;">New digital classes and resources are in development. Join the mailing list to be notified when new offerings become available.</p>
-        <a class="btn-outline" href="<?php echo home_url(); ?>"><span>Stay Connected</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn-outline" href="<?php echo esc_url( ara_content_url('home') ); ?>"><span>Stay Connected</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </section>

@@ -20,8 +20,8 @@
 
   <div class="footer-links">
     <a href="mailto:hello@americanreikiacademy.com">Contact</a>
-    <a href="<?php echo esc_url( home_url( 'privacy-policy' ) ); ?>">Privacy Policy</a>
-    <a href="<?php echo esc_url( home_url( 'terms-conditions' ) ); ?>">Terms</a>
+    <a href="<?php echo esc_url( ara_content_url( 'privacy-policy' ) ); ?>">Privacy Policy</a>
+    <a href="<?php echo esc_url( ara_content_url( 'terms-conditions' ) ); ?>">Terms</a>
   </div>
 
   <div class="footer-socials" aria-label="Social media">

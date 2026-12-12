@@ -18,7 +18,7 @@
 <p>Over time, this small daily practice can help calm mental chatter, reduce stress, and create a sense of inner steadiness. The key is consistency &mdash; a few minutes each day is more powerful than an occasional long session.</p>
 <p>Mantra reminds us that the sacred is not far away. It is available in the breath, in sound, and in the willingness to pause and connect.</p>
       <div style="margin-top:48px;padding-top:28px;border-top:1px solid #E5DDEF;">
-        <a class="btn-outline" href="<?php echo home_url('blog'); ?>"><span>&larr; Back to Blog</span></a>
+        <a class="btn-outline" href="<?php echo esc_url( ara_content_url('blog') ); ?>"><span>&larr; Back to Blog</span></a>
       </div>
     </div>
   </section>

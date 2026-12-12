@@ -18,7 +18,7 @@
 <p>Pilgrimage also invites simplicity. Away from familiar routines, you become more present. You notice more. You listen more deeply &mdash; to the place, to others, and to yourself.</p>
 <p>For many, a pilgrimage to India is not just a memorable trip. It is a turning point, a remembrance of what matters most.</p>
       <div style="margin-top:48px;padding-top:28px;border-top:1px solid #E5DDEF;">
-        <a class="btn-outline" href="<?php echo home_url('blog'); ?>"><span>&larr; Back to Blog</span></a>
+        <a class="btn-outline" href="<?php echo esc_url( ara_content_url('blog') ); ?>"><span>&larr; Back to Blog</span></a>
       </div>
     </div>
   </section>
