@@ -7,7 +7,144 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ALEXANDRA_VERSION', '1.0.0' );
+define( 'ALEXANDRA_VERSION', '1.0.1' );
+
+function ara_content_pages() {
+	return array(
+		'home' => 'Alexandra Savithri Amba',
+		'about' => 'About',
+		'private-sessions' => 'Private Sessions',
+		'reiki' => 'American Reiki Academy',
+		'vedic-healing' => 'Vedic Healing Center',
+		'spiritual-mentorship' => 'Spiritual Mentorship',
+		'gatherings' => 'Gatherings',
+		'pilgrimages-to-india' => 'Pilgrimages to India',
+		'spiritual-wealth-podcast' => 'Spiritual Wealth Podcast',
+		'digital-offerings' => 'Digital Offerings',
+		'blog' => 'Blog',
+		'privacy-policy' => 'Privacy Policy',
+		'terms-conditions' => 'Terms & Conditions',
+	);
+}
+
+function ara_content_posts() {
+	return array(
+		'what-to-expect-first-reiki-session' => 'What to Expect in Your First Reiki Session',
+		'five-minutes-of-mantra-daily-practice' => 'Five Minutes of Mantra: A Daily Practice',
+		'why-a-pilgrimage-to-india-changes-you' => 'Why a Pilgrimage to India Changes You',
+		'healing-is-not-linear' => 'Healing Is Not Linear',
+		'finding-a-spiritual-mentor' => 'Finding a Spiritual Mentor',
+		'gathering-in-sacred-sound' => 'Gathering in Sacred Sound',
+	);
+}
+
+function ara_content_type( $slug ) {
+	if ( ! is_string( $slug ) || '' === $slug ) {
+		return '';
+	}
+	if ( isset( ara_content_pages()[ $slug ] ) ) {
+		return 'page';
+	}
+	if ( isset( ara_content_posts()[ $slug ] ) ) {
+		return 'post';
+	}
+	return '';
+}
+
+function ara_existing_content( $slug ) {
+	$type = ara_content_type( $slug );
+	if ( ! $type ) {
+		return null;
+	}
+	$exact = get_page_by_path( $slug, OBJECT, $type );
+	if ( $exact && 'publish' === $exact->post_status ) {
+		return $exact;
+	}
+
+	// WordPress can reserve a slug for a draft (for example, its default Privacy Policy page).
+	$titles = 'post' === $type ? ara_content_posts() : ara_content_pages();
+	$title = $titles[ $slug ];
+	for ( $i = 2; $i <= 10; $i++ ) {
+		$candidate = get_page_by_path( $slug . '-' . $i, OBJECT, $type );
+		if ( $candidate && 'publish' === $candidate->post_status && ( false !== stripos( $candidate->post_title, $title ) || ( 'home' === $slug && false !== stripos( $candidate->post_title, 'American Reiki Academy' ) ) ) ) {
+			return $candidate;
+		}
+	}
+	return null;
+}
+
+function ara_canonical_content_slug( $post ) {
+	if ( ! $post instanceof WP_Post ) {
+		return '';
+	}
+	if ( ara_content_type( $post->post_name ) === $post->post_type ) {
+		return $post->post_name;
+	}
+	if ( preg_match( '/^(.+)-[0-9]+$/', $post->post_name, $matches ) && ara_content_type( $matches[1] ) === $post->post_type ) {
+		$existing = ara_existing_content( $matches[1] );
+		if ( $existing && $existing->ID === $post->ID ) {
+			return $matches[1];
+		}
+	}
+	return '';
+}
+
+function ara_content_url( $slug = '' ) {
+	if ( ! $slug || 'home' === $slug ) {
+		return home_url( '/' );
+	}
+
+	static $urls = array();
+	if ( isset( $urls[ $slug ] ) ) {
+		return $urls[ $slug ];
+	}
+
+	$existing = ara_existing_content( $slug );
+	if ( $existing ) {
+		$urls[ $slug ] = get_permalink( $existing );
+		return $urls[ $slug ];
+	}
+
+	// WordPress's default (plain) permalink setting cannot resolve /slug/ on its own.
+	$permalinks = get_option( 'permalink_structure' );
+	if ( $permalinks ) {
+		$prefix = 0 === strpos( $permalinks, '/index.php/' ) ? '/index.php/' : '/';
+		$urls[ $slug ] = home_url( $prefix . $slug . '/' );
+	} else {
+		$urls[ $slug ] = add_query_arg( 'ara_page', $slug, home_url( '/' ) );
+	}
+	return $urls[ $slug ];
+}
+
+function ara_current_slug() {
+	$virtual = get_query_var( 'ara_page' );
+	if ( $virtual && ara_content_type( $virtual ) ) {
+		return $virtual;
+	}
+	if ( is_front_page() ) {
+		return 'home';
+	}
+	if ( is_singular() ) {
+		$post = get_queried_object();
+		if ( $post instanceof WP_Post ) {
+			return ara_canonical_content_slug( $post ) ?: $post->post_name;
+		}
+	}
+	if ( is_home() ) {
+		return 'blog';
+	}
+	return '';
+}
+
+function ara_nav_active( $slug, $current ) {
+	if ( ! $slug ) {
+		return 'home' === $current;
+	}
+	if ( 'blog' === $slug && isset( ara_content_posts()[ $current ] ) ) {
+		return true;
+	}
+	return $slug === $current;
+}
 
 // Primary navigation definition (mirrors the original site structure).
 function ara_nav_items() {
@@ -29,49 +166,303 @@ function ara_nav_items() {
 }
 
 function ara_render_nav() {
-	$items = ara_nav_items();
-	$cur   = get_post_field( 'post_name', get_post() );
-	echo '<nav class="main-nav" aria-label="Primary navigation">';
-	foreach ( $items as $it ) {
-		list( $label, $slug ) = $it;
-		if ( isset( $it[2] ) ) {
-			$active = ( $slug === '#' && in_array( $cur, array( 'spiritual-mentorship', 'gatherings', 'pilgrimages-to-india', 'spiritual-wealth-podcast', 'digital-offerings', 'blog' ), true ) ) ? ' active' : '';
+	echo '<nav class="main-nav" aria-label="' . esc_attr__( 'Primary navigation', 'alexandra' ) . '">';
+	if ( has_nav_menu( 'primary' ) ) {
+		wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => 'main-nav-list', 'depth' => 2, 'fallback_cb' => false ) );
+		echo '</nav>';
+		return;
+	}
+
+	$current = ara_current_slug();
+	foreach ( ara_nav_items() as $item ) {
+		list( $label, $slug ) = $item;
+		if ( isset( $item[2] ) ) {
+			$active = false;
+			foreach ( $item[2] as $sub ) {
+				$active = $active || ara_nav_active( $sub[1], $current );
+			}
 			echo '<div class="nav-item has-dropdown">';
-			echo '<a href="#" class="nav-link' . $active . '" aria-haspopup="true" aria-expanded="false">' . esc_html( $label ) . '<span class="nav-caret" aria-hidden="true"><svg viewBox="0 0 10 6" xmlns="http://www.w3.org/2000/svg"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>';
-			echo '<div class="dropdown-menu" role="menu">';
-			foreach ( $it[2] as $sub ) {
-				$sub_active = ( $cur === $sub[1] ) ? ' active' : '';
-				echo '<a role="menuitem" class="dropdown-item' . $sub_active . '" href="' . esc_url( home_url( $sub[1] ) ) . '">' . esc_html( $sub[0] ) . '</a>';
+			echo '<button type="button" class="nav-link' . ( $active ? ' active' : '' ) . '" aria-expanded="false" aria-controls="explore-menu">' . esc_html( $label ) . '<span class="nav-caret" aria-hidden="true"><svg viewBox="0 0 10 6" xmlns="http://www.w3.org/2000/svg"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
+			echo '<div class="dropdown-menu" id="explore-menu" hidden>';
+			foreach ( $item[2] as $sub ) {
+				$active = ara_nav_active( $sub[1], $current );
+				echo '<a class="dropdown-item' . ( $active ? ' active' : '' ) . '" href="' . esc_url( ara_content_url( $sub[1] ) ) . '"' . ( $active ? ' aria-current="page"' : '' ) . '>' . esc_html( $sub[0] ) . '</a>';
 			}
 			echo '</div></div>';
 		} else {
-			$active = ( $cur === $slug ) ? ' active' : '';
-			echo '<a class="nav-link' . $active . '" href="' . esc_url( home_url( $slug ) ) . '">' . esc_html( $label ) . '</a>';
+			$active = ara_nav_active( $slug, $current );
+			echo '<a class="nav-link' . ( $active ? ' active' : '' ) . '" href="' . esc_url( ara_content_url( $slug ) ) . '"' . ( $active ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a>';
 		}
 	}
 	echo '</nav>';
 }
 
 function ara_render_mobile_nav() {
-	$items = ara_nav_items();
+	if ( has_nav_menu( 'primary' ) ) {
+		wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => 'mobile-nav-inner', 'depth' => 2, 'fallback_cb' => false ) );
+		return;
+	}
+
+	$current = ara_current_slug();
 	echo '<div class="mobile-nav-inner">';
-	foreach ( $items as $it ) {
-		list( $label, $slug ) = $it;
-		if ( isset( $it[2] ) ) {
+	foreach ( ara_nav_items() as $item ) {
+		list( $label, $slug ) = $item;
+		if ( isset( $item[2] ) ) {
 			echo '<div class="mobile-nav-group"><span class="mobile-nav-label">' . esc_html( $label ) . '</span>';
-			foreach ( $it[2] as $sub ) {
-				echo '<a class="mobile-nav-link sub" href="' . esc_url( home_url( $sub[1] ) ) . '">' . esc_html( $sub[0] ) . '</a>';
+			foreach ( $item[2] as $sub ) {
+				$active = ara_nav_active( $sub[1], $current );
+				echo '<a class="mobile-nav-link sub' . ( $active ? ' active' : '' ) . '" href="' . esc_url( ara_content_url( $sub[1] ) ) . '"' . ( $active ? ' aria-current="page"' : '' ) . '>' . esc_html( $sub[0] ) . '</a>';
 			}
 			echo '</div>';
 		} else {
-			echo '<a class="mobile-nav-link" href="' . esc_url( home_url( $slug ) ) . '">' . esc_html( $label ) . '</a>';
+			$active = ara_nav_active( $slug, $current );
+			echo '<a class="mobile-nav-link' . ( $active ? ' active' : '' ) . '" href="' . esc_url( ara_content_url( $slug ) ) . '"' . ( $active ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a>';
 		}
 	}
 	echo '</div>';
 }
 
+function ara_virtual_slug() {
+	if ( is_admin() || is_feed() || is_search() || is_preview() || is_trackback() ) {
+		return '';
+	}
+
+	$slug = get_query_var( 'ara_page' );
+	if ( is_array( $slug ) ) {
+		return '';
+	}
+	if ( ! $slug ) {
+		if ( ! is_404() ) {
+			return '';
+		}
+		$slug = get_query_var( 'pagename' );
+		if ( ! is_string( $slug ) || ! $slug ) {
+			$slug = get_query_var( 'name' );
+		}
+		if ( ! is_string( $slug ) || ! $slug ) {
+			$slug = '';
+		}
+		if ( ! $slug && isset( $_SERVER['REQUEST_URI'] ) ) {
+			$path = wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH );
+			$base = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+			$path = rawurldecode( (string) $path );
+			$base = rtrim( (string) $base, '/' );
+			if ( $base && 0 === strpos( $path, $base . '/' ) ) {
+				$path = substr( $path, strlen( $base ) );
+			} elseif ( $base && $path !== $base ) {
+				return '';
+			}
+			$slug = trim( $path, '/' );
+			if ( 0 === strpos( $slug, 'index.php/' ) ) {
+				$slug = substr( $slug, strlen( 'index.php/' ) );
+			}
+		}
+	}
+
+	$slug = trim( (string) $slug, '/' );
+	if ( 0 === strpos( $slug, 'blog/' ) && isset( ara_content_posts()[ substr( $slug, 5 ) ] ) ) {
+		$slug = substr( $slug, 5 );
+	}
+	if ( false !== strpos( $slug, '/' ) ) {
+		return '';
+	}
+	$slug = sanitize_title( $slug );
+	return ara_content_type( $slug ) ? $slug : '';
+}
+
+function ara_route_virtual_content() {
+	$slug = ara_virtual_slug();
+	if ( ! $slug ) {
+		return;
+	}
+
+	$type = ara_content_type( $slug );
+	$existing = ara_existing_content( $slug );
+	if ( $existing ) {
+		if ( get_query_var( 'ara_page' ) || $existing->post_name !== $slug ) {
+			wp_safe_redirect( get_permalink( $existing ) );
+			exit;
+		}
+		return;
+	}
+
+	global $wp_query, $post;
+	$posts = 'post' === $type ? ara_content_posts() : ara_content_pages();
+	$post = new WP_Post( (object) array(
+		'ID' => 0,
+		'post_author' => 0,
+		'post_name' => $slug,
+		'post_title' => $posts[ $slug ],
+		'post_type' => $type,
+		'post_status' => 'publish',
+		'post_parent' => 0,
+		'post_content' => '',
+		'post_excerpt' => '',
+		'comment_status' => 'closed',
+		'ping_status' => 'closed',
+		'filter' => 'raw',
+	) );
+
+	$wp_query->set( 'ara_page', $slug );
+	$wp_query->set( 'error', '' );
+	$wp_query->set( 'pagename', 'page' === $type ? $slug : '' );
+	$wp_query->set( 'name', 'post' === $type ? $slug : '' );
+	$wp_query->is_404 = false;
+	$wp_query->is_page = 'page' === $type;
+	$wp_query->is_single = 'post' === $type;
+	$wp_query->is_singular = true;
+	$wp_query->is_home = false;
+	$wp_query->is_front_page = false;
+	$wp_query->is_archive = false;
+	$wp_query->is_search = false;
+	$wp_query->is_feed = false;
+	$wp_query->is_attachment = false;
+	$wp_query->is_paged = false;
+	$wp_query->queried_object = $post;
+	$wp_query->queried_object_id = 0;
+	$wp_query->posts = array( $post );
+	$wp_query->post = $post;
+	$wp_query->post_count = 1;
+	$wp_query->found_posts = 1;
+	$wp_query->max_num_pages = 1;
+	$wp_query->current_post = -1;
+	status_header( 200 );
+	remove_action( 'wp_head', 'rel_canonical' );
+	remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+	add_action( 'wp_head', 'ara_virtual_canonical', 10 );
+}
+add_action( 'template_redirect', 'ara_route_virtual_content', 1 );
+
+function ara_virtual_query_vars( $vars ) {
+	$vars[] = 'ara_page';
+	return $vars;
+}
+add_filter( 'query_vars', 'ara_virtual_query_vars' );
+
+function ara_virtual_document_title( $title ) {
+	$slug = get_query_var( 'ara_page' );
+	if ( ! ara_content_type( $slug ) ) {
+		return $title;
+	}
+	if ( 'home' === $slug ) {
+		return get_bloginfo( 'name' );
+	}
+	$titles = 'post' === ara_content_type( $slug ) ? ara_content_posts() : ara_content_pages();
+	return $titles[ $slug ] . ' | ' . get_bloginfo( 'name' );
+}
+add_filter( 'pre_get_document_title', 'ara_virtual_document_title' );
+
+function ara_virtual_canonical_redirect( $redirect ) {
+	return ara_content_type( get_query_var( 'ara_page' ) ) ? false : $redirect;
+}
+add_filter( 'redirect_canonical', 'ara_virtual_canonical_redirect' );
+
+function ara_virtual_rest_route( $route ) {
+	return ara_content_type( get_query_var( 'ara_page' ) ) ? '' : $route;
+}
+add_filter( 'rest_queried_resource_route', 'ara_virtual_rest_route' );
+
+function ara_virtual_canonical() {
+	$slug = get_query_var( 'ara_page' );
+	if ( ara_content_type( $slug ) ) {
+		echo '<link rel="canonical" href="' . esc_url( ara_content_url( $slug ) ) . '">' . "\n";
+	}
+}
+
+function ara_fix_imported_content( $content ) {
+	$content = preg_replace_callback( '~\bhref=(["\'])(/?)([a-z0-9-]+)/?\1~i', function ( $match ) {
+		if ( ! ara_content_type( $match[3] ) ) {
+			return $match[0];
+		}
+		return 'href=' . $match[1] . esc_url( ara_content_url( $match[3] ) ) . $match[1];
+	}, $content );
+	$content = preg_replace_callback( '~\bhref=(["\'])/\1~', function ( $match ) {
+		return 'href=' . $match[1] . esc_url( home_url( '/' ) ) . $match[1];
+	}, $content );
+	return preg_replace( '~(?:https?://[^/"\']+)?/wp-content/themes/alexandra/assets/~i', esc_url_raw( get_template_directory_uri() ) . '/assets/', $content );
+}
+add_filter( 'the_content', 'ara_fix_imported_content', 8 );
+
+function ara_render_content( $slug ) {
+	$post = get_post();
+	if ( $post && $post->ID && ara_current_slug() === $slug && trim( $post->post_content ) !== '' && is_singular() ) {
+		the_content();
+		return;
+	}
+	get_template_part( 'template-parts/content', $slug );
+}
+
+function ara_newsletter_message( $state ) {
+	if ( 'success' === $state ) {
+		return __( 'Thank you! Your newsletter request has been sent.', 'alexandra' );
+	}
+	if ( 'invalid' === $state ) {
+		return __( 'Please enter a valid email address.', 'alexandra' );
+	}
+	return __( 'We could not send your request. Please try again or email us directly.', 'alexandra' );
+}
+
+function ara_newsletter_form() {
+	$state = isset( $_GET['newsletter'] ) && is_string( $_GET['newsletter'] ) ? sanitize_key( wp_unslash( $_GET['newsletter'] ) ) : '';
+	$state = in_array( $state, array( 'success', 'invalid', 'error' ), true ) ? $state : '';
+	ob_start();
+	?>
+	<form class="newsletter-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post" data-sending="<?php echo esc_attr__( 'Sending…', 'alexandra' ); ?>" data-error="<?php echo esc_attr( ara_newsletter_message( 'error' ) ); ?>">
+		<input type="hidden" name="action" value="alexandra_newsletter">
+		<?php wp_nonce_field( 'alexandra_newsletter', 'alexandra_newsletter_nonce' ); ?>
+		<div class="newsletter-honeypot" aria-hidden="true"><label for="newsletter-website">Website</label><input type="text" id="newsletter-website" name="website" tabindex="-1" autocomplete="off"></div>
+		<input type="email" id="newsletter-email" name="email" placeholder="<?php echo esc_attr__( 'Email Address', 'alexandra' ); ?>" aria-label="<?php echo esc_attr__( 'Email address', 'alexandra' ); ?>" aria-describedby="newsletter-status" autocomplete="email" maxlength="254" required>
+		<button type="submit"><?php esc_html_e( 'Join the List', 'alexandra' ); ?></button>
+	</form>
+	<p class="newsletter-status" id="newsletter-status" role="status" aria-live="polite" data-state="<?php echo esc_attr( $state ); ?>"><?php echo $state ? esc_html( ara_newsletter_message( $state ) ) : ''; ?></p>
+	<p class="newsletter-help"><a href="mailto:hello@americanreikiacademy.com"><?php esc_html_e( 'Prefer email? Contact us directly.', 'alexandra' ); ?></a></p>
+	<?php
+	return ob_get_clean();
+}
+add_shortcode( 'alexandra_newsletter', 'ara_newsletter_form' );
+
+function ara_handle_newsletter() {
+	$redirect = home_url( '/' );
+	if ( ! empty( $_POST['_wp_http_referer'] ) && is_string( $_POST['_wp_http_referer'] ) ) {
+		$referer = esc_url_raw( wp_unslash( $_POST['_wp_http_referer'] ) );
+		if ( $referer && wp_validate_redirect( $referer, $redirect ) === $referer ) {
+			$redirect = $referer;
+		}
+	}
+	$state = 'error';
+	$nonce = isset( $_POST['alexandra_newsletter_nonce'] ) && is_string( $_POST['alexandra_newsletter_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['alexandra_newsletter_nonce'] ) ) : '';
+	$email = isset( $_POST['email'] ) && is_string( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	$honeypot = isset( $_POST['website'] ) && is_string( $_POST['website'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['website'] ) ) ) : '';
+	if ( $honeypot ) {
+		$state = 'success';
+	} elseif ( ! $nonce || ! wp_verify_nonce( $nonce, 'alexandra_newsletter' ) ) {
+		$state = 'error';
+	} elseif ( ! $email || strlen( $email ) > 254 || ! is_email( $email ) ) {
+		$state = 'invalid';
+	} else {
+		$recipient = apply_filters( 'alexandra_newsletter_recipient', get_option( 'admin_email' ) );
+		if ( is_email( $recipient ) ) {
+			$subject = sprintf( __( 'Newsletter request from %s', 'alexandra' ), get_bloginfo( 'name' ) );
+			$message = sprintf( __( 'A visitor requested to join the newsletter: %s', 'alexandra' ), $email );
+			if ( wp_mail( $recipient, $subject, $message, array( 'Reply-To: ' . $email ) ) ) {
+				$state = 'success';
+			}
+		}
+	}
+
+	if ( isset( $_POST['ara_newsletter_ajax'] ) && '1' === $_POST['ara_newsletter_ajax'] ) {
+		if ( 'success' === $state ) {
+			wp_send_json_success( array( 'message' => ara_newsletter_message( $state ), 'state' => $state ) );
+		}
+		wp_send_json_error( array( 'message' => ara_newsletter_message( $state ), 'state' => $state ) );
+	}
+	wp_safe_redirect( add_query_arg( 'newsletter', $state, remove_query_arg( 'newsletter', $redirect ) ) . '#newsletter-status' );
+	exit;
+}
+add_action( 'admin_post_alexandra_newsletter', 'ara_handle_newsletter' );
+add_action( 'admin_post_nopriv_alexandra_newsletter', 'ara_handle_newsletter' );
+
 function alexandra_scripts() {
-	wp_enqueue_style( 'alexandra-google-fonts', 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap', array(), null );
 	wp_enqueue_style( 'alexandra-theme', get_template_directory_uri() . '/assets/css/theme.css', array(), ALEXANDRA_VERSION );
 	wp_enqueue_script( 'alexandra-nav', get_template_directory_uri() . '/assets/js/nav.js', array(), ALEXANDRA_VERSION, true );
 }
@@ -82,27 +473,27 @@ function alexandra_setup() {
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'html5', array( 'caption', 'comment-form', 'comment-list', 'gallery', 'search-form', 'style', 'script' ) );
 	add_theme_support( 'custom-logo', array(
-		'height'      => 300,
-		'width'       => 300,
+		'height' => 300,
+		'width' => 300,
 		'flex-height' => true,
-		'flex-width'  => true,
+		'flex-width' => true,
 	) );
 	add_theme_support( 'menus' );
 	register_nav_menus( array(
 		'primary' => __( 'Primary Menu', 'alexandra' ),
-		'footer'  => __( 'Footer Menu', 'alexandra' ),
+		'footer' => __( 'Footer Menu', 'alexandra' ),
 	) );
 }
 add_action( 'after_setup_theme', 'alexandra_setup' );
 
 function alexandra_widgets() {
 	register_sidebar( array(
-		'name'          => __( 'Footer Widget Area', 'alexandra' ),
-		'id'            => 'sidebar-1',
+		'name' => __( 'Footer Widget Area', 'alexandra' ),
+		'id' => 'sidebar-1',
 		'before_widget' => '<div class="widget %2$s">',
-		'after_widget'  => '</div>',
-		'before_title'  => '<h3 class="widget-title">',
-		'after_title'   => '</h3>',
+		'after_widget' => '</div>',
+		'before_title' => '<h3 class="widget-title">',
+		'after_title' => '</h3>',
 	) );
 }
 add_action( 'widgets_init', 'alexandra_widgets' );

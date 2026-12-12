@@ -18,7 +18,7 @@
 <p>Practices like Reiki, meditation, and spiritual mentorship can support you through these cycles, helping you release what is ready to be released and trust the timing of your own growth.</p>
 <p>The path of healing is not about perfection. It is about returning, again and again, to wholeness.</p>
       <div style="margin-top:48px;padding-top:28px;border-top:1px solid #E5DDEF;">
-        <a class="btn-outline" href="<?php echo home_url('blog'); ?>"><span>&larr; Back to Blog</span></a>
+        <a class="btn-outline" href="<?php echo esc_url( ara_content_url('blog') ); ?>"><span>&larr; Back to Blog</span></a>
       </div>
     </div>
   </section>

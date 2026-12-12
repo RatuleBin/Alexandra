@@ -18,7 +18,7 @@
 <p>After the session, many people feel calmer, clearer, and more grounded. It can be helpful to drink water, rest if needed, and give yourself a little space to integrate the experience.</p>
 <p>If you feel drawn to Reiki, a session can be a beautiful first step into this healing tradition.</p>
       <div style="margin-top:48px;padding-top:28px;border-top:1px solid #E5DDEF;">
-        <a class="btn-outline" href="<?php echo home_url('blog'); ?>"><span>&larr; Back to Blog</span></a>
+        <a class="btn-outline" href="<?php echo esc_url( ara_content_url('blog') ); ?>"><span>&larr; Back to Blog</span></a>
       </div>
     </div>
   </section>

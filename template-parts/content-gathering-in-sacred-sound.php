@@ -18,7 +18,7 @@
 <p>You do not need any prior experience to participate. Sacred sound gatherings are welcoming spaces where everyone can come as they are and be guided into the practice.</p>
 <p>In a world that often feels noisy and fragmented, gathering in sacred sound is a way to return to harmony &mdash; within ourselves and with one another.</p>
       <div style="margin-top:48px;padding-top:28px;border-top:1px solid #E5DDEF;">
-        <a class="btn-outline" href="<?php echo home_url('blog'); ?>"><span>&larr; Back to Blog</span></a>
+        <a class="btn-outline" href="<?php echo esc_url( ara_content_url('blog') ); ?>"><span>&larr; Back to Blog</span></a>
       </div>
     </div>
   </section>

@@ -114,42 +114,42 @@
   </section>
 
   <section class="content-section cream">
-    <div class="offer-grid" style="grid-template-columns: repeat(2, 1fr);">
+    <div class="offer-grid blog-grid">
       <article class="offer-card" style="padding:44px 40px;">
         <p style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#9572B0;margin-bottom:14px;">Reiki</p>
-        <h3 style="font-size:34px;margin-bottom:14px;"><a href="what-to-expect-first-reiki-session" style="color:#493B53;text-decoration:none;">What to Expect in Your First Reiki Session</a></h3>
+        <h3 style="font-size:34px;margin-bottom:14px;"><a href="/what-to-expect-first-reiki-session/" style="color:#493B53;text-decoration:none;">What to Expect in Your First Reiki Session</a></h3>
         <p style="margin-bottom:22px;">A gentle guide for anyone curious about receiving Reiki for the first time &mdash; what happens, how it feels, and how to prepare.</p>
-        <a class="btn-outline" href="what-to-expect-first-reiki-session"><span>Read More</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn-outline" href="/what-to-expect-first-reiki-session/"><span>Read More</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
       </article>
       <article class="offer-card" style="padding:44px 40px;">
         <p style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#9572B0;margin-bottom:14px;">Mantra</p>
-        <h3 style="font-size:34px;margin-bottom:14px;"><a href="five-minutes-of-mantra-daily-practice" style="color:#493B53;text-decoration:none;">Five Minutes of Mantra: A Daily Practice</a></h3>
+        <h3 style="font-size:34px;margin-bottom:14px;"><a href="/five-minutes-of-mantra-daily-practice/" style="color:#493B53;text-decoration:none;">Five Minutes of Mantra: A Daily Practice</a></h3>
         <p style="margin-bottom:22px;">How a simple daily mantra practice can bring calm, focus, and spiritual connection into even the busiest life.</p>
-        <a class="btn-outline" href="five-minutes-of-mantra-daily-practice"><span>Read More</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn-outline" href="/five-minutes-of-mantra-daily-practice/"><span>Read More</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
       </article>
       <article class="offer-card" style="padding:44px 40px;">
         <p style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#9572B0;margin-bottom:14px;">Pilgrimage</p>
-        <h3 style="font-size:34px;margin-bottom:14px;"><a href="why-a-pilgrimage-to-india-changes-you" style="color:#493B53;text-decoration:none;">Why a Pilgrimage to India Changes You</a></h3>
+        <h3 style="font-size:34px;margin-bottom:14px;"><a href="/why-a-pilgrimage-to-india-changes-you/" style="color:#493B53;text-decoration:none;">Why a Pilgrimage to India Changes You</a></h3>
         <p style="margin-bottom:22px;">Reflections on the transformative power of sacred travel and the living spiritual traditions of India.</p>
-        <a class="btn-outline" href="why-a-pilgrimage-to-india-changes-you"><span>Read More</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn-outline" href="/why-a-pilgrimage-to-india-changes-you/"><span>Read More</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
       </article>
       <article class="offer-card" style="padding:44px 40px;">
         <p style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#9572B0;margin-bottom:14px;">Healing</p>
-        <h3 style="font-size:34px;margin-bottom:14px;"><a href="healing-is-not-linear" style="color:#493B53;text-decoration:none;">Healing Is Not Linear</a></h3>
+        <h3 style="font-size:34px;margin-bottom:14px;"><a href="/healing-is-not-linear/" style="color:#493B53;text-decoration:none;">Healing Is Not Linear</a></h3>
         <p style="margin-bottom:22px;">On the spiraling nature of healing and why returning to old layers is often a sign of deeper growth, not regression.</p>
-        <a class="btn-outline" href="healing-is-not-linear"><span>Read More</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn-outline" href="/healing-is-not-linear/"><span>Read More</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
       </article>
       <article class="offer-card" style="padding:44px 40px;">
         <p style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#9572B0;margin-bottom:14px;">Mentorship</p>
-        <h3 style="font-size:34px;margin-bottom:14px;"><a href="finding-a-spiritual-mentor" style="color:#493B53;text-decoration:none;">Finding a Spiritual Mentor</a></h3>
+        <h3 style="font-size:34px;margin-bottom:14px;"><a href="/finding-a-spiritual-mentor/" style="color:#493B53;text-decoration:none;">Finding a Spiritual Mentor</a></h3>
         <p style="margin-bottom:22px;">What to look for in a spiritual mentor and how the right guidance can support your growth and inner clarity.</p>
-        <a class="btn-outline" href="finding-a-spiritual-mentor"><span>Read More</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn-outline" href="/finding-a-spiritual-mentor/"><span>Read More</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
       </article>
       <article class="offer-card" style="padding:44px 40px;">
         <p style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#9572B0;margin-bottom:14px;">Sacred Sound</p>
-        <h3 style="font-size:34px;margin-bottom:14px;"><a href="gathering-in-sacred-sound" style="color:#493B53;text-decoration:none;">Gathering in Sacred Sound</a></h3>
+        <h3 style="font-size:34px;margin-bottom:14px;"><a href="/gathering-in-sacred-sound/" style="color:#493B53;text-decoration:none;">Gathering in Sacred Sound</a></h3>
         <p style="margin-bottom:22px;">How sound, mantra, and collective practice create a space for healing, peace, and spiritual connection.</p>
-        <a class="btn-outline" href="gathering-in-sacred-sound"><span>Read More</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn-outline" href="/gathering-in-sacred-sound/"><span>Read More</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
       </article>
     </div>
   </section>
@@ -197,7 +197,7 @@
         <p style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#9572B0;margin-bottom:14px;">Podcast</p>
         <h3>Spiritual Wealth</h3>
         <p style="margin-bottom:22px;">Conversations, guided practices, and reflections on Reiki, Vedic Healing, meditation, mantra, and the spiritual path.</p>
-        <a class="btn-outline" href="spiritual-wealth-podcast"><span>Listen Now</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn-outline" href="/spiritual-wealth-podcast/"><span>Listen Now</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
       <div class="offer-card">
         <p style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#9572B0;margin-bottom:14px;">Stay informed</p>
@@ -238,7 +238,7 @@
 <p>It is also important that a mentor's teachings are rooted in genuine experience and integrity. Look for someone who embodies the values they teach.</p>
 <p>The right mentor can be a steady light along the way &mdash; someone who walks beside you as you discover your own path.</p>
       <div style="margin-top:48px;padding-top:28px;border-top:1px solid #E5DDEF;">
-        <a class="btn-outline" href="blog"><span>&larr; Back to Blog</span></a>
+        <a class="btn-outline" href="/blog/"><span>&larr; Back to Blog</span></a>
       </div>
     </div>
   </section>
@@ -273,7 +273,7 @@
 <p>Over time, this small daily practice can help calm mental chatter, reduce stress, and create a sense of inner steadiness. The key is consistency &mdash; a few minutes each day is more powerful than an occasional long session.</p>
 <p>Mantra reminds us that the sacred is not far away. It is available in the breath, in sound, and in the willingness to pause and connect.</p>
       <div style="margin-top:48px;padding-top:28px;border-top:1px solid #E5DDEF;">
-        <a class="btn-outline" href="blog"><span>&larr; Back to Blog</span></a>
+        <a class="btn-outline" href="/blog/"><span>&larr; Back to Blog</span></a>
       </div>
     </div>
   </section>
@@ -308,7 +308,7 @@
 <p>You do not need any prior experience to participate. Sacred sound gatherings are welcoming spaces where everyone can come as they are and be guided into the practice.</p>
 <p>In a world that often feels noisy and fragmented, gathering in sacred sound is a way to return to harmony &mdash; within ourselves and with one another.</p>
       <div style="margin-top:48px;padding-top:28px;border-top:1px solid #E5DDEF;">
-        <a class="btn-outline" href="blog"><span>&larr; Back to Blog</span></a>
+        <a class="btn-outline" href="/blog/"><span>&larr; Back to Blog</span></a>
       </div>
     </div>
   </section>
@@ -466,7 +466,7 @@
 <p>Practices like Reiki, meditation, and spiritual mentorship can support you through these cycles, helping you release what is ready to be released and trust the timing of your own growth.</p>
 <p>The path of healing is not about perfection. It is about returning, again and again, to wholeness.</p>
       <div style="margin-top:48px;padding-top:28px;border-top:1px solid #E5DDEF;">
-        <a class="btn-outline" href="blog"><span>&larr; Back to Blog</span></a>
+        <a class="btn-outline" href="/blog/"><span>&larr; Back to Blog</span></a>
       </div>
     </div>
   </section>
@@ -497,8 +497,8 @@
       <p class="lead">Since 1990, I have helped people experience the healing power of Reiki and explore the deeper dimensions of energy, consciousness, and spiritual practice.</p>
       <p class="lead">Whether you are seeking healing for yourself or wish to learn how to work with energy, welcome.</p>
       <div class="hero-actions">
-        <a class="btn-pill" href="private-sessions"><span>Receive Healing</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <a class="btn-outline" href="reiki"><span>Learn Reiki</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn-pill" href="/private-sessions/"><span>Receive Healing</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn-outline" href="/reiki/"><span>Learn Reiki</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
     <div class="home-hero-right">
@@ -524,7 +524,7 @@
             <h3>American Reiki Academy</h3>
             <p>Learn to heal with your hands through traditional Reiki training at the American Reiki Academy. Drawing upon more than 35 years of experience practicing and teaching Reiki. I have trained thousands of students to become accomplished Reiki practitioners and Reiki Masters.</p>
           </div>
-          <a class="card-link" href="reiki"><span>Explore Reiki Training</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="card-link" href="/reiki/"><span>Explore Reiki Training</span><span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
 
@@ -536,7 +536,7 @@
             <h3>Private Sessions</h3>
             <p>Receive private healing to restore balance, release deep patterns, and bring greater clarity, peace and well-being.</p>
           </div>
-          <a class="card-link" href="private-sessions"><span>Explore Healing Sessions</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="card-link" href="/private-sessions/"><span>Explore Healing Sessions</span><span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
 
@@ -549,7 +549,7 @@
             <p>Deepen your spiritual practice and cultivate a greater connection to the sacred through ancient healing practices from India, including meditation, mantra, pranayama, sacred sound, yantra, and ritual.</p>
             <p>Since 1998, I have practiced and taught Vedic Healing, guiding many students in these sacred traditions so they may enhance their lives.</p>
           </div>
-          <a class="card-link" href="vedic-healing"><span>Explore Vedic Healing Center</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="card-link" href="/vedic-healing/"><span>Explore Vedic Healing Center</span><span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
 
@@ -561,7 +561,7 @@
             <h3>Spiritual Mentorship</h3>
             <p>Experience a highly personalized mentorship with ongoing guidance in real time as your life unfolds. Bring your questions, problems, and challenges into a dedicated private space where I offer spiritual guidance, intuitive insight, and energy healing practices designed specifically for you, helping you move beyond limitations and step into a new, powerful chapter of your life.</p>
           </div>
-          <a class="card-link" href="spiritual-mentorship"><span>Explore Spiritual Mentorship</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="card-link" href="/spiritual-mentorship/"><span>Explore Spiritual Mentorship</span><span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
 
@@ -573,7 +573,7 @@
             <h3>Gatherings</h3>
             <p>Participate in gatherings that combine the immersive experience of a sound bath with meditation, Sanskrit mantra chanting, Reiki, and spiritual practices inspired by the Vedic traditions of India. Enter a state of inner peace, healing, and a deeper connection with the Divine.</p>
           </div>
-          <a class="card-link" href="gatherings"><span>Explore Gatherings</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="card-link" href="/gatherings/"><span>Explore Gatherings</span><span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
 
@@ -585,7 +585,7 @@
             <h3>Pilgrimages to India</h3>
             <p>Join me for an intimate spiritual and cultural journey through India. Drawing upon decades of experience leading pilgrimages and my lifelong connection to India&rsquo;s sacred spiritual traditions, I offer a deeply meaningful and transformative experience.</p>
           </div>
-          <a class="card-link" href="pilgrimages-to-india"><span>Explore Pilgrimages</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="card-link" href="/pilgrimages-to-india/"><span>Explore Pilgrimages</span><span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
     </div>
@@ -606,7 +606,7 @@
       <p class="body-text">The teachings and experiences I have received over the years form the foundation of what I share today through the American Reiki Academy and the Vedic Healing Center.</p>
       <p class="body-text">I invite you to explore the offerings here, which can help you blossom spiritually and realize your own unique and beautiful destiny.</p>
       <div class="btn-row">
-        <a class="btn-outline" href="about"><span>Read My Story</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn-outline" href="/about/"><span>Read My Story</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </section>
@@ -648,7 +648,7 @@
       <h2 class="section-heading">Spiritual Wealth Podcast</h2>
       <p class="subhead">Exploring Reiki, Vedic Healing, meditation, mantra, and the spiritual path.</p>
       <p class="body-text">Spiritual Wealth is an extension of my work, offering conversations, guided practices, and reflections drawn from decades of healing, teaching, and spiritual practice.</p>
-      <a class="btn-outline" href="spiritual-wealth-podcast"><span>Listen to Spiritual Wealth</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="btn-outline" href="/spiritual-wealth-podcast/"><span>Listen to Spiritual Wealth</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="podcast-right">
       <div class="podcast-image-wrap">
@@ -668,10 +668,7 @@
     <div class="section-eyebrow" style="justify-content:center;"><span class="line" aria-hidden="true"></span><span class="text">Newsletter</span></div>
     <h2 class="section-heading">Stay Connected</h2>
     <p class="subtext">Receive information about classes, gatherings and other offerings from Alexandra Savithri Amba, the American Reiki Academy, and the Vedic Healing Center.</p>
-    <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Thank you'; this.querySelector('input').value='';">
-      <input type="email" name="email" placeholder="Email Address" aria-label="Email address">
-      <button type="submit">Join the List</button>
-    </form>
+    [alexandra_newsletter]
   </section>
 
 
@@ -778,7 +775,7 @@
           <p class="cta-card-desc">Discover the Vedic practices that inspire these journeys &mdash; meditation, mantra, pranayama, and sacred ritual.</p>
         </div>
         <div class="cta-card-bottom">
-          <a class="btn-pill" href="vedic-healing">
+          <a class="btn-pill" href="/vedic-healing/">
             <span>Explore Vedic Healing</span>
             <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
@@ -1196,7 +1193,7 @@
           <p class="cta-card-desc">You may also wish to begin with a private healing session &mdash; a restorative experience to bring balance, clarity, and renewal.</p>
         </div>
         <div class="cta-card-bottom">
-          <a class="btn-pill" href="private-sessions">
+          <a class="btn-pill" href="/private-sessions/">
             <span>Explore Healing Sessions</span>
             <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
@@ -1341,7 +1338,7 @@
       <p>This website may contain links to external websites, social media platforms, podcast services, or other third-party resources. These links are provided for convenience or informational purposes. We are not responsible for the availability, content, security, or practices of independent third-party websites.</p>
 
       <h2>11. Privacy</h2>
-      <p>Your use of this website is also subject to our <a href="privacy-policy">Privacy Policy</a>, which explains how personal information may be collected, used, and protected.</p>
+      <p>Your use of this website is also subject to our <a href="/privacy-policy/">Privacy Policy</a>, which explains how personal information may be collected, used, and protected.</p>
 
       <h2>12. Limitation of Liability</h2>
       <p>To the extent permitted by applicable law, Alexandra Savithri, the American Reiki Academy, and the Vedic Healing Center will not be liable for indirect, incidental, special, or consequential damages arising from your use of this website or participation in our offerings.</p>
@@ -1480,7 +1477,7 @@
           <p class="cta-card-desc">Experience meditation, mantra, and sacred sound in a welcoming group setting through our sacred gatherings.</p>
         </div>
         <div class="cta-card-bottom">
-          <a class="btn-pill" href="gatherings">
+          <a class="btn-pill" href="/gatherings/">
             <span>Explore Gatherings</span>
             <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
@@ -1519,7 +1516,7 @@
 <p>After the session, many people feel calmer, clearer, and more grounded. It can be helpful to drink water, rest if needed, and give yourself a little space to integrate the experience.</p>
 <p>If you feel drawn to Reiki, a session can be a beautiful first step into this healing tradition.</p>
       <div style="margin-top:48px;padding-top:28px;border-top:1px solid #E5DDEF;">
-        <a class="btn-outline" href="blog"><span>&larr; Back to Blog</span></a>
+        <a class="btn-outline" href="/blog/"><span>&larr; Back to Blog</span></a>
       </div>
     </div>
   </section>
@@ -1554,7 +1551,7 @@
 <p>Pilgrimage also invites simplicity. Away from familiar routines, you become more present. You notice more. You listen more deeply &mdash; to the place, to others, and to yourself.</p>
 <p>For many, a pilgrimage to India is not just a memorable trip. It is a turning point, a remembrance of what matters most.</p>
       <div style="margin-top:48px;padding-top:28px;border-top:1px solid #E5DDEF;">
-        <a class="btn-outline" href="blog"><span>&larr; Back to Blog</span></a>
+        <a class="btn-outline" href="/blog/"><span>&larr; Back to Blog</span></a>
       </div>
     </div>
   </section>

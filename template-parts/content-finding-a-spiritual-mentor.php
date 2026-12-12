@@ -18,7 +18,7 @@
 <p>It is also important that a mentor's teachings are rooted in genuine experience and integrity. Look for someone who embodies the values they teach.</p>
 <p>The right mentor can be a steady light along the way &mdash; someone who walks beside you as you discover your own path.</p>
       <div style="margin-top:48px;padding-top:28px;border-top:1px solid #E5DDEF;">
-        <a class="btn-outline" href="<?php echo home_url('blog'); ?>"><span>&larr; Back to Blog</span></a>
+        <a class="btn-outline" href="<?php echo esc_url( ara_content_url('blog') ); ?>"><span>&larr; Back to Blog</span></a>
       </div>
     </div>
   </section>

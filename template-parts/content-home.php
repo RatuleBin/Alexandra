@@ -15,8 +15,8 @@
       <p class="lead">Since 1990, I have helped people experience the healing power of Reiki and explore the deeper dimensions of energy, consciousness, and spiritual practice.</p>
       <p class="lead">Whether you are seeking healing for yourself or wish to learn how to work with energy, welcome.</p>
       <div class="hero-actions">
-        <a class="btn-pill" href="<?php echo home_url('private-sessions'); ?>"><span>Receive Healing</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <a class="btn-outline" href="<?php echo home_url('reiki'); ?>"><span>Learn Reiki</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn-pill" href="<?php echo esc_url( ara_content_url('private-sessions') ); ?>"><span>Receive Healing</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn-outline" href="<?php echo esc_url( ara_content_url('reiki') ); ?>"><span>Learn Reiki</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
     <div class="home-hero-right">
@@ -42,7 +42,7 @@
             <h3>American Reiki Academy</h3>
             <p>Learn to heal with your hands through traditional Reiki training at the American Reiki Academy. Drawing upon more than 35 years of experience practicing and teaching Reiki. I have trained thousands of students to become accomplished Reiki practitioners and Reiki Masters.</p>
           </div>
-          <a class="card-link" href="<?php echo home_url('reiki'); ?>"><span>Explore Reiki Training</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="card-link" href="<?php echo esc_url( ara_content_url('reiki') ); ?>"><span>Explore Reiki Training</span><span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
 
@@ -54,7 +54,7 @@
             <h3>Private Sessions</h3>
             <p>Receive private healing to restore balance, release deep patterns, and bring greater clarity, peace and well-being.</p>
           </div>
-          <a class="card-link" href="<?php echo home_url('private-sessions'); ?>"><span>Explore Healing Sessions</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="card-link" href="<?php echo esc_url( ara_content_url('private-sessions') ); ?>"><span>Explore Healing Sessions</span><span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
 
@@ -67,7 +67,7 @@
             <p>Deepen your spiritual practice and cultivate a greater connection to the sacred through ancient healing practices from India, including meditation, mantra, pranayama, sacred sound, yantra, and ritual.</p>
             <p>Since 1998, I have practiced and taught Vedic Healing, guiding many students in these sacred traditions so they may enhance their lives.</p>
           </div>
-          <a class="card-link" href="<?php echo home_url('vedic-healing'); ?>"><span>Explore Vedic Healing Center</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="card-link" href="<?php echo esc_url( ara_content_url('vedic-healing') ); ?>"><span>Explore Vedic Healing Center</span><span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
 
@@ -79,7 +79,7 @@
             <h3>Spiritual Mentorship</h3>
             <p>Experience a highly personalized mentorship with ongoing guidance in real time as your life unfolds. Bring your questions, problems, and challenges into a dedicated private space where I offer spiritual guidance, intuitive insight, and energy healing practices designed specifically for you, helping you move beyond limitations and step into a new, powerful chapter of your life.</p>
           </div>
-          <a class="card-link" href="<?php echo home_url('spiritual-mentorship'); ?>"><span>Explore Spiritual Mentorship</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="card-link" href="<?php echo esc_url( ara_content_url('spiritual-mentorship') ); ?>"><span>Explore Spiritual Mentorship</span><span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
 
@@ -91,7 +91,7 @@
             <h3>Gatherings</h3>
             <p>Participate in gatherings that combine the immersive experience of a sound bath with meditation, Sanskrit mantra chanting, Reiki, and spiritual practices inspired by the Vedic traditions of India. Enter a state of inner peace, healing, and a deeper connection with the Divine.</p>
           </div>
-          <a class="card-link" href="<?php echo home_url('gatherings'); ?>"><span>Explore Gatherings</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="card-link" href="<?php echo esc_url( ara_content_url('gatherings') ); ?>"><span>Explore Gatherings</span><span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
 
@@ -103,7 +103,7 @@
             <h3>Pilgrimages to India</h3>
             <p>Join me for an intimate spiritual and cultural journey through India. Drawing upon decades of experience leading pilgrimages and my lifelong connection to India&rsquo;s sacred spiritual traditions, I offer a deeply meaningful and transformative experience.</p>
           </div>
-          <a class="card-link" href="<?php echo home_url('pilgrimages-to-india'); ?>"><span>Explore Pilgrimages</span><span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="card-link" href="<?php echo esc_url( ara_content_url('pilgrimages-to-india') ); ?>"><span>Explore Pilgrimages</span><span class="arr" aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
     </div>
@@ -124,7 +124,7 @@
       <p class="body-text">The teachings and experiences I have received over the years form the foundation of what I share today through the American Reiki Academy and the Vedic Healing Center.</p>
       <p class="body-text">I invite you to explore the offerings here, which can help you blossom spiritually and realize your own unique and beautiful destiny.</p>
       <div class="btn-row">
-        <a class="btn-outline" href="<?php echo home_url('about'); ?>"><span>Read My Story</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn-outline" href="<?php echo esc_url( ara_content_url('about') ); ?>"><span>Read My Story</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </section>
@@ -166,7 +166,7 @@
       <h2 class="section-heading">Spiritual Wealth Podcast</h2>
       <p class="subhead">Exploring Reiki, Vedic Healing, meditation, mantra, and the spiritual path.</p>
       <p class="body-text">Spiritual Wealth is an extension of my work, offering conversations, guided practices, and reflections drawn from decades of healing, teaching, and spiritual practice.</p>
-      <a class="btn-outline" href="<?php echo home_url('spiritual-wealth-podcast'); ?>"><span>Listen to Spiritual Wealth</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="btn-outline" href="<?php echo esc_url( ara_content_url('spiritual-wealth-podcast') ); ?>"><span>Listen to Spiritual Wealth</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="podcast-right">
       <div class="podcast-image-wrap">
@@ -186,10 +186,7 @@
     <div class="section-eyebrow" style="justify-content:center;"><span class="line" aria-hidden="true"></span><span class="text">Newsletter</span></div>
     <h2 class="section-heading">Stay Connected</h2>
     <p class="subtext">Receive information about classes, gatherings and other offerings from Alexandra Savithri Amba, the American Reiki Academy, and the Vedic Healing Center.</p>
-    <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Thank you'; this.querySelector('input').value='';">
-      <input type="email" name="email" placeholder="Email Address" aria-label="Email address">
-      <button type="submit">Join the List</button>
-    </form>
+    <?php echo ara_newsletter_form(); ?>
   </section>
 
 

@@ -71,7 +71,7 @@
       <p>This website may contain links to external websites, social media platforms, podcast services, or other third-party resources. These links are provided for convenience or informational purposes. We are not responsible for the availability, content, security, or practices of independent third-party websites.</p>
 
       <h2>11. Privacy</h2>
-      <p>Your use of this website is also subject to our <a href="<?php echo home_url('privacy-policy'); ?>">Privacy Policy</a>, which explains how personal information may be collected, used, and protected.</p>
+      <p>Your use of this website is also subject to our <a href="<?php echo esc_url( ara_content_url('privacy-policy') ); ?>">Privacy Policy</a>, which explains how personal information may be collected, used, and protected.</p>
 
       <h2>12. Limitation of Liability</h2>
       <p>To the extent permitted by applicable law, Alexandra Savithri, the American Reiki Academy, and the Vedic Healing Center will not be liable for indirect, incidental, special, or consequential damages arising from your use of this website or participation in our offerings.</p>

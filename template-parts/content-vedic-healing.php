@@ -116,7 +116,7 @@
           <p class="cta-card-desc">Experience meditation, mantra, and sacred sound in a welcoming group setting through our sacred gatherings.</p>
         </div>
         <div class="cta-card-bottom">
-          <a class="btn-pill" href="<?php echo home_url('gatherings'); ?>">
+          <a class="btn-pill" href="<?php echo esc_url( ara_content_url('gatherings') ); ?>">
             <span>Explore Gatherings</span>
             <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
