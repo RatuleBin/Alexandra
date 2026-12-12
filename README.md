@@ -45,6 +45,7 @@ The original site was exported as a static HTML workspace. This theme keeps **ev
 2. In WordPress, go to **Appearance → Themes** and activate **Alexandra**.
 3. (Recommended) Go to **Tools → Import → WordPress** and import `content/alexandra-content.xml` so the Pages/Posts exist in the database. Set the imported "Home" page as the static front page under **Settings → Reading**.
 4. The theme renders correctly even **without** the import because each page falls back to its `template-parts/content-<slug>.php`. The bundled links also work with WordPress’s default permalink setting; if you import the content, edits made in WordPress are displayed instead of the bundled copy.
+5. Existing installations that imported the unmodified 1.0.3 Reiki page receive the refreshed bundled Reiki content automatically; custom edits to that page are preserved. No re-import is necessary.
 
 ## Navigation
 
