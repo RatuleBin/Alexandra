@@ -983,3 +983,88 @@ button { cursor: pointer; }
   .reiki-disclaimer { padding: 85px 24px; }
   .reiki-disclaimer-heading h2 { font-size: 11px; text-align: left; }
 }
+
+/* ===== VEDIC HEALING CENTER ===== */
+.vedic-hero .page-hero-content { flex-basis: 53%; width: 53%; min-width: 0; padding: 90px 101px; }
+.vedic-hero .page-hero-image { flex-basis: 47%; width: 47%; min-width: 0; }
+.vedic-hero .page-hero-image::after { opacity: .5; }
+.vedic-hero .page-hero-title { max-width: 650px; }
+.vedic-hero-subtitle, .vedic-hero-intro { width: 100%; max-width: 650px; padding: 0 0 16px; border-bottom: 1px solid rgba(149,114,176,.2); color: #493B53; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 400; line-height: 26px; }
+.vedic-hero-subtitle { margin: 16px 0 0; }
+.vedic-hero-intro { margin: 0 0 16px; }
+.vedic-hero-copy { width: 100%; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 400; line-height: 1.85em; }
+.vedic-hero-copy p { margin: 0; }
+.vedic-hero-copy strong { font-weight: 700; }
+
+.vedic-split { display: flex; min-height: 680px; gap: 0; background: #F5F0FA; }
+.vedic-split-image { position: relative; flex: 0 1 47%; width: 47%; min-width: 0; min-height: 680px; overflow: hidden; }
+.vedic-split-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vedic-split-image::after { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(73,59,83,.2) 0%, rgba(0,0,0,0) 55%); opacity: .5; content: ''; pointer-events: none; }
+.vedic-what-image img { object-position: center left; }
+.vedic-why-image img { object-position: top center; }
+.vedic-split-content { display: flex; flex: 0 1 53%; width: 53%; min-width: 0; flex-direction: column; justify-content: center; gap: 20px; padding: 90px 101px; }
+.vedic-heading { margin: 0; color: #30263D; font-family: 'Newsreader', serif; font-size: 45px; font-weight: 400; line-height: 1.25em; letter-spacing: -2.2px; }
+.vedic-split-content p { margin: 0; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 400; line-height: 1.85em; }
+.vedic-why { flex-direction: row-reverse; }
+
+.vedic-training { display: flex; gap: 80px; padding: 115px 101px 125px; background: #EEE8F8; }
+.vedic-training-intro { display: flex; flex: 0 1 37.5%; width: 37.5%; min-width: 0; flex-direction: column; justify-content: center; }
+.vedic-training-intro .vedic-heading { margin: 0 0 20px; }
+.vedic-training-intro p { margin: 0 0 15px; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; line-height: 1.7em; }
+.vedic-training-action { margin-top: 20px; }
+.vedic-training-details { display: flex; flex: 0 1 50%; width: 50%; min-width: 0; flex-direction: column; gap: 20px; }
+.vedic-training-details h3 { margin: 0 0 10px; color: #493B53; font-family: 'Newsreader', serif; font-size: 36px; font-weight: 400; line-height: 1.12em; letter-spacing: 0; }
+.vedic-training-list { margin: 0 0 20px; padding: 0; list-style: none; }
+.vedic-training-list li { display: flex; align-items: center; gap: 20px; padding: 12px 0; border-bottom: 1px solid #FFFFFF2E; color: #696852; font-family: 'Newsreader', serif; font-size: 20px; font-weight: 400; line-height: 26px; }
+.vedic-training-number { flex: 0 0 auto; color: #B9A7D9; font-family: 'Newsreader', serif; font-size: 13px; font-weight: 400; line-height: 1.2em; letter-spacing: 0; }
+.vedic-training-note { margin: 0; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 400; line-height: 1.7em; }
+
+.vedic-temple { display: flex; gap: 80px; padding: 120px 115px; background: #fff; }
+.vedic-temple-heading { display: flex; flex: 0 1 37.5%; width: 37.5%; min-width: 0; flex-direction: column; justify-content: center; }
+.vedic-temple-copy { flex: 0 1 50%; width: 50%; min-width: 0; }
+.vedic-temple-copy p, .vedic-preserving-copy p { margin: 0; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 400; line-height: 1.85em; }
+.vedic-preserving { padding: 120px 115px; background: #F5F0FA; }
+.vedic-preserving-inner { display: flex; gap: 144px; padding-top: 65px; }
+.vedic-preserving-heading { display: flex; flex: 0 1 37.5%; width: 37.5%; min-width: 0; flex-direction: column; justify-content: center; }
+.vedic-preserving-copy { flex: 0 1 50.5%; width: 50.5%; min-width: 0; }
+
+@media (max-width: 1024px) {
+  .vedic-hero { min-height: 0; flex-direction: column; }
+  .vedic-hero .page-hero-content, .vedic-hero .page-hero-image { flex: none; width: 100%; }
+  .vedic-hero .page-hero-content { padding: 85px 40px 70px; }
+  .vedic-hero .page-hero-image { min-height: 520px; }
+  .vedic-hero .page-hero-title { font-size: 62px; letter-spacing: -2.8px; }
+  .vedic-split { min-height: 0; flex-direction: column; }
+  .vedic-split-image, .vedic-split-content { flex: none; width: 100%; }
+  .vedic-split-image { min-height: 520px; }
+  .vedic-split-content { padding: 85px 40px 70px; }
+  .vedic-heading { font-size: 38px; }
+  .vedic-training { padding: 100px 40px; }
+  .vedic-training-intro { flex-basis: 100%; width: 100%; }
+  .vedic-training-intro p, .vedic-training-note { max-width: 760px; }
+  .vedic-training-details h3 { font-size: 32px; }
+  .vedic-temple { padding: 115px 40px 85px; }
+  .vedic-temple-heading { flex-basis: 100%; width: 100%; }
+  .vedic-preserving { padding: 115px 40px 85px; }
+  .vedic-preserving-inner { flex-direction: column; gap: 38px; padding-top: 45px; }
+  .vedic-preserving-heading, .vedic-preserving-copy { flex: none; width: 100%; }
+}
+@media (max-width: 767px) {
+  .vedic-hero { flex-direction: row-reverse; flex-wrap: wrap-reverse; }
+  .vedic-hero .page-hero-content { padding: 85px 24px 70px; }
+  .vedic-hero .page-hero-image { min-height: 480px; }
+  .vedic-hero .page-hero-title { font-size: 55px; letter-spacing: -2.5px; }
+  .vedic-hero .eyebrow-text { font-size: 11px; }
+  .vedic-split-image { min-height: 480px; }
+  .vedic-split-content { padding: 85px 24px 70px; }
+  .vedic-heading { font-size: 32px; }
+  .vedic-training { flex-wrap: wrap; padding: 85px 24px; }
+  .vedic-training-intro, .vedic-training-details { flex: none; width: 100%; }
+  .vedic-training-intro p, .vedic-training-note { max-width: 100%; }
+  .vedic-training-details h3 { font-size: 29px; }
+  .vedic-training-list li { align-items: flex-start; flex-wrap: nowrap; }
+  .vedic-training-number { margin-top: 4px; }
+  .vedic-temple { flex-wrap: wrap; padding: 115px 24px 85px; }
+  .vedic-temple-heading, .vedic-temple-copy { flex: none; width: 100%; }
+  .vedic-preserving { padding: 0 24px 85px; }
+}
