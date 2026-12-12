@@ -45,7 +45,7 @@ The original site was exported as a static HTML workspace. This theme keeps **ev
 2. In WordPress, go to **Appearance → Themes** and activate **Alexandra**.
 3. (Recommended) Go to **Tools → Import → WordPress** and import `content/alexandra-content.xml` so the Pages/Posts exist in the database. Set the imported "Home" page as the static front page under **Settings → Reading**.
 4. The theme renders correctly even **without** the import because each page falls back to its `template-parts/content-<slug>.php`. The bundled links also work with WordPress’s default permalink setting; if you import the content, edits made in WordPress are displayed instead of the bundled copy.
-5. Existing installations that imported the unmodified bundled Reiki or Vedic Healing pages receive the refreshed content automatically; custom edits to those pages are preserved. No re-import is necessary.
+5. Existing installations that imported unmodified bundled content receive the refreshed Mentorship, Pilgrimages, Podcast, Digital Offerings, Blog, Privacy Policy, Terms & Conditions and six journal posts automatically, alongside the prior Reiki and Vedic Healing updates. Only exact bundled content is migrated; custom WordPress editor content and titles are preserved. No re-import is necessary. Fresh imports also include the journal categories, tags and comment settings.
 
 ## Navigation
 

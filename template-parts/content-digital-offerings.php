@@ -1,47 +1,17 @@
 <?php
-/**
- * Template part: digital-offerings
- */
+/** Template part: Digital Offerings. */
 ?>
-<section class="page-hero">
-    <div class="page-hero-image">
-      <img src="<?php echo get_template_directory_uri(); ?>/assets/images/image-1-scaled.jpg" alt="Digital spiritual offerings" style="object-position:center 40%;">
-    </div>
-    <div class="page-hero-content">
-      <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">Learn from anywhere</span></div>
-      <h1 class="page-hero-title">Digital <em>Offerings</em></h1>
-      <div class="page-hero-lead">
-        <p>Explore spiritual learning and healing resources you can access from anywhere. These offerings bring the teachings of the American Reiki Academy and Vedic Healing Center into your home and daily practice.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="content-section cream">
-    <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">Coming &amp; Available</span></div>
-    <h2 class="section-heading" style="margin-bottom:18px;">Study &amp; practice at your own pace</h2>
-    <p class="body-text" style="max-width:760px;margin-bottom:50px;">Digital offerings are designed to make these teachings accessible wherever you are, while preserving the depth and care of the tradition.</p>
-
-    <div class="offer-grid">
-      <div class="offer-card">
-        <p style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#9572B0;margin-bottom:14px;">Self-paced course</p>
-        <h3>Digital Reiki Level I</h3>
-        <p style="margin-bottom:22px;">Study Reiki Level I at your own pace through a comprehensive online course, with Reiki initiation provided upon completion via Zoom or in person.</p>
-        <a class="btn-outline" href="mailto:hello@americanreikiacademy.com?subject=Digital%20Reiki%20Level%20I%20Waitlist"><span>Join the Waitlist</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </div>
-      <div class="offer-card">
-        <p style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#9572B0;margin-bottom:14px;">Podcast</p>
-        <h3>Spiritual Wealth</h3>
-        <p style="margin-bottom:22px;">Conversations, guided practices, and reflections on Reiki, Vedic Healing, meditation, mantra, and the spiritual path.</p>
-        <a class="btn-outline" href="<?php echo esc_url( ara_content_url('spiritual-wealth-podcast') ); ?>"><span>Listen Now</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </div>
-      <div class="offer-card">
-        <p style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#9572B0;margin-bottom:14px;">Stay informed</p>
-        <h3>More Coming Soon</h3>
-        <p style="margin-bottom:22px;">New digital classes and resources are in development. Join the mailing list to be notified when new offerings become available.</p>
-        <a class="btn-outline" href="<?php echo esc_url( ara_content_url('home') ); ?>"><span>Stay Connected</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- FOOTER -->
+<section class="digital-hero" aria-labelledby="digital-title">
+  <span class="digital-ring digital-ring-outer" aria-hidden="true"></span>
+  <span class="digital-ring digital-ring-middle" aria-hidden="true"></span>
+  <span class="digital-ring digital-ring-inner" aria-hidden="true"></span>
+  <svg class="digital-symbol" viewBox="0 0 100 100" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M50 12C33 31 32 46 50 57C68 46 67 31 50 12ZM50 57C33 45 19 47 12 60C31 64 43 64 50 57ZM50 57C67 45 81 47 88 60C69 64 57 64 50 57ZM50 57C34 59 26 71 27 86C42 82 49 71 50 57ZM50 57C66 59 74 71 73 86C58 82 51 71 50 57Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M50 57V90M33 90H67" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <div class="digital-content">
+    <div class="digital-eyebrow"><span aria-hidden="true"></span><span>Restore &middot; Release &middot; Reconnect</span></div>
+    <p class="digital-badge">Coming Soon</p>
+    <h1 id="digital-title">Spiritual Teachings <em>&amp; Practices</em></h1>
+    <p class="digital-description">A collection of guided meditations, mantra practices, spiritual teachings, and other resources to support your healing and spiritual journey.</p>
+    <hr>
+    <p class="digital-note">New offerings will be added here as they become available.</p>
+  </div>
+</section>

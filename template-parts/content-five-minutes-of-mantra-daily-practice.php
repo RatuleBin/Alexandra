@@ -1,27 +1,17 @@
 <?php
-/**
- * Template part: five-minutes-of-mantra-daily-practice
- */
+/** Template part: five-minutes-of-mantra-daily-practice. */
 ?>
-<section class="simple-hero">
-    <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">Mantra</span></div>
-    <h1 class="page-hero-title" style="max-width:980px;">Five Minutes of Mantra: <em>A Daily Practice</em></h1>
-    <div class="page-hero-lead" style="margin-top:24px;max-width:760px;">
-      <p>A simple daily mantra practice can bring calm, focus, and spiritual connection into everyday life.</p>
-    </div>
-  </section>
-  <section class="simple-content">
-    <div class="content-wrap">
-      <p>You do not need hours of free time or a perfect meditation space to begin a spiritual practice. Even five minutes of mantra each day can create a meaningful shift in your mind and energy.</p>
-<p>Mantra is the practice of repeating sacred sound. In the Vedic tradition, Sanskrit mantras are understood to carry specific vibrations that support healing, clarity, protection, and spiritual awakening.</p>
-<p>To begin, choose a simple mantra and find a quiet place to sit comfortably. Close your eyes, take a few slow breaths, and repeat the mantra softly or silently. Let the sound become an anchor for your attention.</p>
-<p>Over time, this small daily practice can help calm mental chatter, reduce stress, and create a sense of inner steadiness. The key is consistency &mdash; a few minutes each day is more powerful than an occasional long session.</p>
-<p>Mantra reminds us that the sacred is not far away. It is available in the breath, in sound, and in the willingness to pause and connect.</p>
-      <div style="margin-top:48px;padding-top:28px;border-top:1px solid #E5DDEF;">
-        <a class="btn-outline" href="<?php echo esc_url( ara_content_url('blog') ); ?>"><span>&larr; Back to Blog</span></a>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- FOOTER -->
+<article class="ara-article" aria-labelledby="ara-article-title">
+  <?php echo ara_blog_article_header('five-minutes-of-mantra-daily-practice'); ?>
+  <div class="ara-article-body">
+<p>Mantra is one of the oldest and most accessible practices in the Vedic tradition. You do not need a special space, a long block of time, or any experience with Sanskrit.</p>
+<h2>A simple way to begin</h2>
+<ol><li>Sit comfortably with your spine tall and your hands resting in your lap.</li><li>Take three slow breaths, letting each exhale be longer than the inhale.</li><li>Choose one short mantra, such as <em>Om</em> or <em>Lokāḥ Samastāḥ Sukhino Bhavantu</em>, and repeat it quietly or aloud.</li><li>When your mind wanders, return to the sound without judgment.</li><li>After five minutes, sit in silence for a few breaths before opening your eyes.</li></ol>
+<h2>Why consistency matters</h2>
+<p>Five minutes every morning will teach you more than an hour once a month. The practice builds quietly, like a path worn into a field.</p>
+<blockquote><p>May all the beings in all the worlds be happy.</p></blockquote>
+<p>That line, the meaning of the mantra above, is a lovely intention to carry into the rest of your day.</p>
+  </div>
+  <div class="ara-article-comments"><?php echo ! empty( $GLOBALS['ara_bundled_importing'] ) ? '[alexandra_article_comments]' : do_shortcode('[alexandra_article_comments]'); ?></div>
+  <?php echo ara_blog_article_footer('five-minutes-of-mantra-daily-practice'); ?>
+</article>
