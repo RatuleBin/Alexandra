@@ -1,27 +1,17 @@
 <?php
-/**
- * Template part: why-a-pilgrimage-to-india-changes-you
- */
+/** Template part: why-a-pilgrimage-to-india-changes-you. */
 ?>
-<section class="simple-hero">
-    <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">Pilgrimage</span></div>
-    <h1 class="page-hero-title" style="max-width:980px;">Why a Pilgrimage to India <em>Changes You</em></h1>
-    <div class="page-hero-lead" style="margin-top:24px;max-width:760px;">
-      <p>Reflections on the transformative power of sacred travel and the living spiritual traditions of India.</p>
-    </div>
-  </section>
-  <section class="simple-content">
-    <div class="content-wrap">
-      <p>A pilgrimage is different from a vacation. It is a journey taken with intention &mdash; a willingness to be changed by what you encounter.</p>
-<p>India holds a unique place in the spiritual imagination of the world. It is a land where ancient traditions are still alive: temples filled with prayer, the sound of mantra at dawn, the fragrance of incense, and a culture that has honored the sacred for thousands of years.</p>
-<p>To walk through these places with reverence is to feel something shift inside. The outer journey becomes an inner one. You begin to see your life from a wider perspective, and the questions you carry may be met with unexpected clarity.</p>
-<p>Pilgrimage also invites simplicity. Away from familiar routines, you become more present. You notice more. You listen more deeply &mdash; to the place, to others, and to yourself.</p>
-<p>For many, a pilgrimage to India is not just a memorable trip. It is a turning point, a remembrance of what matters most.</p>
-      <div style="margin-top:48px;padding-top:28px;border-top:1px solid #E5DDEF;">
-        <a class="btn-outline" href="<?php echo esc_url( ara_content_url('blog') ); ?>"><span>&larr; Back to Blog</span></a>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- FOOTER -->
+<article class="ara-article" aria-labelledby="ara-article-title">
+  <?php echo ara_blog_article_header('why-a-pilgrimage-to-india-changes-you'); ?>
+  <div class="ara-article-body">
+<p>People return from India describing the same thing: something shifted, though it is hard to say exactly what. A pilgrimage is not a vacation with temples added. It is a journey with an intention at its center.</p>
+<h2>The pace of a pilgrimage</h2>
+<p>Days begin early, with meditation, chanting or quiet time at a sacred site. Between visits there is time to rest, share meals and talk. The slower rhythm is part of the teaching.</p>
+<h2>Sacred places, lived traditions</h2>
+<p>In India, temples, rivers and mountains are not museum pieces. They are places where people pray every day, and being present among them changes how you listen and how you see.</p>
+<h2>Bringing it home</h2>
+<p>The real work begins after the trip. A short daily practice, whether meditation, mantra or simple stillness, keeps the experience alive long after the luggage is unpacked.</p>
+  </div>
+  <div class="ara-article-comments"><?php echo ! empty( $GLOBALS['ara_bundled_importing'] ) ? '[alexandra_article_comments]' : do_shortcode('[alexandra_article_comments]'); ?></div>
+  <?php echo ara_blog_article_footer('why-a-pilgrimage-to-india-changes-you'); ?>
+</article>

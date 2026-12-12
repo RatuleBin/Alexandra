@@ -1,27 +1,19 @@
 <?php
-/**
- * Template part: what-to-expect-first-reiki-session
- */
+/** Template part: what-to-expect-first-reiki-session. */
 ?>
-<section class="simple-hero">
-    <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">Reiki</span></div>
-    <h1 class="page-hero-title" style="max-width:980px;">What to Expect in Your <em>First Reiki Session</em></h1>
-    <div class="page-hero-lead" style="margin-top:24px;max-width:760px;">
-      <p>A gentle guide for anyone curious about receiving Reiki for the first time.</p>
-    </div>
-  </section>
-  <section class="simple-content">
-    <div class="content-wrap">
-      <p>If you are considering your first Reiki session, it is natural to feel both curious and a little unsure about what to expect. Reiki is a gentle, hands-on healing practice that supports relaxation, balance, and wellbeing on the mental, emotional, physical, and spiritual levels.</p>
-<p>A session typically begins with a brief conversation about how you are feeling and what you hope to receive. You remain fully clothed and rest comfortably on a massage table while the practitioner places their hands lightly on or just above the body in a series of positions.</p>
-<p>People experience Reiki in different ways. Some feel warmth, tingling, or deep relaxation. Others notice emotional release, a sense of peace, or simply a quiet stillness. There is no right or wrong way to experience it &mdash; your body and energy receive what they need.</p>
-<p>After the session, many people feel calmer, clearer, and more grounded. It can be helpful to drink water, rest if needed, and give yourself a little space to integrate the experience.</p>
-<p>If you feel drawn to Reiki, a session can be a beautiful first step into this healing tradition.</p>
-      <div style="margin-top:48px;padding-top:28px;border-top:1px solid #E5DDEF;">
-        <a class="btn-outline" href="<?php echo esc_url( ara_content_url('blog') ); ?>"><span>&larr; Back to Blog</span></a>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- FOOTER -->
+<article class="ara-article" aria-labelledby="ara-article-title">
+  <?php echo ara_blog_article_header('what-to-expect-first-reiki-session'); ?>
+  <div class="ara-article-body">
+<p>If you have never received Reiki before, it is natural to wonder what happens in the room. The short answer: very little that is dramatic, and a great deal that is quiet.</p>
+<h2>Before you arrive</h2>
+<p>Wear comfortable clothing and eat something light. There is nothing to prepare or believe in advance. Reiki works with a simple intention to rest, and you are welcome to arrive just as you are.</p>
+<h2>During the session</h2>
+<p>You will lie fully clothed on a treatment table while the practitioner places their hands lightly on or just above the body. Many people notice warmth, a gentle tingling, or a deep sense of calm. Some drift into sleep. All of it is welcome.</p>
+<blockquote><p>You do not need to do anything. Rest is the practice.</p></blockquote>
+<h2>Afterward</h2>
+<p>Take a few minutes before you head back into your day. Drink water, move slowly, and notice how you feel. Some people feel light and clear; others feel tired and need an early night. Both are common.</p>
+<p>Reiki is a complement to, not a replacement for, medical care. If you are managing a health concern, keep your doctor in the loop.</p>
+  </div>
+  <div class="ara-article-comments"><?php echo ! empty( $GLOBALS['ara_bundled_importing'] ) ? '[alexandra_article_comments]' : do_shortcode('[alexandra_article_comments]'); ?></div>
+  <?php echo ara_blog_article_footer('what-to-expect-first-reiki-session'); ?>
+</article>

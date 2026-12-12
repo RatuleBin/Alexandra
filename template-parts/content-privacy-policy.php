@@ -1,70 +1,22 @@
 <?php
-/**
- * Template part: privacy-policy
- */
+/** Template part: Privacy Policy. */
 ?>
-<section class="simple-hero">
-    <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">Legal</span></div>
-    <h1 class="page-hero-title">Privacy <em>Policy</em></h1>
-    <div class="page-hero-lead" style="margin-top:24px;max-width:720px;">
-      <p>Last Updated: October 11, 2026</p>
-    </div>
-  </section>
-  <section class="simple-content">
-    <div class="content-wrap">
-      <h2>1. Introduction</h2>
-      <p>This Privacy Policy explains how Alexandra Savithri, M.A., founder of the American Reiki Academy and the Vedic Healing Center, collects, uses, and protects information when you visit americanreikiacademy.com, contact us, register for offerings, or participate in related services.</p>
-      <p>By using this website, you consent to the practices described in this policy.</p>
-
-      <h2>2. Information We Collect</h2>
-      <p>We may collect information that you provide directly, such as your name, email address, phone number, and any message you send through contact forms, email, or registration forms.</p>
-      <p>We may also collect limited technical information automatically, such as browser type, device information, IP address, and pages visited, to help us understand how the website is used and to improve its performance.</p>
-
-      <h2>3. How We Use Information</h2>
-      <p>We may use information to:</p>
-      <ul>
-        <li>Respond to inquiries and communicate with you</li>
-        <li>Process registrations, bookings, and payments</li>
-        <li>Send updates, newsletters, or information you requested</li>
-        <li>Improve our website, offerings, and user experience</li>
-        <li>Maintain security and comply with legal obligations</li>
-      </ul>
-
-      <h2>4. Cookies and Similar Technologies</h2>
-      <p>This website may use cookies or similar technologies to support basic functionality, understand site usage, and improve performance. You can adjust your browser settings to refuse cookies, though some features of the site may not function as intended.</p>
-
-      <h2>5. Third-Party Services</h2>
-      <p>We may use trusted third-party services to host the website, process payments, send emails, or analyze website usage. When you interact with these services, your information may be processed under their respective privacy policies and terms.</p>
-      <p>We do not control the privacy practices of independent third-party websites and encourage you to review their policies before sharing personal information.</p>
-
-      <h2>6. Sharing of Personal Information</h2>
-      <p>We do not sell your personal information.</p>
-      <p>We may share information with trusted service providers when reasonably necessary to operate our website, manage registrations, communicate with visitors, process payments, or deliver requested services.</p>
-      <p>We may also disclose information when required by law, to respond to valid legal requests, to protect our rights, or to address security issues.</p>
-
-      <h2>7. Email Communications</h2>
-      <p>If you contact us, register for a service, or subscribe to updates, we may send you communications related to your inquiry, registration, appointment, or subscription.</p>
-      <p>You may unsubscribe from promotional emails at any time by using the unsubscribe link provided in the email or contacting us directly. Essential administrative or service-related communications may still be sent when necessary.</p>
-
-      <h2>8. Data Security and Retention</h2>
-      <p>We take reasonable measures to protect personal information against unauthorized access, loss, misuse, alteration, or disclosure. However, no method of internet transmission or electronic storage is completely secure, and we cannot guarantee absolute security.</p>
-      <p>We retain personal information only for as long as reasonably necessary to fulfill the purposes described in this policy, resolve disputes, maintain appropriate records, and comply with applicable legal requirements.</p>
-
-      <h2>9. Your Privacy Rights</h2>
-      <p>Depending on your location and applicable law, you may have the right to:</p>
-      <ul>
-        <li>Request access to personal information we hold about you</li>
-        <li>Request correction of inaccurate information</li>
-        <li>Request deletion of certain personal information</li>
-        <li>Opt out of certain communications or data uses</li>
-      </ul>
-      <p>To make a request, please contact us using the information below.</p>
-
-      <h2>10. Contact</h2>
-      <p>If you have questions about this Privacy Policy or your personal information, please contact:</p>
-      <p>Alexandra Savithri, M.A.<br>American Reiki Academy / Vedic Healing Center<br>Email: <a href="mailto:hello@americanreikiacademy.com">hello@americanreikiacademy.com</a><br>Los Angeles, California</p>
-    </div>
-  </section>
-
-
-  <!-- FOOTER -->
+<section class="legal-hero" aria-labelledby="privacy-title"><h1 id="privacy-title">Privacy Policy</h1></section>
+<section class="legal-content" aria-label="Privacy policy details">
+  <div class="legal-inner">
+    <p class="legal-updated">Last Updated: October 11, 2026</p>
+    <section><h2>1. Introduction</h2><p>Welcome to the website of Alexandra Savithri, M.A., founder of the American Reiki Academy and the Vedic Healing Center, based in Los Angeles, California.</p><p>Your privacy is important to us. This Privacy Policy explains how we collect, use, store, and protect your personal information when you visit our website, contact us, register for programs, book healing sessions, participate in events, or otherwise interact with our services.</p><p>By using this website, you acknowledge that you have read this Privacy Policy.</p></section>
+    <section><h2>2. Information We Collect</h2><p>We may collect the following types of information:</p><h3>Personal Information</h3><p>When you contact us, register for a class, book a private session, subscribe to communications, or participate in an event, you may voluntarily provide information such as:</p><ul><li>Your name</li><li>Email address</li><li>Phone number</li><li>Mailing address, when necessary</li><li>Booking, registration, and participation details</li><li>Messages, inquiries, and other information you choose to share</li></ul><h3>Sensitive or Personal Information</h3><p>If you voluntarily share personal experiences, spiritual interests, wellness-related information, or other details during a session or inquiry, we may use that information solely as reasonably necessary to respond to your request or provide the relevant service.</p><p>Please avoid submitting sensitive personal information through general website forms unless it is necessary for your inquiry.</p><h3>Technical Information</h3><p>When you visit our website, certain technical information may be collected automatically, including:</p><ul><li>IP address and general location information</li><li>Browser type and device information</li><li>Pages visited and time spent on the website</li><li>Referring websites and general usage data</li><li>Cookies and similar technologies, where applicable</li></ul></section>
+    <section><h2>3. How We Use Your Information</h2><p>We may use your information to:</p><ul><li>Respond to questions and inquiries</li><li>Schedule and manage private sessions, classes, and events</li><li>Provide Reiki, Vedic Healing instruction, mentorship, and related services</li><li>Process registrations and coordinate pilgrimages or gatherings</li><li>Send requested updates, newsletters, or announcements</li><li>Maintain and improve our website and services</li><li>Protect our website against misuse, fraud, and security threats</li><li>Comply with applicable legal obligations</li></ul><p>We will use personal information only for purposes that are reasonably related to the reason it was collected, as permitted by applicable law.</p></section>
+    <section><h2>4. Cookies and Website Analytics</h2><p>Our website may use cookies and similar technologies to improve functionality, understand visitor activity, and enhance the browsing experience.</p><p>You may be able to manage cookies through your browser settings or any cookie preference tool available on this website. Disabling certain cookies may affect some website features.</p><p>If third-party analytics or embedded services are used, those providers may collect information according to their own privacy policies.</p></section>
+    <section><h2>5. Third-Party Services and External Links</h2><p>Our website may include links to or integrations with third-party platforms, including social media services, podcast platforms, video platforms, booking tools, email services, and payment providers.</p><p>When you interact with these services, your information may be processed under their respective privacy policies and terms. We do not control the privacy practices of independent third-party websites and encourage you to review their policies before sharing personal information.</p></section>
+    <section><h2>6. Sharing of Personal Information</h2><p>We do not sell your personal information.</p><p>We may share information with trusted service providers when reasonably necessary to operate our website, manage registrations, communicate with visitors, process payments, or deliver requested services.</p><p>We may also disclose information when required by law, to respond to valid legal requests, to protect our rights, or to address security issues.</p><p>Any sharing will be limited to what is reasonably necessary for the relevant purpose, subject to applicable law and contractual obligations.</p></section>
+    <section><h2>7. Email Communications</h2><p>If you contact us, register for a service, or subscribe to updates, we may send you communications related to your inquiry, registration, appointment, or subscription.</p><p>You may unsubscribe from promotional emails at any time by using the unsubscribe link provided in the email or contacting us directly. Essential administrative or service-related communications may still be sent when necessary.</p></section>
+    <section><h2>8. Data Security and Retention</h2><p>We take reasonable measures to protect personal information against unauthorized access, loss, misuse, alteration, or disclosure.</p><p>However, no method of internet transmission or electronic storage is completely secure, and we cannot guarantee absolute security.</p><p>We retain personal information only for as long as reasonably necessary to fulfill the purposes described in this policy, resolve disputes, maintain appropriate records, and comply with applicable legal requirements.</p></section>
+    <section><h2>9. Your Privacy Rights</h2><p>Depending on your location and applicable law, you may have the right to:</p><ul><li>Request access to personal information we hold about you</li><li>Request correction of inaccurate information</li><li>Request deletion of certain personal information</li><li>Withdraw consent where processing is based on consent</li><li>Opt out of certain marketing communications</li><li>Request information about how your information is used or shared</li></ul><p>To make a privacy-related request, please contact us using the details provided below. We may need to verify your identity before responding.</p><p>California residents and individuals in other jurisdictions may have additional rights under applicable privacy laws.</p></section>
+    <section><h2>10. Children&rsquo;s Privacy</h2><p>This website is not specifically directed toward children under the age of 13, and we do not knowingly collect personal information online from children under 13 without any legally required authorization.</p><p>If you believe a child has provided personal information to us inappropriately, please contact us so that we can review the matter and take appropriate action.</p></section>
+    <section><h2>11. International Visitors</h2><p>Our website and services are based in the United States, but visitors may access them from other countries.</p><p>Depending on the circumstances, personal information may be processed or stored in the United States or other locations where our service providers operate. We take reasonable steps to handle such information in accordance with applicable legal requirements.</p></section>
+    <section><h2>12. Changes to This Privacy Policy</h2><p>We may update this Privacy Policy periodically to reflect changes in our practices, website functionality, or legal obligations.</p><p>Any updates will be posted on this page with a revised &ldquo;Last Updated&rdquo; date. Your continued use of the website after an update does not override any rights you may have under applicable law.</p></section>
+    <section><h2>13. Contact Us</h2><p>If you have questions about this Privacy Policy or wish to exercise your privacy rights, please contact:</p><p><strong>Alexandra Savithri, M.A.</strong></p><p>American Reiki Academy &middot; Vedic Healing Center</p><p>Los Angeles, California, United States</p><p>Email: <a href="mailto:hello@americanreikiacademy.com">hello@americanreikiacademy.com</a></p><p>Website: <a href="http://americanreikiacademy.com/">americanreikiacademy.com</a></p></section>
+  </div>
+</section>

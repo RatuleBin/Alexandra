@@ -5,6 +5,9 @@
 get_header();
 ?>
 <main id="content">
+	<?php if ( ara_blog_archive_filter() ) : ?>
+		<?php get_template_part( 'template-parts/content', 'blog' ); ?>
+	<?php else : ?>
 	<div class="simple-content"><div class="content-wrap">
 		<h1 class="page-hero-title"><?php the_archive_title(); ?></h1>
 		<?php if ( have_posts() ) : while ( have_posts() ) : the_post(); ?>
@@ -17,6 +20,7 @@ get_header();
 			<p>No posts found.</p>
 		<?php endif; ?>
 	</div></div>
+	<?php endif; ?>
 </main>
 <?php
 get_footer();

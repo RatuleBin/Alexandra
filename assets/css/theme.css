@@ -1068,3 +1068,276 @@ button { cursor: pointer; }
   .vedic-temple-heading, .vedic-temple-copy { flex: none; width: 100%; }
   .vedic-preserving { padding: 0 24px 85px; }
 }
+
+/* Live-reference Spiritual Mentorship, Pilgrimages, Podcast and Digital Offerings. */
+.mentorship-hero { min-height: 800px; }
+.mentorship-hero .page-hero-content { flex-basis: 53%; width: 53%; min-width: 0; padding: 90px 101px; }
+.mentorship-hero .page-hero-image { flex-basis: 47%; width: 47%; min-width: 0; min-height: 680px; }
+.mentorship-hero .page-hero-image::after { background: linear-gradient(253deg, rgba(73,59,83,.2), transparent 55%); mix-blend-mode: overlay; }
+.mentorship-hero .page-hero-title { color: #30263D; max-width: 650px; }
+.mentorship-hero .eyebrow-line { background: #493B53; }
+.mentorship-hero .eyebrow-text { color: #493B53; }
+.mentorship-hero-lead { max-width: 610px; margin: 30px 0; color: #6F637B; font-family: 'Newsreader', serif; font-size: 24px; line-height: 36px; }
+.mentorship-hero-image p { position: absolute; z-index: 1; right: 20px; bottom: 20px; left: 20px; margin: 0; color: #FFFFFFCC; font: 400 9px/14px 'DM Sans', sans-serif; letter-spacing: 1.26px; text-transform: uppercase; }
+.mentorship-invitation { min-height: 520px; padding: 95px 101px; background: #F5F0FA; }
+.mentorship-invitation-label { margin-bottom: 40px; padding-bottom: 15px; border-bottom: 1px solid #E5DDEF; color: #493B53; font: 600 14px/16px 'DM Sans', sans-serif; letter-spacing: 2px; text-transform: capitalize; }
+.mentorship-invitation-grid, .mentorship-why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 50px 150px; }
+.mentorship-invitation h2, .mentorship-why h2, .mentorship-works h2 { margin: 0; color: #493B53; font: 400 59px/1.17 'Newsreader', serif; }
+.mentorship-copy { color: #696852; font: 400 15px/26px 'DM Sans', sans-serif; }
+.mentorship-copy p { margin: 0 0 20px; }
+.mentorship-copy p:last-child { margin-bottom: 0; }
+.mentorship-rebirth { padding: 115px 101px 125px; background: #EEE8F8; }
+.mentorship-rebirth-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px; margin-bottom: 40px; }
+.mentorship-rebirth .section-eyebrow { margin-bottom: 20px; }
+.mentorship-rebirth .section-heading { margin: 0; }
+.mentorship-rebirth-intro { margin: 0 0 20px; color: #493B53; font: 400 20px/26px 'Newsreader', serif; }
+.mentorship-rebirth .mentorship-copy { font-size: 14px; line-height: 1.7; }
+.mentorship-rebirth .mentorship-copy p { margin-bottom: 15px; }
+.mentorship-rebirth .mentorship-copy p:last-child { margin-bottom: 0; }
+.mentorship-rebirth-note hr { height: 1px; margin: 0 0 15px; border: 0; background: #E5DDEF; }
+.mentorship-rebirth-note p { margin: 0; color: #493B53; font: 400 22px/26px 'Newsreader', serif; }
+.mentorship-why { min-height: 520px; align-content: center; padding: 95px 101px; background: #F5F0FA; }
+.mentorship-why .section-eyebrow { margin-bottom: 0; }
+.mentorship-why .section-eyebrow .line, .mentorship-works .section-eyebrow .line { background: #493B53; }
+.mentorship-why .section-eyebrow .text, .mentorship-works .section-eyebrow .text { color: #493B53; }
+.mentorship-works { display: grid; min-height: 520px; grid-template-columns: 45fr 55fr; gap: 150px; padding: 95px 101px; background: #EEE8F8; }
+.mentorship-works .section-eyebrow { margin-bottom: 0; }
+.mentorship-works-intro { margin: 20px 0 0; color: #696852; font: 400 15px/26px 'DM Sans', sans-serif; }
+.mentorship-works .mentorship-copy p { margin-bottom: 15px; }
+.mentorship-works .mentorship-copy p:last-child { margin-bottom: 0; }
+.mentorship-duration { margin-top: 30px; padding: 38px; border-left: 3px solid #B9A7D9; background: #F5F0FA; }
+.mentorship-duration span, .mentorship-duration p { color: #696852; font: 600 14px/16px 'DM Sans', sans-serif; letter-spacing: 2px; text-transform: capitalize; }
+.mentorship-duration span { color: #9572B0; }
+.mentorship-duration h3 { margin: 10px 0; color: #493B53; font: 400 24px/1.55 'Newsreader', serif; }
+.mentorship-duration p { margin: 0; }
+.mentorship-cta { display: flex; min-height: 490px; flex-direction: column; align-items: center; justify-content: center; padding: 90px 24px; border-bottom: 1px solid #FFFFFF29; background: #30263D; text-align: center; }
+.mentorship-cta .section-eyebrow { margin-bottom: 20px; }
+.mentorship-cta .section-eyebrow .line { background: #FFFFFFAD; }
+.mentorship-cta .section-eyebrow .text { color: #FFFFFFAD; }
+.mentorship-cta h2 { max-width: 1000px; margin: 0; color: #fff; font: 400 60px/1.16 'Newsreader', serif; }
+.mentorship-cta .btn-pill { margin: 20px 0 30px; background: #fff; color: #30263D; }
+.mentorship-cta .btn-pill:hover { background: #FDFBF7; color: #30263D; }
+.mentorship-cta hr { width: 80%; height: 1px; margin: 0 0 15px; border: 0; background: #FFFFFF2E; }
+.mentorship-cta > p { max-width: 80%; margin: 0; color: rgba(255,255,255,.61); font: 400 15px/26px 'DM Sans', sans-serif; }
+
+.pilgrimage-hero { position: relative; display: flex; min-height: 90vh; align-items: center; overflow: hidden; padding: 115px 101px 125px; background: #30263D; }
+.pilgrimage-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.pilgrimage-hero::after { position: absolute; inset: 0; background: linear-gradient(90deg, #30263DE0, #30263D47 68%); content: ''; }
+.pilgrimage-hero-content { position: relative; z-index: 1; width: 100%; max-width: 650px; }
+.pilgrimage-hero .section-eyebrow { margin-bottom: 20px; }
+.pilgrimage-hero .section-eyebrow .line { background: #FFFFFFAD; }
+.pilgrimage-hero .section-eyebrow .text { color: #fff; font-size: 11px; line-height: 1.4; letter-spacing: 1.87px; text-transform: uppercase; }
+.pilgrimage-hero h1 { margin: 0 0 30px; color: #fff; font: 400 75px/.95 'Newsreader', serif; letter-spacing: -3.4px; }
+.pilgrimage-hero h1 em { color: #fff; }
+.pilgrimage-hero-quote { max-width: 640px; margin: 0 0 20px; color: #fff; font: 400 36px/1.12 'Newsreader', serif; }
+.pilgrimage-hero-author { margin: 0; color: #fff; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1.87px; text-transform: uppercase; }
+.pilgrimage-story { display: grid; min-height: 520px; grid-template-columns: 35fr 65fr; gap: 150px; padding: 95px 101px; background: #F5F0FA; }
+.pilgrimage-since { display: flex; flex-direction: column; align-items: flex-start; color: #9C87C2; }
+.pilgrimage-since span { font: 600 10px/1.4 'DM Sans', sans-serif; letter-spacing: 1.3px; text-transform: uppercase; }
+.pilgrimage-since strong { font: 400 120px/120px 'Newsreader', serif; }
+.pilgrimage-story-copy { color: #696852; font: 400 15px/26px 'DM Sans', sans-serif; }
+.pilgrimage-story-copy p { margin: 0 0 20px; }
+.pilgrimage-note { margin-top: 30px; padding: 38px; border-left: 3px solid #B9A7D9; }
+.pilgrimage-note h2 { margin: 0; color: #493B53; font: 400 24px/1.55 'Newsreader', serif; }
+.pilgrimage-quotes { padding: 120px 115px; background: #EEE8F8; }
+.pilgrimage-quotes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 142px; margin-bottom: 80px; }
+.pilgrimage-quotes blockquote { margin: 0 0 20px; color: #493B53; font: 400 37px/55px 'Newsreader', serif; }
+.pilgrimage-quotes-grid p { margin: 0; color: #E2E2E2; font: 600 10px/1.4 'DM Sans', sans-serif; letter-spacing: 1.3px; text-transform: uppercase; }
+
+.podcast-hero { min-height: 680px; }
+.podcast-hero .page-hero-content { flex-basis: 53%; width: 53%; min-width: 0; }
+.podcast-hero .page-hero-image { flex-basis: 47%; width: 47%; min-width: 0; display: grid; place-items: center; min-height: 680px; }
+.podcast-hero .page-hero-image::after { opacity: .5; }
+.podcast-hero .eyebrow-text { font-size: 11px; line-height: 1.4; letter-spacing: 1.87px; text-transform: uppercase; }
+.podcast-hero-copy { margin: 20px 0; color: #493B53; font: 400 24px/36px 'Newsreader', serif; }
+.podcast-hero-copy p { margin: 0; }
+.podcast-cover { position: relative; z-index: 1; display: flex; width: 420px; min-height: 420px; flex-direction: column; align-items: center; justify-content: center; padding: 50px; background: #EEE8F8; color: #30263D; text-align: center; }
+.podcast-cover span { font: 400 42px/38px 'Newsreader', serif; }
+.podcast-cover strong { margin-bottom: 30px; font: 400 78px/70px 'Newsreader', serif; }
+.podcast-cover small { color: #493B53; font: 600 10px/1.4 'DM Sans', sans-serif; letter-spacing: 1.3px; text-transform: uppercase; }
+.podcast-about { padding: 115px 101px 125px; background: #F5F0FA; }
+.podcast-about > div { max-width: 1080px; margin: auto; color: #6F637B; font: 400 15px/26px 'DM Sans', sans-serif; text-align: center; }
+.podcast-about p { margin: 0 0 15px; }
+.podcast-about p:last-child { margin-bottom: 0; }
+.podcast-episodes { padding: 112px 101px 125px; background: #EEE8F8; }
+.podcast-episodes-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 60px; margin-bottom: 70px; }
+.podcast-episodes-heading .section-eyebrow { margin-bottom: 30px; }
+.podcast-episodes-heading .text { font-size: 11px; line-height: 1.4; letter-spacing: 1.87px; text-transform: uppercase; }
+.podcast-episodes h2 { max-width: 650px; margin: 0; color: #493B53; font: 400 68px/1.05 'Newsreader', serif; }
+.podcast-episodes-heading > p { width: 390px; max-width: 100%; margin: 0; color: #696852; font: 400 15px/26px 'DM Sans', sans-serif; }
+.podcast-player { width: 100%; }
+.podcast-player iframe { display: block; width: 100%; height: 352px; border: 0; border-radius: 12px; }
+.podcast-episode-grid[hidden] { display: none; }
+
+.digital-hero { position: relative; display: grid; min-height: 520px; place-items: center; overflow: hidden; padding: 90px 24px; background: #EEE8F8; }
+.digital-ring { position: absolute; top: 50%; left: 50%; z-index: 0; border: 1px solid rgba(149,114,176,.2); border-radius: 50%; transform: translate(-50%,-50%); pointer-events: none; }
+.digital-ring-outer { width: 560px; height: 560px; }
+.digital-ring-middle { width: 430px; height: 430px; }
+.digital-ring-inner { width: 320px; height: 320px; }
+.digital-symbol { position: absolute; top: 18.517%; left: 51.487%; width: 192px; height: 170px; color: rgba(149,114,176,.06); transform: translate(-50%,-50%); pointer-events: none; }
+.digital-content { position: relative; z-index: 1; width: 100%; max-width: 700px; text-align: center; }
+.digital-eyebrow { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 22px; color: #696852; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1.87px; text-transform: uppercase; }
+.digital-eyebrow span:first-child { width: 30px; height: 1px; background: #D5C2A0; }
+.digital-badge { margin: 0 0 20px; color: #9572B0; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1.87px; }
+.digital-content h1 { margin: 0 0 20px; color: #493B53; font: 400 75px/.95 'Newsreader', serif; letter-spacing: -3.4px; }
+.digital-content h1 em { color: #9572B0; }
+.digital-description, .digital-note { margin: 0; color: #696852; font: 400 23px/1.4 'Newsreader', serif; }
+.digital-content hr { height: 1px; margin: 30px 0; border: 0; background: #000; }
+
+/* Live-reference legal pages. */
+.legal-hero { display: grid; min-height: 520px; place-items: center; overflow: hidden; padding: 90px 24px; background: #EEE8F8; text-align: center; }
+.legal-hero h1 { max-width: 900px; margin: 0; color: #493B53; font: 400 75px/.95 'Newsreader', serif; letter-spacing: -3.4px; }
+.legal-content { padding: 120px 115px; background: #F5F0FA; }
+.legal-inner { max-width: 1000px; margin: 0 auto; }
+.legal-inner .legal-updated { margin: 0 0 20px; color: #493B53; font: 400 19px/1.55 'Newsreader', serif; }
+.legal-inner section { margin: 0 0 40px; }
+.legal-inner section:last-child { margin-bottom: 0; }
+.legal-inner h2 { margin: 0 0 20px; color: #493B53; font: 400 36px/1.12 'Newsreader', serif; }
+.legal-inner h3 { margin: 20px 0 0; color: #493B53; font: 400 24px/1.5 'Newsreader', serif; }
+.legal-inner p, .legal-inner li { color: #696852; font: 400 15px/1.8 'DM Sans', sans-serif; }
+.legal-inner p { margin: 0 0 20px; }
+.legal-inner p:last-child { margin-bottom: 0; }
+.legal-inner ul { margin: 0 0 20px; padding-left: 24px; list-style: disc; }
+.legal-inner a { color: #9572B0; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Live-reference journal and article layouts. */
+.ara-blog { padding: 100px; background: #F5F0FA; }
+.ara-blog-filters { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 0 0 32px; }
+.ara-blog-filters a { color: #696852; font: 600 13px/1.4 'DM Sans', sans-serif; text-decoration: none; }
+.ara-blog-filters a:hover, .ara-blog-filters a[aria-current] { color: #9572B0; text-decoration: underline; text-underline-offset: 5px; }
+.ara-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.ara-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid #E5DDEF; background: #fff; }
+.ara-card[hidden] { display: none; }
+.ara-card-image { display: block; aspect-ratio: 3/2; overflow: hidden; background: #EEE8F8; }
+.ara-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.ara-card-image:hover img { transform: scale(1.035); }
+.ara-card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 28px; }
+.ara-card-category { margin: 0 0 12px; color: #9572B0; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1px; text-decoration: none; text-transform: uppercase; }
+.ara-card-category:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ara-card h3 { margin: 0 0 14px; color: #493B53; font: 400 30px/1.12 'Newsreader', serif; }
+.ara-card h3 a { color: inherit; text-decoration: none; }
+.ara-card h3 a:hover { color: #9572B0; }
+.ara-card p { margin: 0 0 20px; color: #696852; font: 400 14px/1.65 'DM Sans', sans-serif; }
+.ara-card-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: auto; color: #696852; font: 400 12px/1.5 'DM Sans', sans-serif; }
+.ara-card-read { display: flex; width: 100%; align-items: center; justify-content: space-between; margin-top: 18px; padding-top: 15px; border-top: 1px solid #E5DDEF; color: #493B53; font: 600 13px/1.4 'DM Sans', sans-serif; text-decoration: none; }
+.ara-card-read:hover { color: #9572B0; }
+.ara-card-read span { color: #9572B0; }
+.ara-blog-empty { color: #696852; font: 400 15px/1.6 'DM Sans', sans-serif; }
+.ara-article { padding: 110px 100px 100px; background: #F5F0FA; }
+.ara-article-header, .ara-article-body, .ara-article-comments, .ara-related, .ara-article-tags { max-width: 900px; margin-right: auto; margin-left: auto; }
+.ara-article-header { margin-bottom: 45px; }
+.ara-article-back { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 28px; color: #696852; font: 600 13px/1.4 'DM Sans', sans-serif; text-decoration: none; }
+.ara-article-back:hover { color: #9572B0; }
+.ara-article-header > .ara-card-category { display: block; width: fit-content; }
+.ara-article-header h1 { max-width: 820px; margin: 0 0 20px; color: #493B53; font: 400 65px/1.04 'Newsreader', serif; letter-spacing: -2px; }
+.ara-article-excerpt { max-width: 760px; margin: 0 0 26px; color: #696852; font: 400 19px/1.6 'DM Sans', sans-serif; }
+.ara-article-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 15px; margin-bottom: 32px; color: #696852; font: 400 13px/1.5 'DM Sans', sans-serif; }
+.ara-article-meta img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.ara-article-feature { display: block; width: 100%; max-height: 560px; object-fit: cover; object-position: center; }
+.ara-article-body { color: #696852; font: 400 16px/1.8 'DM Sans', sans-serif; }
+.ara-article-body p { margin: 0 0 24px; }
+.ara-article-body h2 { margin: 40px 0 18px; color: #493B53; font: 400 36px/1.15 'Newsreader', serif; }
+.ara-article-body ul, .ara-article-body ol { margin: 0 0 24px; padding-left: 26px; }
+.ara-article-body ul { list-style: disc; }
+.ara-article-body ol { list-style: decimal; }
+.ara-article-body li { margin-bottom: 8px; }
+.ara-article-body blockquote { margin: 30px 0; padding: 20px 26px; border-left: 3px solid #B9A7D9; background: #EEE8F8; color: #493B53; font: 400 25px/1.4 'Newsreader', serif; }
+.ara-article-body blockquote p { margin: 0; }
+.ara-article-comments { margin-top: 55px; }
+.ara-article-comments h2, .ara-article-comments h3, .ara-related h2 { margin: 0 0 20px; color: #493B53; font: 400 36px/1.15 'Newsreader', serif; }
+.ara-article-comments h2 a, .ara-article-comments h3 a { color: #9572B0; font: 400 13px/1.5 'DM Sans', sans-serif; }
+.ara-comment-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; color: #696852; font: 400 14px/1.5 'DM Sans', sans-serif; }
+.ara-comment-form p { grid-column: 1 / -1; margin: 0; }
+.ara-comment-form .comment-form-author, .ara-comment-form .comment-form-email, .ara-comment-form .comment-form-url { grid-column: auto; }
+.ara-comment-form label { display: block; margin-bottom: 4px; }
+.ara-comment-form label span { color: #9572B0; }
+.ara-comment-form input:not([type=checkbox]), .ara-comment-form textarea { display: block; width: 100%; padding: 10px 12px; border: 1px solid #E5DDEF; background: #fff; color: #493B53; font: inherit; }
+.ara-comment-form textarea { min-height: 120px; }
+.ara-comment-form .comment-form-cookies-consent label { display: inline; }
+.ara-comment-submit { padding: 12px 20px; border: 0; border-radius: 999px; background: #30263D; color: #fff; cursor: pointer; font: 600 13px/1.4 'DM Sans', sans-serif; }
+.ara-comment-submit:hover { background: #4A3A59; }
+.ara-related { margin-top: 65px; }
+.ara-related .ara-card h3 { font-size: 24px; }
+.ara-related .ara-card-body { padding: 20px; }
+.ara-article-tags { margin-top: 36px; color: #696852; font: 400 13px/1.5 'DM Sans', sans-serif; }
+.ara-article-tags a { color: #9572B0; }
+
+@media (max-width: 1024px) {
+  .mentorship-hero, .podcast-hero { min-height: 0; flex-direction: column; }
+  .mentorship-hero .page-hero-content, .mentorship-hero .page-hero-image, .podcast-hero .page-hero-content, .podcast-hero .page-hero-image { flex: none; width: 100%; }
+  .mentorship-hero .page-hero-content { padding: 85px 40px 70px; }
+  .mentorship-hero .page-hero-image { min-height: 520px; }
+  .mentorship-hero .page-hero-title, .podcast-hero .page-hero-title { font-size: 62px; letter-spacing: -2.8px; }
+  .mentorship-invitation, .mentorship-why, .mentorship-works { min-height: 460px; padding: 80px 40px; }
+  .mentorship-invitation-grid, .mentorship-why { gap: 80px; }
+  .mentorship-invitation h2, .mentorship-why h2, .mentorship-works h2 { font-size: 46px; }
+  .mentorship-rebirth { padding: 100px 40px; }
+  .mentorship-cta { min-height: 430px; }
+  .mentorship-cta h2 { font-size: 46px; }
+  .pilgrimage-hero { padding: 100px 40px; }
+  .pilgrimage-hero h1 { font-size: 62px; letter-spacing: -2.8px; }
+  .pilgrimage-hero-quote { font-size: 32px; }
+  .pilgrimage-story { min-height: 460px; padding: 80px 40px; }
+  .pilgrimage-quotes { padding: 100px 40px; }
+  .pilgrimage-quotes blockquote { font-size: 46px; }
+  .podcast-hero .page-hero-content { padding: 85px 40px 70px; }
+  .podcast-hero .page-hero-image { min-height: 520px; }
+  .podcast-cover span, .podcast-cover strong { font-size: 46px; }
+  .podcast-about, .podcast-episodes { padding: 100px 40px; }
+  .podcast-episodes-heading { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .podcast-episodes h2 { font-size: 52px; }
+  .digital-content h1, .legal-hero h1 { font-size: 62px; letter-spacing: -2.8px; }
+  .legal-content { padding: 100px 40px; }
+  .legal-inner h2 { font-size: 32px; }
+  .ara-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .mentorship-hero .page-hero-content, .mentorship-hero .page-hero-image, .podcast-hero .page-hero-content, .podcast-hero .page-hero-image { flex: none; width: 100%; }
+  .mentorship-hero .page-hero-content, .podcast-hero .page-hero-content { padding: 85px 24px 70px; }
+  .mentorship-hero .page-hero-image, .podcast-hero .page-hero-image { min-height: 480px; }
+  .mentorship-hero .page-hero-title, .podcast-hero .page-hero-title { font-size: 55px; letter-spacing: -2.5px; }
+  .mentorship-invitation, .mentorship-why, .mentorship-works { padding: 60px 24px 40px; }
+  .mentorship-invitation-label { margin-bottom: 20px; }
+  .mentorship-invitation-grid, .mentorship-why { grid-template-columns: 1fr; gap: 20px; }
+  .mentorship-invitation h2, .mentorship-why h2, .mentorship-works h2 { font-size: 37px; }
+  .mentorship-rebirth { padding: 85px 24px; }
+  .mentorship-rebirth-grid { grid-template-columns: 1fr; gap: 40px; margin-bottom: 20px; }
+  .mentorship-rebirth-note p { font-size: 18px; }
+  .mentorship-works { grid-template-columns: 1fr; gap: 20px; }
+  .mentorship-duration { padding: 27px; }
+  .mentorship-duration h3 { font-size: 20px; }
+  .mentorship-cta h2 { font-size: 38px; }
+  .mentorship-cta hr, .mentorship-cta > p { width: 100%; max-width: 100%; }
+  .pilgrimage-hero { min-height: 60vh; padding: 85px 24px; }
+  .pilgrimage-hero h1 { font-size: 55px; letter-spacing: -2.5px; }
+  .pilgrimage-hero-quote { font-size: 29px; letter-spacing: 0; }
+  .pilgrimage-story { grid-template-columns: 1fr; gap: 20px; padding: 60px 24px 40px; }
+  .pilgrimage-since strong { font-size: 50px; line-height: 50px; }
+  .pilgrimage-note { padding: 27px; }
+  .pilgrimage-note h2 { font-size: 20px; }
+  .pilgrimage-quotes { padding: 85px 24px; }
+  .pilgrimage-quotes-grid { grid-template-columns: 1fr; gap: 50px; margin-bottom: 30px; }
+  .pilgrimage-quotes blockquote { font-size: 24px; line-height: 40px; }
+  .podcast-cover { width: 250px; min-height: 250px; padding: 30px; }
+  .podcast-cover span { font-size: 37px; }
+  .podcast-cover strong { margin-bottom: 20px; font-size: 55px; line-height: 45px; }
+  .podcast-about, .podcast-episodes { padding: 85px 24px; }
+  .podcast-episodes h2 { font-size: 45px; }
+  .digital-ring-outer { width: 380px; height: 380px; }
+  .digital-ring-middle { width: 300px; height: 300px; }
+  .digital-ring-inner { width: 220px; height: 220px; }
+  .digital-symbol { width: 147px; height: 130px; }
+  .digital-content h1, .legal-hero h1 { font-size: 55px; letter-spacing: -2.5px; }
+  .legal-content { padding: 85px 24px; }
+  .legal-inner h2 { font-size: 29px; }
+  .ara-blog { padding: 105px 24px 60px; }
+  .ara-grid { grid-template-columns: 1fr; gap: 24px; }
+  .ara-card-body { padding: 22px; }
+  .ara-article { padding: 105px 24px 65px; }
+  .ara-article-header h1 { font-size: 44px; letter-spacing: -1.3px; }
+  .ara-article-excerpt { font-size: 17px; }
+  .ara-article-feature { max-height: 420px; }
+  .ara-article-body h2, .ara-article-comments h2, .ara-article-comments h3, .ara-related h2 { font-size: 29px; }
+  .ara-comment-form { grid-template-columns: 1fr; }
+}
+.screen-reader-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }

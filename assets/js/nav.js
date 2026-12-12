@@ -166,10 +166,49 @@
     });
   }
 
+  function initBlogFilters() {
+    var root = document.querySelector('.ara-blog');
+    if (!root) return;
+    var links = root.querySelectorAll('[data-filter]');
+    var cards = root.querySelectorAll('.ara-card');
+    var empty = root.querySelector('.ara-blog-empty');
+    if (!links.length || !cards.length) return;
+    function apply(slug) {
+      var visible = 0;
+      links.forEach(function (link) {
+        if (link.getAttribute('data-filter') === slug) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      cards.forEach(function (card) {
+        var match = slug === 'all' || slug === 'demo' || card.getAttribute('data-category') === slug || card.getAttribute('data-tag') === slug;
+        card.hidden = !match;
+        if (match) visible++;
+      });
+      if (empty) empty.hidden = visible > 0;
+    }
+    var params = new URLSearchParams(window.location.search);
+    var active = root.getAttribute('data-active-filter') || params.get('ara_blog_category') || params.get('ara_blog_tag') || 'all';
+    apply(active);
+    if (root.getAttribute('data-archive') === '1') return;
+    links.forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        var slug = link.getAttribute('data-filter');
+        apply(slug);
+        var url = new URL(window.location.href);
+        url.searchParams.delete('ara_blog_category');
+        url.searchParams.delete('ara_blog_tag');
+        if (slug !== 'all') url.searchParams.set('ara_blog_category', slug);
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+      });
+    });
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { initNavigation(); initNewsletter(); });
+    document.addEventListener('DOMContentLoaded', function () { initNavigation(); initNewsletter(); initBlogFilters(); });
   } else {
     initNavigation();
     initNewsletter();
+    initBlogFilters();
   }
 }());

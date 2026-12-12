@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ALEXANDRA_VERSION', '1.0.5' );
+define( 'ALEXANDRA_VERSION', '1.0.6' );
 
 function ara_content_pages() {
 	return array(
@@ -30,12 +30,174 @@ function ara_content_pages() {
 function ara_content_posts() {
 	return array(
 		'what-to-expect-first-reiki-session' => 'What to Expect in Your First Reiki Session',
-		'five-minutes-of-mantra-daily-practice' => 'Five Minutes of Mantra: A Daily Practice',
-		'why-a-pilgrimage-to-india-changes-you' => 'Why a Pilgrimage to India Changes You',
+		'five-minutes-of-mantra-daily-practice' => 'Five Minutes of Mantra: A Simple Daily Practice',
+		'why-a-pilgrimage-to-india-changes-you' => 'Why a Pilgrimage to India Stays With You',
 		'healing-is-not-linear' => 'Healing Is Not Linear',
-		'finding-a-spiritual-mentor' => 'Finding a Spiritual Mentor',
+		'finding-a-spiritual-mentor' => 'Do You Need a Spiritual Mentor?',
 		'gathering-in-sacred-sound' => 'Gathering in Sacred Sound',
 	);
+}
+
+function ara_blog_categories() {
+	return array(
+		'gatherings-journeys' => 'Gatherings & Journeys',
+		'reiki' => 'Reiki',
+		'spiritual-practice' => 'Spiritual Practice',
+		'vedic-healing' => 'Vedic Healing',
+	);
+}
+
+function ara_blog_articles() {
+	return array(
+		'gathering-in-sacred-sound' => array(
+			'category' => 'gatherings-journeys', 'tag' => 'gatherings', 'image' => 'photo-1778694276944-66df489166e6.jpg', 'alt' => 'Gatherings',
+			'excerpt' => 'Meditation, mantra and sacred sound feel different when shared. Here is what a gathering is like, and why practicing in community matters.',
+			'grid' => 'Meditation, mantra and sacred sound feel different when shared. Here is what a gathering is like, and why practicing in community matters.',
+			'related' => 'Meditation, mantra and sacred sound feel different when shared. Here is what a gathering is like, and why…',
+			'next' => array( 'why-a-pilgrimage-to-india-changes-you', 'finding-a-spiritual-mentor', 'healing-is-not-linear' ),
+		),
+		'finding-a-spiritual-mentor' => array(
+			'category' => 'spiritual-practice', 'tag' => 'mentorship', 'image' => 'photo-1522075782449-e45a34f1ddfbcropentropycstinysrgbfitcropfmjpgq85w1100ext-2.jpg', 'alt' => 'Mentorship',
+			'excerpt' => 'When books and classes are no longer enough, personal guidance can help. Here is what a spiritual mentor offers and how to know if the time is right.',
+			'grid' => 'When books and classes are no longer enough, personal guidance can help. Here is what a spiritual mentor offers and how to…',
+			'related' => 'When books and classes are no longer enough, personal guidance can help. Here is what a spiritual mentor…',
+			'next' => array( 'gathering-in-sacred-sound', 'healing-is-not-linear', 'why-a-pilgrimage-to-india-changes-you' ),
+		),
+		'healing-is-not-linear' => array(
+			'category' => 'reiki', 'tag' => 'healing', 'image' => 'photo-1611934180042-da791b4091e7cropentropycstinysrgbfitcropfmjpgq85w1200ext-1.jpg', 'alt' => 'Healing',
+			'excerpt' => 'We expect healing to move in a straight line. It rarely does. Here is why the heavy days matter, and how to support yourself through them.',
+			'grid' => 'We expect healing to move in a straight line. It rarely does. Here is why the heavy days matter, and how to…',
+			'related' => 'We expect healing to move in a straight line. It rarely does. Here is why the heavy days…',
+			'next' => array( 'what-to-expect-first-reiki-session', 'gathering-in-sacred-sound', 'finding-a-spiritual-mentor' ),
+		),
+		'why-a-pilgrimage-to-india-changes-you' => array(
+			'category' => 'gatherings-journeys', 'tag' => 'india', 'image' => 'photo-1504448252408-b32799ff32f3.jpg', 'alt' => 'Pilgrimages to India',
+			'excerpt' => 'A pilgrimage is not a holiday with temples added. It is a journey with intention at its center, and the changes often continue long after you return.',
+			'grid' => 'A pilgrimage is not a holiday with temples added. It is a journey with intention at its center, and the changes often…',
+			'related' => 'A pilgrimage is not a holiday with temples added. It is a journey with intention at its center,…',
+			'next' => array( 'gathering-in-sacred-sound', 'finding-a-spiritual-mentor', 'healing-is-not-linear' ),
+		),
+		'five-minutes-of-mantra-daily-practice' => array(
+			'category' => 'vedic-healing', 'tag' => 'mantra', 'image' => 'photo-1576668440011-0f41679d5418.jpg', 'alt' => 'Vedic Healing',
+			'excerpt' => 'You do not need hours or any experience. Here is a five-minute mantra practice you can start tomorrow morning, and why a little every day goes further than a lot once in a while.',
+			'grid' => 'You do not need hours or any experience. Here is a five-minute mantra practice you can start tomorrow morning, and why a…',
+			'related' => 'You do not need hours or any experience. Here is a five-minute mantra practice you can start tomorrow…',
+			'next' => array( 'gathering-in-sacred-sound', 'finding-a-spiritual-mentor', 'healing-is-not-linear' ),
+		),
+		'what-to-expect-first-reiki-session' => array(
+			'category' => 'reiki', 'tag' => 'reiki', 'image' => 'photo-1528319725582-ddc096101511cropentropycstinysrgbfitcropfmjpgq85w1400ext-1.jpg', 'alt' => 'Reiki',
+			'excerpt' => 'Curious about Reiki but not sure what actually happens? Here is a gentle walkthrough of a first session, from arriving to the quiet moments afterward.',
+			'grid' => 'Curious about Reiki but not sure what actually happens? Here is a gentle walkthrough of a first session, from arriving to the…',
+			'related' => 'Curious about Reiki but not sure what actually happens? Here is a gentle walkthrough of a first session,…',
+			'next' => array( 'healing-is-not-linear', 'gathering-in-sacred-sound', 'finding-a-spiritual-mentor' ),
+		),
+	);
+}
+
+function ara_blog_taxonomy_url( $taxonomy, $slug ) {
+	if ( ! empty( $GLOBALS['ara_bundled_importing'] ) ) {
+		return '/' . ( 'category' === $taxonomy ? 'category' : 'tag' ) . '/' . $slug . '/';
+	}
+	$term = get_term_by( 'slug', $slug, 'category' === $taxonomy ? 'category' : 'post_tag' );
+	if ( $term && ! is_wp_error( $term ) ) {
+		$url = get_term_link( $term );
+		if ( ! is_wp_error( $url ) ) {
+			return $url;
+		}
+	}
+	return add_query_arg( 'ara_blog_' . $taxonomy, $slug, ara_content_url( 'blog' ) );
+}
+
+function ara_blog_card( $slug, $context = 'grid' ) {
+	$articles = ara_blog_articles();
+	if ( ! isset( $articles[ $slug ] ) ) {
+		return '';
+	}
+	$article = $articles[ $slug ];
+	$categories = ara_blog_categories();
+	$url = esc_url( ara_content_url( $slug ) );
+	$category_url = esc_url( ara_blog_taxonomy_url( 'category', $article['category'] ) );
+	$image = esc_url( get_template_directory_uri() . '/assets/images/' . $article['image'] );
+	$excerpt = 'related' === $context ? $article['related'] : $article['grid'];
+	$card = '<article class="ara-card" data-category="' . esc_attr( $article['category'] ) . '" data-tag="' . esc_attr( $article['tag'] ) . '">';
+	$card .= '<a class="ara-card-image" href="' . $url . '" tabindex="-1" aria-hidden="true"><img src="' . $image . '" alt="" loading="lazy" decoding="async"></a>';
+	$card .= '<div class="ara-card-body"><a class="ara-card-category" href="' . $category_url . '">' . esc_html( $categories[ $article['category'] ] ) . '</a>';
+	$card .= '<h3><a href="' . $url . '">' . esc_html( ara_content_posts()[ $slug ] ) . '</a></h3><p>' . esc_html( $excerpt ) . '</p>';
+	$card .= '<div class="ara-card-meta"><time datetime="2026-11-18">November 18, 2026</time><span>1 min read</span></div>';
+	if ( 'grid' === $context ) {
+		$card .= '<a class="ara-card-read" href="' . $url . '">Read article <span aria-hidden="true">&rarr;</span></a>';
+	}
+	return $card . '</div></article>';
+}
+
+function ara_blog_article_header( $slug ) {
+	$articles = ara_blog_articles();
+	if ( ! isset( $articles[ $slug ] ) ) {
+		return '';
+	}
+	$article = $articles[ $slug ];
+	$categories = ara_blog_categories();
+	$blog = esc_url( ara_content_url( 'blog' ) );
+	$category = esc_url( ara_blog_taxonomy_url( 'category', $article['category'] ) );
+	$image = esc_url( get_template_directory_uri() . '/assets/images/' . $article['image'] );
+	$avatar = 'https://secure.gravatar.com/avatar/51acb7ceaa3e998e5faf64d2f54a86f921d70475c901d405effe1b11367f71b4?s=96&amp;d=mm&amp;r=g';
+	return '<header class="ara-article-header"><a class="ara-article-back" href="' . $blog . '"><span aria-hidden="true">&larr;</span> All articles</a><a class="ara-card-category" href="' . $category . '">' . esc_html( $categories[ $article['category'] ] ) . '</a><h1 id="ara-article-title">' . esc_html( ara_content_posts()[ $slug ] ) . '</h1><p class="ara-article-excerpt">' . esc_html( $article['excerpt'] ) . '</p><div class="ara-article-meta"><img src="' . esc_url( $avatar ) . '" alt="" width="36" height="36" loading="lazy"><span>admin</span><time datetime="2026-11-18">November 18, 2026</time><span>1 min read</span></div><img class="ara-article-feature" src="' . $image . '" alt="' . esc_attr( $article['alt'] ) . '" decoding="async"></header>';
+}
+
+function ara_blog_article_footer( $slug ) {
+	$articles = ara_blog_articles();
+	if ( ! isset( $articles[ $slug ] ) ) {
+		return '';
+	}
+	$article = $articles[ $slug ];
+	$footer = '<section class="ara-related" aria-labelledby="ara-related-title"><h2 id="ara-related-title">Continue reading</h2><div class="ara-grid">';
+	foreach ( $article['next'] as $next ) {
+		$footer .= ara_blog_card( $next, 'related' );
+	}
+	$footer .= '</div></section><div class="ara-article-tags">Tagged <a href="' . esc_url( ara_blog_taxonomy_url( 'tag', 'demo' ) ) . '">demo</a>, <a href="' . esc_url( ara_blog_taxonomy_url( 'tag', $article['tag'] ) ) . '">' . esc_html( $article['tag'] ) . '</a></div>';
+	return $footer;
+}
+
+function ara_blog_comments() {
+	$post = get_post();
+	if ( $post && $post->ID && comments_open( $post ) ) {
+		ob_start();
+		comment_form( array( 'title_reply' => 'Leave a Reply', 'class_form' => 'ara-comment-form', 'class_submit' => 'ara-comment-submit', 'label_submit' => 'Post Comment' ), $post->ID );
+		return ob_get_clean();
+	}
+	if ( $post && $post->ID && ! comments_open( $post ) ) {
+		return '';
+	}
+	return '<div class="ara-comments"><h2>Leave a Reply <a href="#respond">Cancel reply</a></h2><form class="ara-comment-form" action="mailto:hello@americanreikiacademy.com" method="post" enctype="text/plain" id="respond"><p>Your email address will not be published. Required fields are marked <span>*</span></p><p><label for="comment">Comment <span>*</span></label><textarea id="comment" name="comment" required></textarea></p><p><label for="author">Name <span>*</span></label><input id="author" name="author" required></p><p><label for="email">Email <span>*</span></label><input id="email" name="email" type="email" required></p><p><label for="url">Website</label><input id="url" name="url" type="url"></p><p><label><input name="wp-comment-cookies-consent" type="checkbox"> Save my name, email, and website in this browser for the next time I comment.</label></p><p><button class="ara-comment-submit" type="submit">Post Comment</button></p></form></div>';
+}
+add_shortcode( 'alexandra_article_comments', 'ara_blog_comments' );
+
+function ara_blog_archive_filter() {
+	if ( ! function_exists( 'is_category' ) ) {
+		return '';
+	}
+	if ( ! is_category() && ! is_tag() ) {
+		$category = get_query_var( 'ara_blog_category' );
+		$tag = get_query_var( 'ara_blog_tag' );
+		if ( $category && isset( ara_blog_categories()[ $category ] ) ) {
+			return $category;
+		}
+		if ( $tag && ( 'demo' === $tag || in_array( $tag, array_column( ara_blog_articles(), 'tag' ), true ) ) ) {
+			return $tag;
+		}
+		return '';
+	}
+	$term = get_queried_object();
+	if ( ! $term || empty( $term->slug ) ) {
+		return '';
+	}
+	if ( is_category() && isset( ara_blog_categories()[ $term->slug ] ) ) {
+		return $term->slug;
+	}
+	if ( is_tag() && ( 'demo' === $term->slug || in_array( $term->slug, array_column( ara_blog_articles(), 'tag' ), true ) ) ) {
+		return $term->slug;
+	}
+	return '';
 }
 
 function ara_content_type( $slug ) {
@@ -90,6 +252,9 @@ function ara_canonical_content_slug( $post ) {
 }
 
 function ara_content_url( $slug = '' ) {
+	if ( ! empty( $GLOBALS['ara_bundled_importing'] ) ) {
+		return ! $slug || 'home' === $slug ? '/' : '/' . $slug . '/';
+	}
 	if ( ! $slug || 'home' === $slug ) {
 		return home_url( '/' );
 	}
@@ -335,6 +500,8 @@ add_action( 'template_redirect', 'ara_route_virtual_content', 1 );
 
 function ara_virtual_query_vars( $vars ) {
 	$vars[] = 'ara_page';
+	$vars[] = 'ara_blog_category';
+	$vars[] = 'ara_blog_tag';
 	return $vars;
 }
 add_filter( 'query_vars', 'ara_virtual_query_vars' );
@@ -355,13 +522,23 @@ function ara_virtual_document_title( $title ) {
 		}
 	}
 	if ( ! ara_content_type( $slug ) ) {
+		$slug = ara_current_slug();
+		if ( ! ara_content_type( $slug ) || in_array( $slug, array( 'home', 'reiki', 'vedic-healing' ), true ) ) {
+			return $title;
+		}
+		$post = get_queried_object();
+		$titles = 'post' === ara_content_type( $slug ) ? ara_content_posts() : ara_content_pages();
+		$canonical = $titles[ $slug ];
+		if ( $post instanceof WP_Post && in_array( $post->post_title, array( $canonical, $canonical . ' – ' . get_bloginfo( 'name' ) ), true ) ) {
+			return $canonical . ' – ' . get_bloginfo( 'name' );
+		}
 		return $title;
 	}
 	if ( 'home' === $slug ) {
 		return get_bloginfo( 'name' );
 	}
 	$titles = 'post' === ara_content_type( $slug ) ? ara_content_posts() : ara_content_pages();
-	return $titles[ $slug ] . ' | ' . get_bloginfo( 'name' );
+	return $titles[ $slug ] . ( 'reiki' === $slug ? ' | ' : ' – ' ) . get_bloginfo( 'name' );
 }
 add_filter( 'pre_get_document_title', 'ara_virtual_document_title' );
 
@@ -398,6 +575,15 @@ function ara_fix_imported_content( $content ) {
 		}
 		return $url . $fragment;
 	};
+	$content = preg_replace_callback( '~(?<![\w:-])href\s*=\s*(["\'])/(category|tag)/([a-z0-9-]+)/?([?#][^"\']*)?\1~i', function ( $match ) use ( $append_suffix ) {
+		$taxonomy = strtolower( $match[2] );
+		$slug = strtolower( $match[3] );
+		$known = 'category' === $taxonomy ? isset( ara_blog_categories()[ $slug ] ) : ( 'demo' === $slug || in_array( $slug, array_column( ara_blog_articles(), 'tag' ), true ) );
+		if ( ! $known ) {
+			return $match[0];
+		}
+		return 'href=' . $match[1] . esc_url( $append_suffix( ara_blog_taxonomy_url( $taxonomy, $slug ), isset( $match[4] ) ? $match[4] : '' ) ) . $match[1];
+	}, $content );
 	$content = preg_replace_callback( '~(?<![\w:-])href\s*=\s*(["\'])(/?)([a-z0-9-]+)/?([?#][^"\']*)?\1~i', function ( $match ) use ( $append_suffix ) {
 		$slug = strtolower( $match[3] );
 		if ( ! ara_content_type( $slug ) ) {
@@ -428,10 +614,42 @@ function ara_reiki_content_fingerprint( $content ) {
 	return ara_bundled_content_fingerprint( $content );
 }
 
+function ara_migratable_content_slugs() {
+	return array( 'reiki', 'vedic-healing', 'spiritual-mentorship', 'pilgrimages-to-india', 'spiritual-wealth-podcast', 'digital-offerings', 'blog', 'privacy-policy', 'terms-conditions', 'gathering-in-sacred-sound', 'finding-a-spiritual-mentor', 'healing-is-not-linear', 'why-a-pilgrimage-to-india-changes-you', 'five-minutes-of-mantra-daily-practice', 'what-to-expect-first-reiki-session' );
+}
+
+function ara_bundled_title_update( $slug, $title ) {
+	$titles = array(
+		'finding-a-spiritual-mentor' => array( 'Finding a Spiritual Mentor', 'Finding a Spiritual Mentor – American Reiki Academy' ),
+		'why-a-pilgrimage-to-india-changes-you' => array( 'Why a Pilgrimage to India Changes You', 'Why a Pilgrimage to India Changes You – American Reiki Academy' ),
+		'five-minutes-of-mantra-daily-practice' => array( 'Five Minutes of Mantra: A Daily Practice', 'Five Minutes of Mantra: A Daily Practice – American Reiki Academy' ),
+	);
+	if ( 'vedic-healing' === $slug && ara_is_bundled_vedic_title( $title ) ) {
+		return 'Vedic Healing';
+	}
+	if ( isset( $titles[ $slug ] ) && in_array( $title, $titles[ $slug ], true ) ) {
+		return ara_content_posts()[ $slug ];
+	}
+	return '';
+}
+
 function ara_is_legacy_bundled_content( $slug, $content ) {
 	$hashes = array(
 		'reiki' => 'ce8137a845e4083338fff20a055243564689f5d593af1ad4874d76f9a7a43fbf',
 		'vedic-healing' => 'df5216d651e6a25e72088ee2c85eaf87c2913a33176b50eb7600463bec78a6dc',
+		'spiritual-mentorship' => 'bcdd4d2b6255f2f15b2ca5ce494ab1e8a5980cfd05360beb248e71afe300641b',
+		'pilgrimages-to-india' => 'd302023fa5a63d3392b668df49f93322bfc1c076955b12e1e31e98301c9c053a',
+		'spiritual-wealth-podcast' => '0a042e447e2f6c06610f56c64f95db4e3495f1d0bab06aeaeceeaf40a17625c7',
+		'digital-offerings' => 'dd817f027188658adb8a5a359586d662ece930363b7bd6de12bfaa6f582e7607',
+		'blog' => '8dc62de0bcf7252850eb9924355a427e6b4e9123f19aee0f1554052d5b7a9f22',
+		'privacy-policy' => '63607d853e6c216a9ce73e526ef6328723bcfee609da3bd1fc1230704b9a54d1',
+		'terms-conditions' => '8e48d97891b2ed6c1bc174d4ab635b13b6186ae8db13620ee1f4f5fea6cc6bca',
+		'gathering-in-sacred-sound' => '12c392abe134bcd7c63e7fbcc177ff80694d27c4f232882f94bb684e60d89084',
+		'finding-a-spiritual-mentor' => '04073fe98f3d0896f5d534c18e95bd7e45d1c376e53b2e66084b19bee336c260',
+		'healing-is-not-linear' => '3aa978b1efc08fef515712f49ac86e50f2a83b4e56c525fac835a5beb59f9873',
+		'why-a-pilgrimage-to-india-changes-you' => '5d72c9c524a456890fea4a2008c6b6671ca46aaf53c20c1b580ac5e1967915d0',
+		'five-minutes-of-mantra-daily-practice' => 'df1a5fcb095fd1092c325812269178052705f571d25bd81c32e446c4e89f6ac2',
+		'what-to-expect-first-reiki-session' => '4992864d1c361e5cc0326d3161cec1a9a5d5f04fc5bfda264ee594f338f23c29',
 	);
 	// Only unchanged bundled content is eligible; editor changes are preserved.
 	return isset( $hashes[ $slug ] ) && $hashes[ $slug ] === ara_bundled_content_fingerprint( $content );
@@ -446,12 +664,23 @@ function ara_is_legacy_vedic_content( $content ) {
 }
 
 function ara_bundled_import_content( $slug ) {
-	if ( ! in_array( $slug, array( 'reiki', 'vedic-healing' ), true ) ) {
+	if ( ! in_array( $slug, ara_migratable_content_slugs(), true ) ) {
 		return '';
 	}
+	$previous = isset( $GLOBALS['ara_bundled_importing'] ) ? $GLOBALS['ara_bundled_importing'] : null;
+	$GLOBALS['ara_bundled_importing'] = true;
 	ob_start();
-	include get_template_directory() . '/template-parts/content-' . $slug . '.php';
-	$content = ob_get_clean();
+	try {
+		include get_template_directory() . '/template-parts/content-' . $slug . '.php';
+		$content = ob_get_contents();
+	} finally {
+		ob_end_clean();
+		if ( null === $previous ) {
+			unset( $GLOBALS['ara_bundled_importing'] );
+		} else {
+			$GLOBALS['ara_bundled_importing'] = $previous;
+		}
+	}
 	return trim( str_replace( get_template_directory_uri(), '/wp-content/themes/alexandra', $content ) );
 }
 
@@ -461,6 +690,42 @@ function ara_reiki_bundled_import_content() {
 
 function ara_vedic_bundled_import_content() {
 	return ara_bundled_import_content( 'vedic-healing' );
+}
+
+function ara_migrate_bundled_blog_taxonomy( $post, $slug ) {
+	$articles = ara_blog_articles();
+	if ( ! isset( $articles[ $slug ] ) ) {
+		return;
+	}
+	$article = $articles[ $slug ];
+	$categories = wp_get_post_terms( $post->ID, 'category', array( 'fields' => 'slugs' ) );
+	if ( is_array( $categories ) && ( empty( $categories ) || array( 'blog' ) === $categories ) ) {
+		$term = get_term_by( 'slug', $article['category'], 'category' );
+		if ( ! $term ) {
+			$created = wp_insert_term( ara_blog_categories()[ $article['category'] ], 'category', array( 'slug' => $article['category'] ) );
+			$term = ! is_wp_error( $created ) ? get_term( $created['term_id'], 'category' ) : null;
+		}
+		if ( $term && ! is_wp_error( $term ) ) {
+			wp_set_post_terms( $post->ID, array( $term->term_id ), 'category', false );
+		}
+	}
+	$tags = wp_get_post_terms( $post->ID, 'post_tag', array( 'fields' => 'slugs' ) );
+	if ( is_array( $tags ) && empty( $tags ) ) {
+		$ids = array();
+		foreach ( array( 'demo', $article['tag'] ) as $tag ) {
+			$term = get_term_by( 'slug', $tag, 'post_tag' );
+			if ( ! $term ) {
+				$created = wp_insert_term( $tag, 'post_tag', array( 'slug' => $tag ) );
+				$term = ! is_wp_error( $created ) ? get_term( $created['term_id'], 'post_tag' ) : null;
+			}
+			if ( $term && ! is_wp_error( $term ) ) {
+				$ids[] = $term->term_id;
+			}
+		}
+		if ( $ids ) {
+			wp_set_post_terms( $post->ID, $ids, 'post_tag', false );
+		}
+	}
 }
 
 function ara_migrate_legacy_bundled_content( $post, $slug ) {
@@ -478,14 +743,19 @@ function ara_migrate_legacy_bundled_content( $post, $slug ) {
 		remove_filter( 'content_save_pre', 'wp_filter_post_kses', $priority );
 	}
 	$data = array( 'ID' => $fresh->ID, 'post_content' => ara_bundled_import_content( $slug ) );
-	if ( 'vedic-healing' === $slug && ara_is_bundled_vedic_title( $fresh->post_title ) ) {
-		$data['post_title'] = 'Vedic Healing';
+	$title = ara_bundled_title_update( $slug, $fresh->post_title );
+	if ( $title ) {
+		$data['post_title'] = $title;
 	}
 	$updated = wp_update_post( wp_slash( $data ), true );
 	if ( false !== $priority ) {
 		add_filter( 'content_save_pre', 'wp_filter_post_kses', $priority );
 	}
-	return ! is_wp_error( $updated ) && $updated;
+	if ( is_wp_error( $updated ) || ! $updated ) {
+		return false;
+	}
+	ara_migrate_bundled_blog_taxonomy( $fresh, $slug );
+	return true;
 }
 
 function ara_migrate_legacy_reiki_content( $post ) {
@@ -503,7 +773,7 @@ function ara_migrate_bundled_editor() {
 	$post = get_post( absint( $_GET['post'] ) );
 	if ( $post && current_user_can( 'edit_post', $post->ID ) ) {
 		$slug = ara_canonical_content_slug( $post );
-		if ( in_array( $slug, array( 'reiki', 'vedic-healing' ), true ) ) {
+		if ( in_array( $slug, ara_migratable_content_slugs(), true ) ) {
 			ara_migrate_legacy_bundled_content( $post, $slug );
 		}
 	}
@@ -513,13 +783,17 @@ add_action( 'load-post.php', 'ara_migrate_bundled_editor' );
 function ara_render_content( $slug ) {
 	$post = get_post();
 	if ( $post && $post->ID && ara_current_slug() === $slug && trim( $post->post_content ) !== '' && is_singular() ) {
-		if ( in_array( $slug, array( 'reiki', 'vedic-healing' ), true ) && ara_is_legacy_bundled_content( $slug, $post->post_content ) ) {
+		if ( in_array( $slug, ara_migratable_content_slugs(), true ) && ara_is_legacy_bundled_content( $slug, $post->post_content ) ) {
 			ara_migrate_legacy_bundled_content( $post, $slug );
 			get_template_part( 'template-parts/content', $slug );
 			return;
 		}
 		// These bundled layouts already contain their paragraphs; avoid extra ones from wpautop.
-		$structured = ( 'reiki' === $slug && false !== strpos( $post->post_content, 'reiki-hero' ) ) || ( 'vedic-healing' === $slug && false !== strpos( $post->post_content, 'vedic-hero' ) );
+		$markers = array( 'home' => 'home-hero', 'about' => 'about-hero', 'private-sessions' => 'healing-hero', 'gatherings' => 'gatherings-hero', 'reiki' => 'reiki-hero', 'vedic-healing' => 'vedic-hero', 'spiritual-mentorship' => 'mentorship-hero', 'pilgrimages-to-india' => 'pilgrimage-hero', 'spiritual-wealth-podcast' => 'podcast-hero', 'digital-offerings' => 'digital-hero', 'blog' => 'ara-blog', 'privacy-policy' => 'legal-hero', 'terms-conditions' => 'legal-hero' );
+		if ( isset( ara_content_posts()[ $slug ] ) ) {
+			$markers[ $slug ] = 'ara-article';
+		}
+		$structured = isset( $markers[ $slug ] ) && false !== strpos( $post->post_content, $markers[ $slug ] );
 		$autop = $structured ? has_filter( 'the_content', 'wpautop' ) : false;
 		if ( false !== $autop ) {
 			remove_filter( 'the_content', 'wpautop', $autop );
