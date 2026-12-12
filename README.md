@@ -2,10 +2,12 @@
 
 A complete WordPress theme that reproduces the **Alexandra Savithri Amba / American Reiki Academy & Vedic Healing Center** website, converted from the original static export with **100% of the data preserved** (all page copy, blog posts, images, fonts and styling).
 
+The repository root is the theme; there is no extra theme directory to unpack.
+
 ## What's inside
 
 ```
-alexandra/
+./
 ├── style.css                 # Theme header (name, author, version, supports)
 ├── functions.php             # Enqueues assets, registers menus, theme supports, nav renderer
 ├── header.php                # Site header + primary navigation (with mobile drawer)
@@ -39,7 +41,7 @@ The original site was exported as a static HTML workspace. This theme keeps **ev
 
 ## Installation
 
-1. Copy the `alexandra/` folder into `wp-content/themes/`.
+1. Copy this repository's contents (with `style.css` at the top level) into `wp-content/themes/alexandra/`. If you download the GitHub ZIP, rename its top-level `Alexandra-<branch>` folder to `alexandra` before copying it; do not add another folder inside it.
 2. In WordPress, go to **Appearance → Themes** and activate **Alexandra**.
 3. (Recommended) Go to **Tools → Import → WordPress** and import `content/alexandra-content.xml` so the Pages/Posts exist in the database. Set the imported "Home" page as the static front page under **Settings → Reading**.
 4. The theme renders correctly even **without** the import because each page falls back to its `template-parts/content-<slug>.php`.
