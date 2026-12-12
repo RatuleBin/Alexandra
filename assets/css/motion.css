@@ -1,0 +1,113 @@
+/* Progressive motion for Alexandra. Content remains visible without JavaScript. */
+:root {
+  --ara-motion-ease: cubic-bezier(.22, .68, 0, 1.01);
+}
+
+main section[id], main h2[id] { scroll-margin-top: 28px; }
+
+/* A quiet reading indicator; created by JavaScript only when the page scrolls. */
+.ara-scroll-progress {
+  position: fixed;
+  z-index: 90;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+}
+.ara-scroll-progress.is-scrolling { opacity: 1; }
+.ara-scroll-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #9572B0, #D8C7EA);
+  transform: scaleX(var(--ara-scroll-progress, 0));
+  transform-origin: left center;
+  transition: transform .12s linear;
+}
+
+/* Elements are only hidden after IntersectionObserver is available. */
+html.ara-motion-ready [data-ara-reveal] {
+  transition: opacity .65s var(--ara-motion-ease), transform var(--ara-transform-duration, .65s) var(--ara-motion-ease), box-shadow .3s ease, border-color .3s ease, background-color .3s ease;
+}
+html.ara-motion-ready [data-ara-reveal]:not(.ara-revealed) {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: none;
+}
+html.ara-motion-ready [data-ara-reveal='left']:not(.ara-revealed) { transform: translate3d(-24px, 0, 0); }
+html.ara-motion-ready [data-ara-reveal='right']:not(.ara-revealed) { transform: translate3d(24px, 0, 0); }
+.journey-card, .ara-card { --ara-transform-duration: .4s; }
+
+/* Navigation and actions. */
+.main-nav > .nav-link, .main-nav > .nav-item > .nav-link, .main-nav-list > li > a { position: relative; }
+.main-nav > .nav-link::after, .main-nav > .nav-item > .nav-link::after, .main-nav-list > li > a::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .25s ease;
+}
+.main-nav > .nav-link.active::after, .main-nav > .nav-item > .nav-link.active::after, .main-nav-list > li.current-menu-item > a::after, .main-nav-list > li.current-menu-ancestor > a::after,
+.main-nav > .nav-link:focus-visible::after, .main-nav > .nav-item > .nav-link:focus-visible::after, .main-nav-list > li > a:focus-visible::after { transform: scaleX(1); }
+.btn-pill { transition: background-color .25s ease, transform .3s ease, box-shadow .3s ease; }
+.btn-pill .btn-arrow, .btn-outline .arrow, .ara-card-read span { transition: transform .3s var(--ara-motion-ease); }
+.btn-pill:focus-visible .btn-arrow, .btn-outline:focus-visible .arrow, .ara-card-read:focus-visible span { transform: translateX(4px); }
+.btn-pill:focus-visible { box-shadow: 0 8px 20px rgba(48, 38, 61, .18); }
+.social-icon { transition: color .2s ease, border-color .2s ease, transform .3s ease; }
+.social-icon:focus-visible { transform: translateY(-3px); }
+
+/* Cards and imagery. */
+.journey-card { transition: transform .4s var(--ara-motion-ease), box-shadow .3s ease; }
+.journey-card-image img { transition: transform .65s var(--ara-motion-ease); }
+.journey-card-overlay { transition: opacity .4s ease; }
+.journey-card:focus-within .journey-card-image img { transform: scale(1.045); }
+.journey-card:focus-within .journey-card-overlay { opacity: .68; }
+.journey-card:focus-within .card-link span:first-child::after { transform: scaleX(1); }
+.ara-card { transition: transform .4s var(--ara-motion-ease), box-shadow .3s ease, border-color .3s ease; }
+.ara-card:focus-within { border-color: #B9A7D9; box-shadow: 0 14px 30px rgba(48, 38, 61, .1); }
+.ara-card:focus-within .ara-card-image img { transform: scale(1.045); }
+.ara-card-image img { transition: transform .55s var(--ara-motion-ease); }
+.testimonial-card, .reiki-option, .reiki-testimonial, .cta-card { transition: box-shadow .3s ease, background-color .3s ease; }
+.testimonial-card:focus-within, .reiki-option:focus-within, .reiki-testimonial:focus-within, .cta-card:focus-within { box-shadow: inset 0 0 0 1px #B9A7D9; }
+
+@media (hover: hover) and (pointer: fine) {
+  .main-nav > .nav-link:hover::after, .main-nav > .nav-item > .nav-link:hover::after, .main-nav-list > li > a:hover::after { transform: scaleX(1); }
+  .btn-pill:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(48, 38, 61, .18); }
+  .btn-pill:hover .btn-arrow, .btn-outline:hover .arrow, .ara-card-read:hover span { transform: translateX(4px); }
+  .journey-card:hover { transform: translateY(-6px); box-shadow: 0 18px 34px rgba(48, 38, 61, .15); }
+  .journey-card:hover .journey-card-image img { transform: scale(1.045); }
+  .journey-card:hover .journey-card-overlay { opacity: .68; }
+  .journey-card:hover .card-link span:first-child::after { transform: scaleX(1); }
+  .ara-card:hover { transform: translateY(-4px); border-color: #B9A7D9; box-shadow: 0 14px 30px rgba(48, 38, 61, .1); }
+  .ara-card:hover .ara-card-image img { transform: scale(1.045); }
+  .testimonial-card:hover, .reiki-option:hover, .reiki-testimonial:hover, .cta-card:hover { box-shadow: inset 0 0 0 1px #B9A7D9; }
+  .social-icon:hover { transform: translateY(-3px); }
+}
+
+@media (max-width: 767px) {
+  html.ara-motion-ready [data-ara-reveal]:not(.ara-revealed) { transform: translate3d(0, 16px, 0); }
+  html.ara-motion-ready [data-ara-reveal='left']:not(.ara-revealed), html.ara-motion-ready [data-ara-reveal='right']:not(.ara-revealed) { transform: translate3d(0, 16px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .ara-scroll-progress { display: none !important; }
+  html.ara-motion-ready [data-ara-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .btn-pill, .btn-pill:hover, .btn-pill:focus-visible, .journey-card, .journey-card:hover, .ara-card, .ara-card:hover, .social-icon, .social-icon:hover, .social-icon:focus-visible, .whatsapp-btn, .whatsapp-btn:hover { transform: none !important; transition: none !important; }
+  .btn-pill .btn-arrow, .btn-outline .arrow, .ara-card-read span, .journey-card-image img, .ara-card-image img { transform: none !important; transition: none !important; }
+  .main-nav > .nav-link::after, .main-nav > .nav-item > .nav-link::after, .main-nav-list > li > a::after { transition: none !important; }
+}
+
+@media print {
+  .ara-scroll-progress { display: none !important; }
+  [data-ara-reveal] { opacity: 1 !important; transform: none !important; }
+}
