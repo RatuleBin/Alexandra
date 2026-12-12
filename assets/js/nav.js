@@ -45,8 +45,11 @@
       menu.hidden = true;
 
       button.addEventListener('click', function (event) {
-        if (button.getAttribute('href') === '#' || button.tagName === 'BUTTON') event.preventDefault();
-        var open = !dropdown.pinned;
+        var href = button.getAttribute('href');
+        if (button.tagName === 'A' && href && href !== '#' && (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+        var wasPinned = dropdown.pinned;
+        if (href === '#' || button.tagName === 'BUTTON' || (href && !wasPinned)) event.preventDefault();
+        var open = !wasPinned;
         closeDropdowns(dropdown);
         dropdown.pinned = open;
         setDropdown(dropdown, open);
@@ -172,36 +175,51 @@
     var links = root.querySelectorAll('[data-filter]');
     var cards = root.querySelectorAll('.ara-card');
     var empty = root.querySelector('.ara-blog-empty');
-    if (!links.length || !cards.length) return;
-    function apply(slug) {
+    if (!links.length) return;
+    var knownTags = (root.getAttribute('data-tags') || '').split(',').filter(Boolean);
+    function stateFromURL() {
+      var params = new URLSearchParams(window.location.search);
+      var category = params.get('ara_blog_category');
+      var tag = params.get('ara_blog_tag');
+      if (category && Array.prototype.some.call(links, function (link) { return link.getAttribute('data-filter') === category; })) return { type: 'category', slug: category };
+      if (tag && (knownTags.indexOf(tag) !== -1 || tag === 'demo' || Array.prototype.some.call(cards, function (card) { return card.getAttribute('data-tag') === tag; }))) return { type: 'tag', slug: tag };
+      return { type: '', slug: '' };
+    }
+    function apply(state) {
       var visible = 0;
       links.forEach(function (link) {
-        if (link.getAttribute('data-filter') === slug) link.setAttribute('aria-current', 'page');
+        var slug = link.getAttribute('data-filter');
+        var active = (slug === 'all' && !state.slug) || (state.type === 'category' && slug === state.slug);
+        if (active) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
       });
       cards.forEach(function (card) {
-        var match = slug === 'all' || slug === 'demo' || card.getAttribute('data-category') === slug || card.getAttribute('data-tag') === slug;
+        var match = (archive && card.hasAttribute('data-archive-post')) || !state.slug || (state.type === 'tag' && state.slug === 'demo') || (state.type === 'category' && card.getAttribute('data-category') === state.slug) || (state.type === 'tag' && card.getAttribute('data-tag') === state.slug);
         card.hidden = !match;
         if (match) visible++;
       });
       if (empty) empty.hidden = visible > 0;
     }
-    var params = new URLSearchParams(window.location.search);
-    var active = root.getAttribute('data-active-filter') || params.get('ara_blog_category') || params.get('ara_blog_tag') || 'all';
+    var archive = root.getAttribute('data-archive') === '1';
+    var active = stateFromURL();
+    if (!active.slug && root.getAttribute('data-active-filter')) active = { type: root.getAttribute('data-active-type') || 'category', slug: root.getAttribute('data-active-filter') };
     apply(active);
-    if (root.getAttribute('data-archive') === '1') return;
+    if (archive) return;
     links.forEach(function (link) {
       link.addEventListener('click', function (event) {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         var slug = link.getAttribute('data-filter');
-        apply(slug);
+        var state = slug === 'all' ? { type: '', slug: '' } : { type: 'category', slug: slug };
+        apply(state);
         var url = new URL(window.location.href);
         url.searchParams.delete('ara_blog_category');
         url.searchParams.delete('ara_blog_tag');
         if (slug !== 'all') url.searchParams.set('ara_blog_category', slug);
-        history.replaceState(null, '', url.pathname + url.search + url.hash);
+        if (url.href !== window.location.href) history.pushState(null, '', url.pathname + url.search + url.hash);
       });
     });
+    window.addEventListener('popstate', function () { apply(stateFromURL()); });
   }
 
   if (document.readyState === 'loading') {

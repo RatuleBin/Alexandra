@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ALEXANDRA_VERSION', '1.0.6' );
+define( 'ALEXANDRA_VERSION', '1.0.7' );
 
 function ara_content_pages() {
 	return array(
@@ -94,6 +94,54 @@ function ara_blog_articles() {
 	);
 }
 
+function ara_blog_tag_slugs() {
+	return array_merge( array( 'demo' ), array_column( ara_blog_articles(), 'tag' ) );
+}
+
+function ara_known_blog_filter( $taxonomy, $slug ) {
+	if ( ! is_string( $slug ) || '' === $slug ) {
+		return '';
+	}
+	if ( 'category' === $taxonomy && isset( ara_blog_categories()[ $slug ] ) ) {
+		return $slug;
+	}
+	if ( 'tag' === $taxonomy && in_array( $slug, ara_blog_tag_slugs(), true ) ) {
+		return $slug;
+	}
+	return '';
+}
+
+function ara_blog_filter_state() {
+	$empty = array( 'type' => '', 'slug' => '' );
+	if ( ! function_exists( 'is_category' ) ) {
+		return $empty;
+	}
+	if ( is_category() || is_tag() ) {
+		$term = get_queried_object();
+		$taxonomy = is_category() ? 'category' : 'tag';
+		if ( $term instanceof WP_Term && ara_known_blog_filter( $taxonomy, $term->slug ) ) {
+			return array( 'type' => $taxonomy, 'slug' => $term->slug );
+		}
+		return $empty;
+	}
+	$category = get_query_var( 'ara_blog_category' );
+	if ( ara_known_blog_filter( 'category', $category ) ) {
+		return array( 'type' => 'category', 'slug' => $category );
+	}
+	$tag = get_query_var( 'ara_blog_tag' );
+	if ( ara_known_blog_filter( 'tag', $tag ) ) {
+		return array( 'type' => 'tag', 'slug' => $tag );
+	}
+	return $empty;
+}
+
+function ara_blog_article_matches( $article, $type, $slug ) {
+	if ( ! $type || ! $slug || ( 'tag' === $type && 'demo' === $slug ) ) {
+		return true;
+	}
+	return isset( $article[ $type ] ) && $article[ $type ] === $slug;
+}
+
 function ara_blog_taxonomy_url( $taxonomy, $slug ) {
 	if ( ! empty( $GLOBALS['ara_bundled_importing'] ) ) {
 		return '/' . ( 'category' === $taxonomy ? 'category' : 'tag' ) . '/' . $slug . '/';
@@ -108,9 +156,48 @@ function ara_blog_taxonomy_url( $taxonomy, $slug ) {
 	return add_query_arg( 'ara_blog_' . $taxonomy, $slug, ara_content_url( 'blog' ) );
 }
 
+function ara_blog_post_title( $slug ) {
+	$titles = ara_content_posts();
+	if ( ! isset( $titles[ $slug ] ) ) {
+		return '';
+	}
+	$canonical = $titles[ $slug ];
+	if ( ! empty( $GLOBALS['ara_bundled_importing'] ) ) {
+		return $canonical;
+	}
+	$post = ara_existing_content( $slug );
+	if ( ! $post ) {
+		return $canonical;
+	}
+	$title = $post->post_title;
+	$aliases = ara_content_title_aliases( $slug );
+	if ( in_array( $title, $aliases, true ) ) {
+		return $canonical;
+	}
+	return $title;
+}
+
+function ara_blog_post_date( $slug ) {
+	$date = array( 'iso' => '2026-11-18', 'display' => 'November 18, 2026' );
+	if ( empty( $GLOBALS['ara_bundled_importing'] ) ) {
+		$post = ara_existing_content( $slug );
+		if ( $post && $post->post_date ) {
+			$date = array( 'iso' => get_the_date( 'Y-m-d', $post ), 'display' => get_the_date( 'F j, Y', $post ) );
+		}
+	}
+	return $date;
+}
+
+function ara_blog_article_visible( $slug ) {
+	if ( ! empty( $GLOBALS['ara_bundled_importing'] ) ) {
+		return true;
+	}
+	return ! ara_unpublished_bundled_content( $slug ) || (bool) ara_existing_content( $slug );
+}
+
 function ara_blog_card( $slug, $context = 'grid' ) {
 	$articles = ara_blog_articles();
-	if ( ! isset( $articles[ $slug ] ) ) {
+	if ( ! isset( $articles[ $slug ] ) || ! ara_blog_article_visible( $slug ) ) {
 		return '';
 	}
 	$article = $articles[ $slug ];
@@ -119,15 +206,39 @@ function ara_blog_card( $slug, $context = 'grid' ) {
 	$category_url = esc_url( ara_blog_taxonomy_url( 'category', $article['category'] ) );
 	$image = esc_url( get_template_directory_uri() . '/assets/images/' . $article['image'] );
 	$excerpt = 'related' === $context ? $article['related'] : $article['grid'];
+	$title = ara_blog_post_title( $slug );
+	$date = ara_blog_post_date( $slug );
 	$card = '<article class="ara-card" data-category="' . esc_attr( $article['category'] ) . '" data-tag="' . esc_attr( $article['tag'] ) . '">';
 	$card .= '<a class="ara-card-image" href="' . $url . '" tabindex="-1" aria-hidden="true"><img src="' . $image . '" alt="" loading="lazy" decoding="async"></a>';
 	$card .= '<div class="ara-card-body"><a class="ara-card-category" href="' . $category_url . '">' . esc_html( $categories[ $article['category'] ] ) . '</a>';
-	$card .= '<h3><a href="' . $url . '">' . esc_html( ara_content_posts()[ $slug ] ) . '</a></h3><p>' . esc_html( $excerpt ) . '</p>';
-	$card .= '<div class="ara-card-meta"><time datetime="2026-11-18">November 18, 2026</time><span>1 min read</span></div>';
+	$card .= '<h3><a href="' . $url . '">' . esc_html( $title ) . '</a></h3><p>' . esc_html( $excerpt ) . '</p>';
+	$card .= '<div class="ara-card-meta"><time datetime="' . esc_attr( $date['iso'] ) . '">' . esc_html( $date['display'] ) . '</time><span>1 min read</span></div>';
 	if ( 'grid' === $context ) {
 		$card .= '<a class="ara-card-read" href="' . $url . '">Read article <span aria-hidden="true">&rarr;</span></a>';
 	}
 	return $card . '</div></article>';
+}
+
+function ara_blog_custom_card( $post ) {
+	if ( ! $post instanceof WP_Post ) {
+		return '';
+	}
+	$url = esc_url( get_permalink( $post ) );
+	$image = get_the_post_thumbnail( $post, 'medium_large', array( 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '' ) );
+	$categories = get_the_category( $post->ID );
+	$category = $categories ? $categories[0] : null;
+	$card = '<article class="ara-card ara-custom-card" data-archive-post="1">';
+	if ( $image ) {
+		$card .= '<a class="ara-card-image" href="' . $url . '" tabindex="-1" aria-hidden="true">' . $image . '</a>';
+	}
+	$card .= '<div class="ara-card-body">';
+	if ( $category ) {
+		$card .= '<a class="ara-card-category" href="' . esc_url( get_term_link( $category ) ) . '">' . esc_html( $category->name ) . '</a>';
+	}
+	$card .= '<h3><a href="' . $url . '">' . esc_html( get_the_title( $post ) ) . '</a></h3><p>' . esc_html( wp_strip_all_tags( get_the_excerpt( $post ) ) ) . '</p>';
+	$card .= '<div class="ara-card-meta"><time datetime="' . esc_attr( get_the_date( 'Y-m-d', $post ) ) . '">' . esc_html( get_the_date( 'F j, Y', $post ) ) . '</time></div>';
+	$card .= '<a class="ara-card-read" href="' . $url . '">Read article <span aria-hidden="true">&rarr;</span></a></div></article>';
+	return $card;
 }
 
 function ara_blog_article_header( $slug ) {
@@ -141,7 +252,9 @@ function ara_blog_article_header( $slug ) {
 	$category = esc_url( ara_blog_taxonomy_url( 'category', $article['category'] ) );
 	$image = esc_url( get_template_directory_uri() . '/assets/images/' . $article['image'] );
 	$avatar = 'https://secure.gravatar.com/avatar/51acb7ceaa3e998e5faf64d2f54a86f921d70475c901d405effe1b11367f71b4?s=96&amp;d=mm&amp;r=g';
-	return '<header class="ara-article-header"><a class="ara-article-back" href="' . $blog . '"><span aria-hidden="true">&larr;</span> All articles</a><a class="ara-card-category" href="' . $category . '">' . esc_html( $categories[ $article['category'] ] ) . '</a><h1 id="ara-article-title">' . esc_html( ara_content_posts()[ $slug ] ) . '</h1><p class="ara-article-excerpt">' . esc_html( $article['excerpt'] ) . '</p><div class="ara-article-meta"><img src="' . esc_url( $avatar ) . '" alt="" width="36" height="36" loading="lazy"><span>admin</span><time datetime="2026-11-18">November 18, 2026</time><span>1 min read</span></div><img class="ara-article-feature" src="' . $image . '" alt="' . esc_attr( $article['alt'] ) . '" decoding="async"></header>';
+	$title = ara_blog_post_title( $slug );
+	$date = ara_blog_post_date( $slug );
+	return '<header class="ara-article-header"><a class="ara-article-back" href="' . $blog . '"><span aria-hidden="true">&larr;</span> All articles</a><a class="ara-card-category" href="' . $category . '">' . esc_html( $categories[ $article['category'] ] ) . '</a><h1 id="ara-article-title">' . esc_html( $title ) . '</h1><p class="ara-article-excerpt">' . esc_html( $article['excerpt'] ) . '</p><div class="ara-article-meta"><img src="' . esc_url( $avatar ) . '" alt="" width="36" height="36" loading="lazy"><span>admin</span><time datetime="' . esc_attr( $date['iso'] ) . '">' . esc_html( $date['display'] ) . '</time><span>1 min read</span></div><img class="ara-article-feature" src="' . $image . '" alt="' . esc_attr( $article['alt'] ) . '" decoding="async"></header>';
 }
 
 function ara_blog_article_footer( $slug ) {
@@ -160,44 +273,56 @@ function ara_blog_article_footer( $slug ) {
 
 function ara_blog_comments() {
 	$post = get_post();
-	if ( $post && $post->ID && comments_open( $post ) ) {
+	if ( $post && $post->ID ) {
+		if ( ! empty( $GLOBALS['ara_comments_rendered'][ $post->ID ] ) ) {
+			return '';
+		}
+		$GLOBALS['ara_comments_rendered'][ $post->ID ] = true;
 		ob_start();
-		comment_form( array( 'title_reply' => 'Leave a Reply', 'class_form' => 'ara-comment-form', 'class_submit' => 'ara-comment-submit', 'label_submit' => 'Post Comment' ), $post->ID );
+		comments_template( '/comments.php', true );
 		return ob_get_clean();
-	}
-	if ( $post && $post->ID && ! comments_open( $post ) ) {
-		return '';
 	}
 	return '<div class="ara-comments"><h2>Leave a Reply <a href="#respond">Cancel reply</a></h2><form class="ara-comment-form" action="mailto:hello@americanreikiacademy.com" method="post" enctype="text/plain" id="respond"><p>Your email address will not be published. Required fields are marked <span>*</span></p><p><label for="comment">Comment <span>*</span></label><textarea id="comment" name="comment" required></textarea></p><p><label for="author">Name <span>*</span></label><input id="author" name="author" required></p><p><label for="email">Email <span>*</span></label><input id="email" name="email" type="email" required></p><p><label for="url">Website</label><input id="url" name="url" type="url"></p><p><label><input name="wp-comment-cookies-consent" type="checkbox"> Save my name, email, and website in this browser for the next time I comment.</label></p><p><button class="ara-comment-submit" type="submit">Post Comment</button></p></form></div>';
 }
 add_shortcode( 'alexandra_article_comments', 'ara_blog_comments' );
 
 function ara_blog_archive_filter() {
-	if ( ! function_exists( 'is_category' ) ) {
-		return '';
+	$state = ara_blog_filter_state();
+	return $state['slug'];
+}
+
+function ara_content_title_aliases( $slug ) {
+	$pages = ara_content_pages();
+	$posts = ara_content_posts();
+	$canonical = isset( $posts[ $slug ] ) ? $posts[ $slug ] : ( isset( $pages[ $slug ] ) ? $pages[ $slug ] : '' );
+	if ( ! $canonical ) {
+		return array();
 	}
-	if ( ! is_category() && ! is_tag() ) {
-		$category = get_query_var( 'ara_blog_category' );
-		$tag = get_query_var( 'ara_blog_tag' );
-		if ( $category && isset( ara_blog_categories()[ $category ] ) ) {
-			return $category;
-		}
-		if ( $tag && ( 'demo' === $tag || in_array( $tag, array_column( ara_blog_articles(), 'tag' ), true ) ) ) {
-			return $tag;
-		}
-		return '';
+	$aliases = array( $canonical, $canonical . ' – American Reiki Academy' );
+	$site = function_exists( 'get_bloginfo' ) ? get_bloginfo( 'name' ) : '';
+	if ( $site && $site !== 'American Reiki Academy' ) {
+		$aliases[] = $canonical . ' – ' . $site;
 	}
-	$term = get_queried_object();
-	if ( ! $term || empty( $term->slug ) ) {
-		return '';
+	$legacy = array(
+		'home' => array( 'Home', 'Home – American Reiki Academy', 'American Reiki Academy – Vedic Healing Center' ),
+		'reiki' => array( 'American Reiki Academy – Reiki Training' ),
+		'vedic-healing' => array( 'Vedic Healing Center', 'Vedic Healing Center – American Reiki Academy' ),
+		'finding-a-spiritual-mentor' => array( 'Finding a Spiritual Mentor', 'Finding a Spiritual Mentor – American Reiki Academy' ),
+		'why-a-pilgrimage-to-india-changes-you' => array( 'Why a Pilgrimage to India Changes You', 'Why a Pilgrimage to India Changes You – American Reiki Academy' ),
+		'five-minutes-of-mantra-daily-practice' => array( 'Five Minutes of Mantra: A Daily Practice', 'Five Minutes of Mantra: A Daily Practice – American Reiki Academy' ),
+	);
+	if ( isset( $legacy[ $slug ] ) ) {
+		$aliases = array_merge( $aliases, $legacy[ $slug ] );
 	}
-	if ( is_category() && isset( ara_blog_categories()[ $term->slug ] ) ) {
-		return $term->slug;
+	return array_values( array_unique( $aliases ) );
+}
+
+function ara_content_marker( $slug ) {
+	$markers = array( 'home' => 'home-hero', 'about' => 'about-hero', 'private-sessions' => 'healing-hero', 'gatherings' => 'gatherings-hero', 'reiki' => 'reiki-hero', 'vedic-healing' => 'vedic-hero', 'spiritual-mentorship' => 'mentorship-hero', 'pilgrimages-to-india' => 'pilgrimage-hero', 'spiritual-wealth-podcast' => 'podcast-hero', 'digital-offerings' => 'digital-hero', 'blog' => 'ara-blog', 'privacy-policy' => 'privacy-title', 'terms-conditions' => 'terms-title' );
+	if ( isset( ara_content_posts()[ $slug ] ) ) {
+		return 'ara-article';
 	}
-	if ( is_tag() && ( 'demo' === $term->slug || in_array( $term->slug, array_column( ara_blog_articles(), 'tag' ), true ) ) ) {
-		return $term->slug;
-	}
-	return '';
+	return isset( $markers[ $slug ] ) ? $markers[ $slug ] : '';
 }
 
 function ara_content_type( $slug ) {
@@ -224,12 +349,25 @@ function ara_existing_content( $slug ) {
 	}
 
 	// WordPress can reserve a slug for a draft (for example, its default Privacy Policy page).
-	$titles = 'post' === $type ? ara_content_posts() : ara_content_pages();
-	$title = $titles[ $slug ];
+	$aliases = ara_content_title_aliases( $slug );
 	for ( $i = 2; $i <= 10; $i++ ) {
 		$candidate = get_page_by_path( $slug . '-' . $i, OBJECT, $type );
-		if ( $candidate && 'publish' === $candidate->post_status && ( false !== stripos( $candidate->post_title, $title ) || ( 'home' === $slug && false !== stripos( $candidate->post_title, 'American Reiki Academy' ) ) ) ) {
-			return $candidate;
+		if ( $candidate && 'publish' === $candidate->post_status ) {
+			$marker = ara_content_marker( $slug );
+			if ( $marker && false !== strpos( $candidate->post_content, $marker ) ) {
+				return $candidate;
+			}
+			if ( ara_is_legacy_bundled_content( $slug, $candidate->post_content ) ) {
+				return $candidate;
+			}
+			foreach ( $aliases as $alias ) {
+				if ( false !== stripos( $candidate->post_title, $alias ) ) {
+					return $candidate;
+				}
+			}
+			if ( 'home' === $slug && false !== stripos( $candidate->post_title, 'American Reiki Academy' ) ) {
+				return $candidate;
+			}
 		}
 	}
 	return null;
@@ -435,18 +573,53 @@ function ara_virtual_slug() {
 	return ara_content_type( $slug ) ? $slug : '';
 }
 
+function ara_unpublished_bundled_content( $slug ) {
+	$type = ara_content_type( $slug );
+	if ( ! $type ) {
+		return null;
+	}
+	$post = get_page_by_path( $slug, OBJECT, $type );
+	if ( ! $post || $post->post_type !== $type || 'publish' === $post->post_status ) {
+		return null;
+	}
+	if ( 'privacy-policy' === $slug && (int) get_option( 'wp_page_for_privacy_policy' ) === (int) $post->ID && false === strpos( $post->post_content, ara_content_marker( $slug ) ) && ! ara_is_legacy_bundled_content( $slug, $post->post_content ) ) {
+		return null;
+	}
+	return $post;
+}
+
 function ara_route_virtual_content() {
 	$slug = ara_virtual_slug();
 	if ( ! $slug ) {
 		return;
 	}
 
+	if ( 'home' === $slug && get_query_var( 'ara_page' ) ) {
+		wp_safe_redirect( home_url( '/' ) );
+		exit;
+	}
 	$type = ara_content_type( $slug );
 	$existing = ara_existing_content( $slug );
 	if ( $existing ) {
 		if ( get_query_var( 'ara_page' ) || $existing->post_name !== $slug ) {
-			wp_safe_redirect( get_permalink( $existing ) );
+			$url = get_permalink( $existing );
+			if ( 'blog' === $slug ) {
+				$state = ara_blog_filter_state();
+				if ( $state['slug'] ) {
+					$url = add_query_arg( 'ara_blog_' . $state['type'], $state['slug'], $url );
+				}
+			}
+			wp_safe_redirect( $url );
 			exit;
+		}
+		return;
+	}
+	if ( ara_unpublished_bundled_content( $slug ) ) {
+		if ( get_query_var( 'ara_page' ) ) {
+			global $wp_query;
+			$wp_query->set_404();
+			status_header( 404 );
+			nocache_headers();
 		}
 		return;
 	}
@@ -529,7 +702,7 @@ function ara_virtual_document_title( $title ) {
 		$post = get_queried_object();
 		$titles = 'post' === ara_content_type( $slug ) ? ara_content_posts() : ara_content_pages();
 		$canonical = $titles[ $slug ];
-		if ( $post instanceof WP_Post && in_array( $post->post_title, array( $canonical, $canonical . ' – ' . get_bloginfo( 'name' ) ), true ) ) {
+		if ( $post instanceof WP_Post && in_array( $post->post_title, ara_content_title_aliases( $slug ), true ) ) {
 			return $canonical . ' – ' . get_bloginfo( 'name' );
 		}
 		return $title;
@@ -559,6 +732,133 @@ function ara_virtual_canonical() {
 	}
 }
 
+function ara_html_attribute_pattern( $name ) {
+	return '~"[^"]*"(*SKIP)(*F)|\'[^\']*\'(*SKIP)(*F)|\s' . preg_quote( $name, '~' ) . '(?:\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+))?(?=\s|>)~i';
+}
+
+function ara_html_has_attribute( $tag, $name ) {
+	return (bool) preg_match( ara_html_attribute_pattern( $name ), $tag );
+}
+
+function ara_set_html_attribute( $tag, $name, $value = null ) {
+	$pattern = ara_html_attribute_pattern( $name );
+	if ( null === $value ) {
+		return preg_replace( $pattern, '', $tag );
+	}
+	$attribute = ' ' . $name . '="' . esc_attr( $value ) . '"';
+	if ( preg_match( $pattern, $tag ) ) {
+		return preg_replace( $pattern, $attribute, $tag );
+	}
+	return substr( $tag, 0, -1 ) . $attribute . '>';
+}
+
+function ara_html_attribute( $tag, $name ) {
+	$pattern = '~"[^"]*"(*SKIP)(*F)|\'[^\']*\'(*SKIP)(*F)|\s' . preg_quote( $name, '~' ) . '\s*=\s*(?:"(?<double>[^"]*)"|\'(?<single>[^\']*)\'|(?<bare>[^\s>]+))~i';
+	if ( preg_match( $pattern, $tag, $match ) ) {
+		foreach ( array( 'double', 'single', 'bare' ) as $key ) {
+			if ( isset( $match[ $key ] ) && '' !== $match[ $key ] ) {
+				return html_entity_decode( $match[ $key ], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			}
+		}
+	}
+	return '';
+}
+
+function ara_refresh_imported_article_meta( $content, $slug ) {
+	$aliases = ara_content_title_aliases( $slug );
+	$title = ara_blog_post_title( $slug );
+	$date = ara_blog_post_date( $slug );
+	$content = preg_replace_callback( '~(<h1\b[^>]*\bid=["\']ara-article-title["\'][^>]*>)(.*?)(</h1>)~is', function ( $match ) use ( $aliases, $title ) {
+		$text = trim( html_entity_decode( wp_strip_all_tags( $match[2] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+		if ( in_array( $text, $aliases, true ) && $text !== $title && strip_tags( $match[2] ) === $match[2] ) {
+			return $match[1] . esc_html( $title ) . $match[3];
+		}
+		return $match[0];
+	}, $content );
+	if ( false === strpos( $content, 'ara-article-header' ) ) {
+		$content = preg_replace_callback( '~(<h3\b[^>]*>\s*<a\b[^>]*>)(.*?)(</a>\s*</h3>)~is', function ( $match ) use ( $aliases, $title ) {
+			$text = trim( html_entity_decode( wp_strip_all_tags( $match[2] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+			if ( in_array( $text, $aliases, true ) && $text !== $title && strip_tags( $match[2] ) === $match[2] ) {
+				return $match[1] . esc_html( $title ) . $match[3];
+			}
+			return $match[0];
+		}, $content );
+	}
+	return preg_replace_callback( '~<time\b[^>]*>.*?</time>~is', function ( $match ) use ( $date ) {
+		$text = trim( html_entity_decode( wp_strip_all_tags( $match[0] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+		if ( 'November 18, 2026' === $text && 'November 18, 2026' !== $date['display'] ) {
+			return '<time datetime="' . esc_attr( $date['iso'] ) . '">' . esc_html( $date['display'] ) . '</time>';
+		}
+		return $match[0];
+	}, $content, 1 );
+}
+
+function ara_refresh_imported_blog_markup( $content ) {
+	$post = get_post();
+	$slug = $post instanceof WP_Post ? ara_canonical_content_slug( $post ) : '';
+	if ( 'blog' === $slug && false !== strpos( $content, 'ara-blog' ) ) {
+		$state = ara_blog_filter_state();
+		$content = preg_replace_callback( '~<section\b(?=[^>]*\bclass=["\'][^"\']*\bara-blog(?:\s|["\']))[^>]*>~i', function ( $match ) use ( $state ) {
+			$tag = ara_set_html_attribute( $match[0], 'data-active-filter', $state['slug'] );
+			$tag = ara_set_html_attribute( $tag, 'data-active-type', $state['type'] );
+			return ara_set_html_attribute( $tag, 'data-tags', implode( ',', ara_blog_tag_slugs() ) );
+		}, $content );
+		$content = preg_replace_callback( '~<a\b(?=[^>]*\bdata-filter=)[^>]*>~i', function ( $match ) use ( $state ) {
+			$filter = ara_html_attribute( $match[0], 'data-filter' );
+			$active = ( 'all' === $filter && ! $state['slug'] ) || ( 'category' === $state['type'] && $filter === $state['slug'] );
+			return ara_set_html_attribute( $match[0], 'aria-current', $active ? 'page' : null );
+		}, $content );
+		$visible = 0;
+		$content = preg_replace_callback( '~<article\b(?=[^>]*\bclass=["\'][^"\']*\bara-card(?:\s|["\']))[^>]*>.*?</article>~is', function ( $match ) use ( $state, &$visible ) {
+			$tag = substr( $match[0], 0, strpos( $match[0], '>' ) + 1 );
+			$category = ara_html_attribute( $tag, 'data-category' );
+			$article_tag = ara_html_attribute( $tag, 'data-tag' );
+			$article = array( 'category' => $category, 'tag' => $article_tag );
+			$updated = $match[0];
+			$hidden = ara_html_has_attribute( $tag, 'hidden' );
+			foreach ( ara_blog_articles() as $article_slug => $definition ) {
+				if ( $definition['tag'] === $article_tag ) {
+					if ( ! ara_blog_article_visible( $article_slug ) ) {
+						return '';
+					}
+					$updated = ara_refresh_imported_article_meta( $updated, $article_slug );
+					break;
+				}
+			}
+			$archive_card = ara_html_has_attribute( $tag, 'data-archive-post' );
+			$match_filter = $archive_card || ( ( $category || $article_tag ) ? ara_blog_article_matches( $article, $state['type'], $state['slug'] ) : ( ! $state['slug'] || ( 'tag' === $state['type'] && 'demo' === $state['slug'] ) ) );
+			if ( $match_filter && ! $hidden ) {
+				$visible++;
+			}
+			if ( ! $match_filter && ! $hidden ) {
+				$updated = substr( $tag, 0, -1 ) . ' hidden>' . substr( $updated, strlen( $tag ) );
+			}
+			return $updated;
+		}, $content );
+		$content = preg_replace_callback( '~<p\b(?=[^>]*\bclass=["\'][^"\']*\bara-blog-empty(?:\s|["\']))[^>]*>~i', function ( $match ) use ( $visible ) {
+			$tag = ara_set_html_attribute( $match[0], 'role', 'status' );
+			$tag = ara_set_html_attribute( $tag, 'aria-live', 'polite' );
+			if ( $visible ) {
+				return ara_html_has_attribute( $tag, 'hidden' ) ? $tag : substr( $tag, 0, -1 ) . ' hidden>';
+			}
+			return ara_set_html_attribute( $tag, 'hidden', null );
+		}, $content );
+	} elseif ( isset( ara_content_posts()[ $slug ] ) && false !== strpos( $content, 'ara-article' ) ) {
+		$content = ara_refresh_imported_article_meta( $content, $slug );
+		$content = preg_replace_callback( '~<article\b(?=[^>]*\bclass=["\'][^"\']*\bara-card(?:\s|["\']))[^>]*>.*?</article>~is', function ( $match ) {
+			$tag = substr( $match[0], 0, strpos( $match[0], '>' ) + 1 );
+			$article_tag = ara_html_attribute( $tag, 'data-tag' );
+			foreach ( ara_blog_articles() as $article_slug => $definition ) {
+				if ( $definition['tag'] === $article_tag ) {
+					return ara_blog_article_visible( $article_slug ) ? ara_refresh_imported_article_meta( $match[0], $article_slug ) : '';
+				}
+			}
+			return $match[0];
+		}, $content );
+	}
+	return $content;
+}
+
 function ara_fix_imported_content( $content ) {
 	$append_suffix = function ( $url, $suffix ) {
 		if ( ! $suffix ) {
@@ -578,7 +878,7 @@ function ara_fix_imported_content( $content ) {
 	$content = preg_replace_callback( '~(?<![\w:-])href\s*=\s*(["\'])/(category|tag)/([a-z0-9-]+)/?([?#][^"\']*)?\1~i', function ( $match ) use ( $append_suffix ) {
 		$taxonomy = strtolower( $match[2] );
 		$slug = strtolower( $match[3] );
-		$known = 'category' === $taxonomy ? isset( ara_blog_categories()[ $slug ] ) : ( 'demo' === $slug || in_array( $slug, array_column( ara_blog_articles(), 'tag' ), true ) );
+		$known = 'category' === $taxonomy ? isset( ara_blog_categories()[ $slug ] ) : in_array( $slug, ara_blog_tag_slugs(), true );
 		if ( ! $known ) {
 			return $match[0];
 		}
@@ -594,7 +894,8 @@ function ara_fix_imported_content( $content ) {
 	$content = preg_replace_callback( '~(?<![\w:-])href\s*=\s*(["\'])/([?#][^"\']*)?\1~i', function ( $match ) use ( $append_suffix ) {
 		return 'href=' . $match[1] . esc_url( $append_suffix( home_url( '/' ), isset( $match[2] ) ? $match[2] : '' ) ) . $match[1];
 	}, $content );
-	return preg_replace( '!(?:https?://[^/"\']+)?(?:/[a-z0-9._~%-]+)*/wp-content/themes/alexandra/assets/!i', esc_url_raw( get_template_directory_uri() ) . '/assets/', $content );
+	$content = preg_replace( '!(?:https?://[^/"\']+)?(?:/[a-z0-9._~%-]+)*/wp-content/themes/alexandra/assets/!i', esc_url_raw( get_template_directory_uri() ) . '/assets/', $content );
+	return ara_refresh_imported_blog_markup( $content );
 }
 
 add_filter( 'the_content', 'ara_fix_imported_content', 8 );
@@ -742,14 +1043,21 @@ function ara_migrate_legacy_bundled_content( $post, $slug ) {
 	if ( false !== $priority ) {
 		remove_filter( 'content_save_pre', 'wp_filter_post_kses', $priority );
 	}
-	$data = array( 'ID' => $fresh->ID, 'post_content' => ara_bundled_import_content( $slug ) );
-	$title = ara_bundled_title_update( $slug, $fresh->post_title );
-	if ( $title ) {
-		$data['post_title'] = $title;
-	}
-	$updated = wp_update_post( wp_slash( $data ), true );
-	if ( false !== $priority ) {
-		add_filter( 'content_save_pre', 'wp_filter_post_kses', $priority );
+	try {
+		$data = array( 'ID' => $fresh->ID, 'post_content' => ara_bundled_import_content( $slug ) );
+		$title = ara_bundled_title_update( $slug, $fresh->post_title );
+		if ( $title ) {
+			$data['post_title'] = $title;
+		}
+		if ( isset( ara_content_posts()[ $slug ] ) && ( '2026-12-12 00:00:00' === $fresh->post_date || '2026-12-12 00:00:00' === $fresh->post_date_gmt ) ) {
+			$data['post_date'] = '2026-11-18 00:00:00';
+			$data['post_date_gmt'] = '2026-11-18 00:00:00';
+		}
+		$updated = wp_update_post( wp_slash( $data ), true );
+	} finally {
+		if ( false !== $priority ) {
+			add_filter( 'content_save_pre', 'wp_filter_post_kses', $priority );
+		}
 	}
 	if ( is_wp_error( $updated ) || ! $updated ) {
 		return false;
@@ -789,11 +1097,8 @@ function ara_render_content( $slug ) {
 			return;
 		}
 		// These bundled layouts already contain their paragraphs; avoid extra ones from wpautop.
-		$markers = array( 'home' => 'home-hero', 'about' => 'about-hero', 'private-sessions' => 'healing-hero', 'gatherings' => 'gatherings-hero', 'reiki' => 'reiki-hero', 'vedic-healing' => 'vedic-hero', 'spiritual-mentorship' => 'mentorship-hero', 'pilgrimages-to-india' => 'pilgrimage-hero', 'spiritual-wealth-podcast' => 'podcast-hero', 'digital-offerings' => 'digital-hero', 'blog' => 'ara-blog', 'privacy-policy' => 'legal-hero', 'terms-conditions' => 'legal-hero' );
-		if ( isset( ara_content_posts()[ $slug ] ) ) {
-			$markers[ $slug ] = 'ara-article';
-		}
-		$structured = isset( $markers[ $slug ] ) && false !== strpos( $post->post_content, $markers[ $slug ] );
+		$marker = ara_content_marker( $slug );
+		$structured = $marker && false !== strpos( $post->post_content, $marker );
 		$autop = $structured ? has_filter( 'the_content', 'wpautop' ) : false;
 		if ( false !== $autop ) {
 			remove_filter( 'the_content', 'wpautop', $autop );
@@ -820,16 +1125,25 @@ function ara_newsletter_message( $state ) {
 function ara_newsletter_form() {
 	$state = isset( $_GET['newsletter'] ) && is_string( $_GET['newsletter'] ) ? sanitize_key( wp_unslash( $_GET['newsletter'] ) ) : '';
 	$state = in_array( $state, array( 'success', 'invalid', 'error' ), true ) ? $state : '';
+	static $forms = 0;
+	$forms++;
+	$submitted = isset( $_GET['ara_newsletter_form'] ) && is_string( $_GET['ara_newsletter_form'] ) && ctype_digit( $_GET['ara_newsletter_form'] ) ? (int) $_GET['ara_newsletter_form'] : 1;
+	if ( $forms !== $submitted ) {
+		$state = '';
+	}
+	$suffix = $forms > 1 ? '-' . $forms : '';
 	ob_start();
 	?>
 	<form class="newsletter-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post" data-sending="<?php echo esc_attr__( 'Sending…', 'alexandra' ); ?>" data-error="<?php echo esc_attr( ara_newsletter_message( 'error' ) ); ?>">
 		<input type="hidden" name="action" value="alexandra_newsletter">
-		<?php wp_nonce_field( 'alexandra_newsletter', 'alexandra_newsletter_nonce' ); ?>
-		<div class="newsletter-honeypot" aria-hidden="true"><label for="newsletter-website">Website</label><input type="text" id="newsletter-website" name="website" tabindex="-1" autocomplete="off"></div>
-		<input type="email" id="newsletter-email" name="email" placeholder="<?php echo esc_attr__( 'Email Address', 'alexandra' ); ?>" aria-label="<?php echo esc_attr__( 'Email address', 'alexandra' ); ?>" aria-describedby="newsletter-status" autocomplete="email" maxlength="254" required>
+		<input type="hidden" name="ara_newsletter_form" value="<?php echo esc_attr( $forms ); ?>">
+		<input type="hidden" id="alexandra_newsletter_nonce<?php echo esc_attr( $suffix ); ?>" name="alexandra_newsletter_nonce" value="<?php echo esc_attr( wp_create_nonce( 'alexandra_newsletter' ) ); ?>">
+		<?php wp_referer_field(); ?>
+		<div class="newsletter-honeypot" aria-hidden="true"><label for="newsletter-website<?php echo esc_attr( $suffix ); ?>">Website</label><input type="text" id="newsletter-website<?php echo esc_attr( $suffix ); ?>" name="website" tabindex="-1" autocomplete="off"></div>
+		<input type="email" id="newsletter-email<?php echo esc_attr( $suffix ); ?>" name="email" placeholder="<?php echo esc_attr__( 'Email Address', 'alexandra' ); ?>" aria-label="<?php echo esc_attr__( 'Email address', 'alexandra' ); ?>" aria-describedby="newsletter-status<?php echo esc_attr( $suffix ); ?>" autocomplete="email" maxlength="254" required>
 		<button type="submit"><?php esc_html_e( 'Join the List', 'alexandra' ); ?></button>
 	</form>
-	<p class="newsletter-status" id="newsletter-status" role="status" aria-live="polite" data-state="<?php echo esc_attr( $state ); ?>"><?php echo $state ? esc_html( ara_newsletter_message( $state ) ) : ''; ?></p>
+	<p class="newsletter-status" id="newsletter-status<?php echo esc_attr( $suffix ); ?>" role="status" aria-live="polite" data-state="<?php echo esc_attr( $state ); ?>"><?php echo $state ? esc_html( ara_newsletter_message( $state ) ) : ''; ?></p>
 	<p class="newsletter-help"><a href="mailto:hello@americanreikiacademy.com"><?php esc_html_e( 'Prefer email? Contact us directly.', 'alexandra' ); ?></a></p>
 	<?php
 	return ob_get_clean();
@@ -838,7 +1152,8 @@ add_shortcode( 'alexandra_newsletter', 'ara_newsletter_form' );
 
 function ara_handle_newsletter() {
 	$redirect = home_url( '/' );
-	if ( ! empty( $_POST['_wp_http_referer'] ) && is_string( $_POST['_wp_http_referer'] ) ) {
+	$invalid_referer = isset( $_POST['_wp_http_referer'] ) && ! is_string( $_POST['_wp_http_referer'] );
+	if ( isset( $_POST['_wp_http_referer'] ) && is_string( $_POST['_wp_http_referer'] ) && '' !== $_POST['_wp_http_referer'] ) {
 		$referer = esc_url_raw( wp_unslash( $_POST['_wp_http_referer'] ) );
 		if ( $referer && wp_validate_redirect( $referer, $redirect ) === $referer ) {
 			$redirect = $referer;
@@ -848,7 +1163,13 @@ function ara_handle_newsletter() {
 	$nonce = isset( $_POST['alexandra_newsletter_nonce'] ) && is_string( $_POST['alexandra_newsletter_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['alexandra_newsletter_nonce'] ) ) : '';
 	$email = isset( $_POST['email'] ) && is_string( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
 	$honeypot = isset( $_POST['website'] ) && is_string( $_POST['website'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['website'] ) ) ) : '';
-	if ( $honeypot ) {
+	$invalid_ajax = isset( $_POST['ara_newsletter_ajax'] ) && ! is_string( $_POST['ara_newsletter_ajax'] );
+	$invalid_form = isset( $_POST['ara_newsletter_form'] ) && ( ! is_string( $_POST['ara_newsletter_form'] ) || ! ctype_digit( $_POST['ara_newsletter_form'] ) );
+	$form = isset( $_POST['ara_newsletter_form'] ) && is_string( $_POST['ara_newsletter_form'] ) && ctype_digit( $_POST['ara_newsletter_form'] ) ? (int) $_POST['ara_newsletter_form'] : 1;
+	$form = $form > 1 && $form <= 999 ? $form : 1;
+	if ( $invalid_referer || $invalid_ajax || $invalid_form || ( isset( $_POST['website'] ) && ! is_string( $_POST['website'] ) ) ) {
+		$state = 'error';
+	} elseif ( $honeypot ) {
 		$state = 'success';
 	} elseif ( ! $nonce || ! wp_verify_nonce( $nonce, 'alexandra_newsletter' ) ) {
 		$state = 'error';
@@ -865,13 +1186,17 @@ function ara_handle_newsletter() {
 		}
 	}
 
-	if ( isset( $_POST['ara_newsletter_ajax'] ) && '1' === $_POST['ara_newsletter_ajax'] ) {
+	if ( $invalid_ajax || ( isset( $_POST['ara_newsletter_ajax'] ) && '1' === $_POST['ara_newsletter_ajax'] ) ) {
 		if ( 'success' === $state ) {
 			wp_send_json_success( array( 'message' => ara_newsletter_message( $state ), 'state' => $state ) );
 		}
 		wp_send_json_error( array( 'message' => ara_newsletter_message( $state ), 'state' => $state ) );
 	}
-	wp_safe_redirect( add_query_arg( 'newsletter', $state, remove_query_arg( 'newsletter', $redirect ) ) . '#newsletter-status' );
+	$redirect = add_query_arg( 'newsletter', $state, remove_query_arg( array( 'newsletter', 'ara_newsletter_form' ), $redirect ) );
+	if ( $form > 1 ) {
+		$redirect = add_query_arg( 'ara_newsletter_form', $form, $redirect );
+	}
+	wp_safe_redirect( $redirect . '#newsletter-status' . ( $form > 1 ? '-' . $form : '' ) );
 	exit;
 }
 add_action( 'admin_post_alexandra_newsletter', 'ara_handle_newsletter' );
@@ -880,6 +1205,9 @@ add_action( 'admin_post_nopriv_alexandra_newsletter', 'ara_handle_newsletter' );
 function alexandra_scripts() {
 	wp_enqueue_style( 'alexandra-theme', get_template_directory_uri() . '/assets/css/theme.css', array(), ALEXANDRA_VERSION );
 	wp_enqueue_script( 'alexandra-nav', get_template_directory_uri() . '/assets/js/nav.js', array(), ALEXANDRA_VERSION, true );
+	if ( is_singular( 'post' ) && comments_open() && get_option( 'thread_comments' ) ) {
+		wp_enqueue_script( 'comment-reply' );
+	}
 }
 add_action( 'wp_enqueue_scripts', 'alexandra_scripts' );
 
