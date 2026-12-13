@@ -381,7 +381,7 @@ function ara_blog_comments() {
 		comments_template( '/comments.php', true );
 		return ob_get_clean();
 	}
-	return '<div class="ara-comments ara-comments-contact"><h2>Share your reflection</h2><p>This article is part of the bundled journal, so replies are handled by email. Write to <a href="mailto:hello@americanreikiacademy.com">hello@americanreikiacademy.com</a> and your note will reach Alexandra directly.</p></div>';
+	return '<div class="ara-comments ara-comments-contact"><h2>Share your reflection</h2><p>This article is part of the bundled journal, so replies are handled by email. Write to <a href="mailto:hello@reikiacademy.org">hello@reikiacademy.org</a> and your note will reach Alexandra directly.</p></div>';
 }
 add_shortcode( 'alexandra_article_comments', 'ara_blog_comments' );
 
@@ -1318,7 +1318,7 @@ function ara_newsletter_form() {
 		<button type="submit"><?php esc_html_e( 'Join the List', 'alexandra' ); ?></button>
 	</form>
 	<p class="newsletter-status" id="newsletter-status<?php echo esc_attr( $suffix ); ?>" role="status" aria-live="polite" data-state="<?php echo esc_attr( $state ); ?>"><?php echo $state ? esc_html( ara_newsletter_message( $state ) ) : ''; ?></p>
-	<p class="newsletter-help"><a href="mailto:hello@americanreikiacademy.com"><?php esc_html_e( 'Prefer email? Contact us directly.', 'alexandra' ); ?></a></p>
+	<p class="newsletter-help"><a href="mailto:hello@reikiacademy.org"><?php esc_html_e( 'Prefer email? Contact us directly.', 'alexandra' ); ?></a></p>
 	<?php
 	return ob_get_clean();
 }

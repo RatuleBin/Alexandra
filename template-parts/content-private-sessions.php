@@ -11,7 +11,7 @@
     <h2>Restore &middot; Release &middot; Reconnect</h2>
     <p>Healing means a return to wholeness. Receiving a healing session can help you reconnect with yourself, release what may be holding you back, and find greater peace and clarity in your life.</p>
     <div class="healing-hero-cta">
-      <a class="btn-pill" href="mailto:hello@americanreikiacademy.com?subject=Healing%20Session%20Request"><span>Request a Healing Session</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=Healing%20Session%20Request"><span>Request a Healing Session</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
   </div>
   <div class="healing-hero-image">
@@ -27,7 +27,7 @@
     <p class="healing-intro">Experience a deeply restorative healing session designed to bring balance, relaxation, and wellbeing to mind, body, and spirit.</p>
     <p class="body-text">Grounded in Reiki and shaped by more than three decades of experience with energy healing and spiritual practice, each session may include chakra balancing, crystal healing, craniosacral work, sound healing, and clairaudient angelic guidance.</p>
     <div class="session-length"><span>Session length</span><strong>Sessions are 60 minutes or 90 minutes.</strong></div>
-    <a class="btn-pill" href="mailto:hello@americanreikiacademy.com?subject=Healing%20Session%20Request"><span>Request a Healing Session</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=Healing%20Session%20Request"><span>Request a Healing Session</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   </div>
   <div class="healing-testimonial">
     <div class="healing-testimonial-card">
@@ -46,7 +46,7 @@
     <p class="healing-intro">Soul Pattern Clearing offers a fascinating journey of discovery, uncovering hidden patterns and connections that may reveal why you feel stuck in a particular area of your life.</p>
     <p class="body-text">Using a guided process of inquiry, I help you trace a present difficulty to its root cause. The process may lead to earlier experiences in your present life or even a past life. As underlying patterns are brought into awareness and released, changes can begin to occur in areas such as love, money, work, relationships, or other deeply held desires.</p>
     <div class="session-length"><span>Session length</span><strong>Sessions are 60&ndash;75 minutes.</strong></div>
-    <a class="btn-pill" href="mailto:hello@americanreikiacademy.com?subject=Soul%20Pattern%20Clearing%20Inquiry"><span>Inquire About Soul Pattern Clearing</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=Soul%20Pattern%20Clearing%20Inquiry"><span>Inquire About Soul Pattern Clearing</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   </div>
   <div class="healing-testimonial">
     <div class="healing-testimonial-card">

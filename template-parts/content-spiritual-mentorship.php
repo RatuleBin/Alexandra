@@ -80,7 +80,7 @@
 <section class="mentorship-cta" aria-labelledby="mentorship-cta-title">
   <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">Begin your REBIRTH journey</span></div>
   <h2 id="mentorship-cta-title">If you know something in your life is ready to change, I invite you to explore whether REBIRTH is right for you.</h2>
-  <a class="btn-pill" href="mailto:hello@americanreikiacademy.com?subject=REBIRTH%20Mentorship%20Inquiry"><span>Inquire About REBIRTH</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  <a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=REBIRTH%20Mentorship%20Inquiry"><span>Inquire About REBIRTH</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   <hr>
   <p>REBIRTH is offered in honor of Roxayne, my dear Reiki Master and mentor, whose incredible love, support, wisdom, and guidance helped shape my life and healing path.</p>
 </section>

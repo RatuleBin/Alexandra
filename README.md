@@ -82,7 +82,7 @@ The primary menu is hard-coded in `functions.php` (`ara_nav_items()`) and mirror
 ## Notes
 
 - The WhatsApp channel, Instagram, Facebook and YouTube links are preserved from the original site.
-- General contact links use `mailto:hello@americanreikiacademy.com`; the Vedic Healing training inquiry links to `mailto:alexandrapj108@gmail.com` as on the current site.
+- General contact links use `mailto:hello@reikiacademy.org`; the Vedic Healing training inquiry links to `mailto:alexandrapj108@gmail.com` as on the current site.
 - The theme is self-contained; no build or conversion step is required.
 - The homepage newsletter form sends requests to the WordPress administration email. Configure WordPress mail delivery (for example, SMTP) so requests can be delivered; the `alexandra_newsletter_recipient` filter can override the recipient.
 - The journal supports native WordPress comments and replies when comments are open. Blog category and tag filters work with or without JavaScript; category `reiki` and tag `reiki` are distinct.
