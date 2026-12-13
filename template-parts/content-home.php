@@ -22,7 +22,7 @@
     </div>
   </div>
   <div class="home-hero-right">
-    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Warm-Portrait-in-Lavender-Drapery-copy.jpg" alt="Portrait of Alexandra Savithri Amba in lavender drapery" width="510" height="629" fetchpriority="high">
+    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Alexandra-Namaste-in-Lavender-Elegance-copy.jpg" alt="Alexandra Savithri Amba in namaste pose, wearing a lavender sari" width="1200" height="1311" fetchpriority="high">
     <span class="hero-orbit" aria-hidden="true"></span>
   </div>
 </section>
