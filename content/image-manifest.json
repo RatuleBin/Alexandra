@@ -36,6 +36,33 @@
     "source": "original export"
   },
   {
+    "file": "healing-session-altar.jpg",
+    "title": "Alexandra beside her altar",
+    "alt": "Alexandra Savithri Amba in quiet meditation before her altar, beside a garlanded statue of Ganesha",
+    "usage": "Private Sessions hero",
+    "kind": "photo",
+    "referenced": true,
+    "source": "client photo (December 2026)"
+  },
+  {
+    "file": "Spiritual-Wealth-Podcast.jpg",
+    "title": "Spiritual Wealth podcast studio",
+    "alt": "Microphone and headphones in a podcast studio",
+    "usage": "Spiritual Wealth Podcast",
+    "kind": "photo",
+    "referenced": true,
+    "source": "original export"
+  },
+  {
+    "file": "Warm-Portrait-in-Lavender-Drapery-copy.jpg",
+    "title": "Alexandra in lavender drapery",
+    "alt": "Portrait of Alexandra Savithri Amba in lavender drapery",
+    "usage": "Bundled original (former home hero, not referenced)",
+    "kind": "photo",
+    "referenced": false,
+    "source": "original export"
+  },
+  {
     "file": "author-avatar.png",
     "title": "Neutral author and comment avatar",
     "alt": "",
@@ -52,15 +79,6 @@
     "kind": "photo",
     "referenced": true,
     "source": "original export"
-  },
-  {
-    "file": "healing-session-altar.jpg",
-    "title": "Alexandra beside her altar",
-    "alt": "Alexandra Savithri Amba in quiet meditation before her altar, beside a garlanded statue of Ganesha",
-    "usage": "Private Sessions hero",
-    "kind": "photo",
-    "referenced": true,
-    "source": "client photo (December 2026)"
   },
   {
     "file": "image-1-scaled.jpg",
@@ -322,23 +340,5 @@
     "kind": "photo",
     "referenced": true,
     "source": "client upload 2026-12"
-  },
-  {
-    "file": "Spiritual-Wealth-Podcast.jpg",
-    "title": "Spiritual Wealth podcast studio",
-    "alt": "Microphone and headphones in a podcast studio",
-    "usage": "Spiritual Wealth Podcast",
-    "kind": "photo",
-    "referenced": true,
-    "source": "original export"
-  },
-  {
-    "file": "Warm-Portrait-in-Lavender-Drapery-copy.jpg",
-    "title": "Alexandra in lavender drapery",
-    "alt": "Portrait of Alexandra Savithri Amba in lavender drapery",
-    "usage": "Bundled original (former home hero, not referenced)",
-    "kind": "photo",
-    "referenced": false,
-    "source": "original export"
   }
 ]
