@@ -22,7 +22,7 @@
     </div>
   </div>
   <div class="home-hero-right">
-    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Alexandra-Namaste-in-Lavender-Elegance-copy.jpg" alt="Alexandra Savithri Amba in namaste pose, wearing a lavender sari" width="1200" height="1311" fetchpriority="high">
+    <img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/Alexandra-Namaste-in-Lavender-Elegance-copy.jpg" alt="Alexandra Savithri Amba in namaste pose, wearing a lavender sari" width="1200" height="1311" fetchpriority="high">
     <span class="hero-orbit" aria-hidden="true"></span>
   </div>
 </section>
@@ -36,7 +36,7 @@
   </div>
   <div class="journey-grid">
     <article class="journey-card">
-      <div class="journey-card-image"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/photo-1528319725582-ddc096101511cropentropycstinysrgbfitcropfmjpgq85w1400ext-1.jpg" alt="Reiki training and healing" loading="lazy" width="1400" height="933" decoding="async"></div>
+      <div class="journey-card-image"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/photo-1528319725582-ddc096101511cropentropycstinysrgbfitcropfmjpgq85w1400ext-1.jpg" alt="Reiki training and healing" loading="lazy" width="1400" height="933" decoding="async"></div>
       <div class="journey-card-body">
         <h3>American Reiki Academy</h3>
         <p>Learn to heal with your hands through traditional Reiki training at the American Reiki Academy. Drawing upon more than 35 years of experience practicing and teaching Reiki. I have trained thousands of students to become accomplished Reiki practitioners and Reiki Masters.</p>
@@ -44,7 +44,7 @@
       </div>
     </article>
     <article class="journey-card">
-      <div class="journey-card-image"><img src="<?php echo get_template_directory_uri();; ?>/assets/images/photo-1611934180042-da791b4091e7cropentropycstinysrgbfitcropfmjpgq85w1200ext-1.jpg" alt="Private healing session" loading="lazy" width="1200" height="798" decoding="async"></div>
+      <div class="journey-card-image"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/photo-1611934180042-da791b4091e7cropentropycstinysrgbfitcropfmjpgq85w1200ext-1.jpg" alt="Private healing session" loading="lazy" width="1200" height="798" decoding="async"></div>
       <div class="journey-card-body">
         <h3>Private Sessions</h3>
         <p>Receive private healing to restore balance, release deep patterns, and bring greater clarity, peace and well-being.</p>
@@ -52,7 +52,7 @@
       </div>
     </article>
     <article class="journey-card">
-      <div class="journey-card-image"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/image_main-3.png" alt="Vedic healing practices" loading="lazy" width="1065" height="1400" decoding="async"></div>
+      <div class="journey-card-image"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/image_main-3.png" alt="Vedic healing practices" loading="lazy" width="1065" height="1400" decoding="async"></div>
       <div class="journey-card-body">
         <h3>Vedic Healing Center</h3>
         <p>Deepen your spiritual practice and cultivate a greater connection to the sacred through ancient healing practices from India, including meditation, mantra, pranayama, sacred sound, yantra, and ritual.</p>
@@ -61,7 +61,7 @@
       </div>
     </article>
     <article class="journey-card">
-      <div class="journey-card-image"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/photo-1522075782449-e45a34f1ddfbcropentropycstinysrgbfitcropfmjpgq85w1100ext-2.jpg" alt="Spiritual mentorship" loading="lazy" width="1100" height="733" decoding="async"></div>
+      <div class="journey-card-image"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/photo-1522075782449-e45a34f1ddfbcropentropycstinysrgbfitcropfmjpgq85w1100ext-2.jpg" alt="Spiritual mentorship" loading="lazy" width="1100" height="733" decoding="async"></div>
       <div class="journey-card-body">
         <h3>Spiritual Mentorship</h3>
         <p>Experience a highly personalized mentorship with ongoing guidance in real time as your life unfolds. Bring your questions, problems, and challenges into a dedicated private space where I offer spiritual guidance, intuitive insight, and energy healing practices designed specifically for you, helping you move beyond limitations and step into a new, powerful chapter of your life.</p>
@@ -69,7 +69,7 @@
       </div>
     </article>
     <article class="journey-card">
-      <div class="journey-card-image"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/photo-1778694276944-66df489166e6.jpg" alt="Sacred sound gathering" loading="lazy" width="900" height="1350" decoding="async"></div>
+      <div class="journey-card-image"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/photo-1778694276944-66df489166e6.jpg" alt="Sacred sound gathering" loading="lazy" width="900" height="1350" decoding="async"></div>
       <div class="journey-card-body">
         <h3>Gatherings</h3>
         <p>Participate in gatherings that combine the immersive experience of a sound bath with meditation, Sanskrit mantra chanting, Reiki, and spiritual practices inspired by the Vedic traditions of India. Enter a state of inner peace, healing, and a deeper connection with the Divine.</p>
@@ -77,7 +77,7 @@
       </div>
     </article>
     <article class="journey-card">
-      <div class="journey-card-image"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/photo-1504448252408-b32799ff32f3.jpg" alt="Pilgrimage to India" loading="lazy" width="900" height="675" decoding="async"></div>
+      <div class="journey-card-image"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/photo-1504448252408-b32799ff32f3.jpg" alt="Pilgrimage to India" loading="lazy" width="900" height="675" decoding="async"></div>
       <div class="journey-card-body">
         <h3>Pilgrimages to India</h3>
         <p>Join me for an intimate spiritual and cultural journey through India. Drawing upon decades of experience leading pilgrimages and my lifelong connection to India&rsquo;s sacred spiritual traditions, I offer a deeply meaningful and transformative experience.</p>
@@ -89,7 +89,7 @@
 
 <section class="about-teaser">
   <div class="about-teaser-left about-teaser-image">
-    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/image_main-4.png" alt="Alexandra Savithri Amba" loading="lazy" width="1065" height="1400" decoding="async">
+    <img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/image_main-4.png" alt="Alexandra Savithri Amba" loading="lazy" width="1065" height="1400" decoding="async">
     <div class="stat-block"><span class="stat-num">35+</span><span class="stat-label">years on the path</span></div>
   </div>
   <div class="about-teaser-right">
