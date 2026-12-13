@@ -7,73 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ALEXANDRA_VERSION', '1.2.1' );
-
-/*
- * Temporary diagnostic. Request any URL with ?ara_diag=1 to receive the PHP
- * error that a fatal page (e.g. /vedic-healing/) is throwing. Remove after use.
- */
-if ( isset( $_GET['ara_diag'] ) ) {
-	ini_set( 'display_errors', '1' );
-	error_reporting( E_ALL );
-	$GLOBALS['ara_diag_trace'] = array();
-	register_shutdown_function( function () {
-		$error = error_get_last();
-		$lines = array();
-		$lines[] = 'REQUEST_URI: ' . ( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '' );
-		$lines[] = 'MEMORY: ' . memory_get_peak_usage( true );
-		$lines[] = 'IS_404: ' . ( function_exists( 'is_404' ) && is_404() ? 'yes' : 'no' );
-		if ( function_exists( 'ara_current_slug' ) ) {
-			$lines[] = 'SLUG: ' . ara_current_slug();
-		}
-		if ( $error ) {
-			$lines[] = 'FATAL TYPE: ' . $error['type'];
-			$lines[] = 'FATAL MSG: ' . $error['message'];
-			$lines[] = 'FATAL FILE: ' . $error['file'] . ':' . $error['line'];
-		} else {
-			$lines[] = 'FATAL: none';
-		}
-		$lines[] = 'TRACE: ' . implode( ' > ', (array) $GLOBALS['ara_diag_trace'] );
-		$payload = implode( "\n", $lines ) . "\n";
-		update_option( 'ara_diag_last', $payload, false );
-		update_option( 'ara_diag_theme_dir_writable', is_writable( get_template_directory() ) ? 'yes' : 'no', false );
-		$uploads = wp_upload_dir( null, false );
-		update_option( 'ara_diag_uploads', wp_json_encode( array( 'error' => isset( $uploads['error'] ) ? $uploads['error'] : '', 'basedir' => isset( $uploads['basedir'] ) ? $uploads['basedir'] : '', 'writable' => ! empty( $uploads['basedir'] ) && is_writable( $uploads['basedir'] ) ) ), false );
-		http_response_code( 200 );
-		echo "\n<!--ARA_DIAG\n" . $payload . "ARA_DIAG-->\n";
-	} );
-}
-
-add_action( 'rest_api_init', function () {
-	register_rest_route( 'ara-diag/v1', '/log', array(
-		'methods'             => 'GET',
-		'permission_callback' => '__return_true',
-		'callback'            => function () {
-			return array(
-				'last'     => get_option( 'ara_diag_last', 'EMPTY' ),
-				'steps'    => get_option( 'ara_diag_steps', 'EMPTY' ),
-				'writable' => get_option( 'ara_diag_theme_dir_writable', 'n/a' ),
-				'uploads'  => get_option( 'ara_diag_uploads', 'n/a' ),
-				'version'  => ALEXANDRA_VERSION,
-			);
-		},
-	) );
-} );
-
-function ara_diag_mark( $label ) {
-	if ( ! isset( $_GET['ara_diag'] ) ) {
-		return;
-	}
-	if ( isset( $GLOBALS['ara_diag_trace'] ) ) {
-		$GLOBALS['ara_diag_trace'][] = $label;
-	}
-	// Write immediately so progress survives a hard crash (OOM / timeout).
-	$existing = get_option( 'ara_diag_steps', '' );
-	$existing = is_string( $existing ) ? $existing : '';
-	update_option( 'ara_diag_steps', $existing . gmdate( 'H:i:s' ) . ' ' . $label . "\n", false );
-}
-
-ara_diag_mark( 'functions.php loaded' );
+define( 'ALEXANDRA_VERSION', '1.3.0' );
 
 function ara_content_pages() {
 	return array(
@@ -754,21 +688,10 @@ function ara_unpublished_bundled_content( $slug ) {
 }
 
 function ara_route_virtual_content() {
-	if ( isset( $_GET['ara_diag'] ) ) {
-		global $wp_query;
-		$q = $wp_query;
-		ara_diag_mark( 'is404=' . ( is_404() ? '1' : '0' ) . ' is_singular=' . ( is_singular() ? '1' : '0' ) . ' is_single=' . ( is_single() ? '1' : '0' ) . ' is_page=' . ( is_page() ? '1' : '0' ) . ' is_attachment=' . ( is_attachment() ? '1' : '0' ) . ' is_home=' . ( is_home() ? '1' : '0' ) . ' is_archive=' . ( is_archive() ? '1' : '0' ) );
-		ara_diag_mark( 'pagename=' . var_export( get_query_var( 'pagename' ), true ) . ' name=' . var_export( get_query_var( 'name' ), true ) . ' attachment=' . var_export( get_query_var( 'attachment' ), true ) . ' post_type=' . var_export( get_query_var( 'post_type' ), true ) );
-		ara_diag_mark( 'posts=' . ( isset( $q->posts ) ? count( (array) $q->posts ) : '0' ) . ' ids=' . ( isset( $q->posts ) && $q->posts ? implode( ',', wp_list_pluck( (array) $q->posts, 'ID' ) ) : 'none' ) . ' types=' . ( isset( $q->posts ) && $q->posts ? implode( ',', wp_list_pluck( (array) $q->posts, 'post_type' ) ) : 'none' ) );
-		ara_diag_mark( 'matched_rule=' . var_export( isset( $q->matched_rule ) ? $q->matched_rule : '', true ) . ' qv=' . wp_json_encode( (array) ( isset( $q->query_vars ) ? $q->query_vars : array() ) ) );
-	}
-	ara_diag_mark( 'template_redirect:enter' );
 	$slug = ara_virtual_slug();
-	ara_diag_mark( 'slug=' . var_export( $slug, true ) );
 	if ( ! $slug ) {
 		return;
 	}
-	ara_diag_mark( 'existing=' . ( ara_existing_content( $slug ) ? 'yes' : 'no' ) );
 
 	if ( 'home' === $slug && get_query_var( 'ara_page' ) ) {
 		wp_safe_redirect( home_url( '/' ) );

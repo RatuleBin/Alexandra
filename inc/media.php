@@ -28,10 +28,19 @@ function ara_bundled_media_state() {
 	if ( ! is_array( $state ) ) {
 		$state = array();
 	}
-	return array(
+	$state = array(
 		'files' => isset( $state['files'] ) && is_array( $state['files'] ) ? $state['files'] : array(),
 		'errors' => isset( $state['errors'] ) && is_array( $state['errors'] ) ? $state['errors'] : array(),
 	);
+	// Older imports let an image claim a page slug (an attachment titled
+	// "Vedic Healing" took over /vedic-healing/), which replaced the page with
+	// the raw image. Repair existing media libraries once per version.
+	$repaired = get_option( 'alexandra_bundled_media_slug_repair', '' );
+	if ( ALEXANDRA_VERSION !== $repaired ) {
+		ara_release_attachment_page_slugs();
+		update_option( 'alexandra_bundled_media_slug_repair', ALEXANDRA_VERSION, false );
+	}
+	return $state;
 }
 
 function ara_bundled_media_pending( $state ) {
@@ -80,6 +89,68 @@ function ara_schedule_bundled_media_admin() {
 add_action( 'after_switch_theme', 'ara_schedule_bundled_media' );
 add_action( 'admin_init', 'ara_schedule_bundled_media_admin' );
 
+/**
+ * Attachment titles also become their slug, and an attachment slug can capture a
+ * page URL (an image titled "Vedic Healing" served /vedic-healing/). Keep image
+ * titles away from any slug the theme owns.
+ */
+function ara_safe_attachment_title( $title ) {
+	$title = trim( (string) $title );
+	$slug = sanitize_title( $title );
+	if ( '' === $slug || ( function_exists( 'ara_content_type' ) && ! ara_content_type( $slug ) ) ) {
+		return $title;
+	}
+	return $title . ' image';
+}
+
+/**
+ * Detach page and post slugs from bundled attachments that captured them.
+ */
+function ara_release_attachment_page_slugs() {
+	if ( ! function_exists( 'ara_content_type' ) ) {
+		return;
+	}
+	$slugs = array_merge( array_keys( ara_content_pages() ), array_keys( ara_content_posts() ) );
+	foreach ( $slugs as $slug ) {
+		$attachments = get_posts( array(
+			'post_type' => 'attachment',
+			'post_status' => 'any',
+			'posts_per_page' => 5,
+			'fields' => 'ids',
+			'post_name__in' => array( $slug ),
+		) );
+		if ( ! $attachments ) {
+			continue;
+		}
+		$suffix = 0;
+		foreach ( $attachments as $attachment_id ) {
+			$new_slug = $slug . '-image';
+			$candidate = $new_slug;
+			while ( get_page_by_path( $candidate, OBJECT, 'attachment' ) ) {
+				$suffix++;
+				$candidate = $new_slug . '-' . $suffix;
+			}
+			wp_update_post( array(
+				'ID' => $attachment_id,
+				'post_name' => $candidate,
+			) );
+		}
+	}
+}
+
+/**
+ * Run the slug repair once per theme version, including front-end requests, so
+ * a hijacked page URL is released without waiting for an admin visit.
+ */
+function ara_maybe_release_attachment_page_slugs() {
+	if ( get_option( 'alexandra_bundled_media_slug_repair', '' ) === ALEXANDRA_VERSION ) {
+		return;
+	}
+	ara_release_attachment_page_slugs();
+	update_option( 'alexandra_bundled_media_slug_repair', ALEXANDRA_VERSION, false );
+}
+add_action( 'wp_loaded', 'ara_maybe_release_attachment_page_slugs' );
+
 function ara_import_bundled_image( $entry ) {
 	$filename = $entry['file'];
 	$existing = get_posts( array(
@@ -110,7 +181,7 @@ function ara_import_bundled_image( $entry ) {
 		return new WP_Error( 'alexandra_image_upload', $upload['error'] );
 	}
 	$id = wp_insert_attachment( array(
-		'post_title' => sanitize_text_field( isset( $entry['title'] ) ? $entry['title'] : $filename ),
+		'post_title' => ara_safe_attachment_title( sanitize_text_field( isset( $entry['title'] ) ? $entry['title'] : $filename ) ),
 		'post_mime_type' => $type['type'],
 		'guid' => $upload['url'],
 		'post_status' => 'inherit',
