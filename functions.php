@@ -35,18 +35,29 @@ if ( isset( $_GET['ara_diag'] ) ) {
 		}
 		$lines[] = 'TRACE: ' . implode( ' > ', (array) $GLOBALS['ara_diag_trace'] );
 		$payload = implode( "\n", $lines ) . "\n";
-		$targets = array( get_template_directory() . '/ara-diag.log' );
+		update_option( 'ara_diag_last', $payload, false );
+		update_option( 'ara_diag_theme_dir_writable', is_writable( get_template_directory() ) ? 'yes' : 'no', false );
 		$uploads = wp_upload_dir( null, false );
-		if ( empty( $uploads['error'] ) && ! empty( $uploads['basedir'] ) ) {
-			$targets[] = $uploads['basedir'] . '/ara-diag.log';
-		}
-		foreach ( $targets as $target ) {
-			@file_put_contents( $target, $payload, FILE_APPEND );
-		}
+		update_option( 'ara_diag_uploads', wp_json_encode( array( 'error' => isset( $uploads['error'] ) ? $uploads['error'] : '', 'basedir' => isset( $uploads['basedir'] ) ? $uploads['basedir'] : '', 'writable' => ! empty( $uploads['basedir'] ) && is_writable( $uploads['basedir'] ) ) ), false );
 		http_response_code( 200 );
 		echo "\n<!--ARA_DIAG\n" . $payload . "ARA_DIAG-->\n";
 	} );
 }
+
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'ara-diag/v1', '/log', array(
+		'methods'             => 'GET',
+		'permission_callback' => '__return_true',
+		'callback'            => function () {
+			return array(
+				'last'     => get_option( 'ara_diag_last', 'EMPTY' ),
+				'writable' => get_option( 'ara_diag_theme_dir_writable', 'n/a' ),
+				'uploads'  => get_option( 'ara_diag_uploads', 'n/a' ),
+				'version'  => ALEXANDRA_VERSION,
+			);
+		},
+	) );
+} );
 
 function ara_diag_mark( $label ) {
 	if ( isset( $_GET['ara_diag'] ) && isset( $GLOBALS['ara_diag_trace'] ) ) {
