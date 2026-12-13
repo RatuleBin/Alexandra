@@ -1191,6 +1191,17 @@ function ara_migrate_bundled_editor() {
 }
 add_action( 'load-post.php', 'ara_migrate_bundled_editor' );
 
+function ara_is_degenerate_content( $content ) {
+	if ( ! is_string( $content ) || '' === trim( $content ) ) {
+		return true;
+	}
+	$text = wp_strip_all_tags( $content );
+	$text = trim( (string) preg_replace( '/\s+/', ' ', $text ) );
+	// Treat as degenerate when there is essentially no readable text (for example,
+	// an imported or edited page that was reduced to a single hero image).
+	return '' === $text || strlen( $text ) < 60;
+}
+
 function ara_render_content( $slug ) {
 	// The blog is a dynamic listing rendered by the theme; always use the current layout.
 	if ( 'blog' === $slug ) {
@@ -1205,8 +1216,15 @@ function ara_render_content( $slug ) {
 			get_template_part( 'template-parts/content', $slug );
 			return;
 		}
-		// These bundled layouts already contain their paragraphs; avoid extra ones from wpautop.
+		// A known bundled page whose stored content has lost its structure (for
+		// instance, it was reduced to a single hero image) should fall back to the
+		// canonical bundled template so the page always renders in full.
 		$marker = ara_content_marker( $slug );
+		if ( $marker && ara_is_degenerate_content( $post->post_content ) ) {
+			get_template_part( 'template-parts/content', $slug );
+			return;
+		}
+		// These bundled layouts already contain their paragraphs; avoid extra ones from wpautop.
 		$structured = $marker && false !== strpos( $post->post_content, $marker );
 		$autop = $structured ? has_filter( 'the_content', 'wpautop' ) : false;
 		if ( false !== $autop ) {
