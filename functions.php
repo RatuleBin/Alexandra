@@ -366,7 +366,7 @@ function ara_blog_article_footer( $slug ) {
 	foreach ( $article['next'] as $next ) {
 		$footer .= ara_blog_card( $next, 'related' );
 	}
-	$footer .= '</div></section><div class="ara-article-tags">Tagged <a href="' . esc_url( ara_blog_taxonomy_url( 'tag', 'demo' ) ) . '">demo</a>, <a href="' . esc_url( ara_blog_taxonomy_url( 'tag', $article['tag'] ) ) . '">' . esc_html( $article['tag'] ) . '</a></div>';
+	$footer .= '</div></section><div class="ara-article-tags">Tagged <a href="' . esc_url( ara_blog_taxonomy_url( 'tag', $article['tag'] ) ) . '">' . esc_html( $article['tag'] ) . '</a></div>';
 	return $footer;
 }
 
@@ -1130,7 +1130,7 @@ function ara_migrate_bundled_blog_taxonomy( $post, $slug ) {
 	$tags = wp_get_post_terms( $post->ID, 'post_tag', array( 'fields' => 'slugs' ) );
 	if ( is_array( $tags ) && empty( $tags ) ) {
 		$ids = array();
-		foreach ( array( 'demo', $article['tag'] ) as $tag ) {
+		foreach ( array( $article['tag'] ) as $tag ) {
 			$term = get_term_by( 'slug', $tag, 'post_tag' );
 			if ( ! $term ) {
 				$created = wp_insert_term( $tag, 'post_tag', array( 'slug' => $tag ) );
