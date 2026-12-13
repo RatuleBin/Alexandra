@@ -21,7 +21,7 @@
   </div>
 
   <div class="footer-navigation">
-  <p class="footer-org">American Reiki Academy &middot; Vedic Healing Center<br><br>Los Angeles, California &middot; Serving students worldwide</p>
+  <p class="footer-org"><span class="footer-org-name">American Reiki Academy</span> &middot; <span class="footer-org-name">Vedic Healing Center</span><br><br>Los Angeles, California &middot; Serving students worldwide</p>
 
   <div class="footer-links">
     <a href="mailto:hello@americanreikiacademy.com">Contact</a>
