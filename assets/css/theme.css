@@ -840,6 +840,9 @@ button { cursor: pointer; }
   .healing-section { flex-direction: column; gap: 20px; padding: 100px 40px; }
   .healing-info, .healing-testimonial { flex: none; width: 100%; }
   .healing-testimonial { padding-top: 25px; }
+  .vedic-what { grid-template-columns: 1fr; gap: 44px; padding: 85px 40px; max-width: 720px; }
+  .vedic-what-media::before { display: none; }
+  .vedic-what-figure img { max-width: 360px; }
 }
 @media (max-width: 767px) {
   .about-hero .page-hero-content { padding: 85px 24px 70px; }
@@ -869,7 +872,8 @@ button { cursor: pointer; }
   .healing-info .section-heading { font-size: 44px; letter-spacing: -1.5px; }
   .healing-testimonial-card { padding: 27px; }
   .healing-testimonial-label, .healing-testimonial-author { font-size: 11px; }
-  .vedic-what .vedic-split-content { padding: 72px 24px; }
+  .vedic-what { padding: 64px 24px; }
+  .vedic-what-figure img { max-width: 300px; }
 }
 
 /* ===== AMERICAN REIKI ACADEMY / REIKI PAGE ===== */
@@ -1027,14 +1031,26 @@ button { cursor: pointer; }
 .vedic-split-image { position: relative; flex: 0 1 47%; width: 47%; min-width: 0; min-height: 680px; overflow: hidden; }
 .vedic-split-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .vedic-split-image::after { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(73,59,83,.2) 0%, rgba(0,0,0,0) 55%); opacity: .5; content: ''; pointer-events: none; }
-.vedic-what { display: block; min-height: 0; }
-.vedic-what .vedic-split-content { flex: none; width: 100%; max-width: 780px; margin: 0 auto; padding: 100px 24px; }
+/* What Is Vedic Healing? — redesigned two-column layout */
+.vedic-what { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 72px; align-items: center; min-height: 0; padding: 112px 101px; max-width: 1320px; margin: 0 auto; }
+.vedic-what-media { position: relative; }
+.vedic-what-media::before { content: ''; position: absolute; top: -26px; right: -20px; width: 72%; height: 72%; background: #E6DCF4; border-radius: 50%; z-index: 0; }
+.vedic-what-figure { position: relative; z-index: 1; margin: 0; }
+.vedic-what-figure img { display: block; width: 100%; height: auto; max-width: 440px; margin: 0 auto; border-radius: 22px; box-shadow: 0 34px 64px -26px rgba(73,59,83,.45); }
+.vedic-what-copy { max-width: 600px; }
+.vedic-what .eyebrow { margin-bottom: 22px; }
+.vedic-what .vedic-heading { margin: 0; }
+.vedic-what-lead { margin: 22px 0 0; color: #696852; font-family: 'Newsreader', serif; font-size: 20px; line-height: 1.62em; }
+.vedic-what-points { margin: 36px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 26px; }
+.vedic-what-points li { display: flex; gap: 18px; align-items: flex-start; }
+.vedic-what-point-icon { flex: 0 0 auto; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #E6DCF4; color: #7C5A96; }
+.vedic-what-point-icon svg { width: 23px; height: 23px; display: block; }
+.vedic-what-points h3 { margin: 3px 0 6px; color: #30263D; font-family: 'Newsreader', serif; font-size: 21px; font-weight: 500; line-height: 1.2em; }
+.vedic-what-points p { margin: 0; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.7em; }
 .vedic-why-image img { object-position: top center; }
 .vedic-split-content { display: flex; flex: 0 1 53%; width: 53%; min-width: 0; flex-direction: column; justify-content: center; gap: 20px; padding: 90px 101px; }
 .vedic-heading { margin: 0; color: #30263D; font-family: 'Newsreader', serif; font-size: 45px; font-weight: 400; line-height: 1.25em; letter-spacing: -2.2px; }
 .vedic-split-content p { margin: 0; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 400; line-height: 1.85em; }
-.vedic-what-figure { margin: 32px 0 0; }
-.vedic-what-figure img { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; border-radius: 16px; box-shadow: 0 18px 44px rgba(73,59,83,.18); }
 .vedic-why { flex-direction: row-reverse; }
 
 .vedic-training { display: flex; gap: 80px; padding: 115px 101px 125px; background: #EEE8F8; }
