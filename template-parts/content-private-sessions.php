@@ -59,5 +59,5 @@
 
 <section class="closing-quote">
   <h2>&ldquo;A healer serves as a channel for light, supporting another person&rsquo;s capacity for healing in a spirit of compassion, acceptance and respect.&rdquo;</h2>
-  <p>&mdash; Alexandra Savithri Amba, M.A</p>
+  <p>&mdash; Alexandra Savithri Amba, M.A.</p>
 </section>

@@ -42,7 +42,7 @@
   </nav>
   </div>
 
-  <div class="footer-copyright"><p class="footer-copy">&copy; 2026 Alexandra Savithri Amba. All rights reserved.</p></div>
+  <div class="footer-copyright"><p class="footer-copy">&copy; 2026 Alexandra Savithri Amba, M.A. All rights reserved.</p></div>
 </footer>
 <?php wp_footer(); ?>
 </body>
