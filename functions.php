@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ALEXANDRA_VERSION', '1.1.1' );
+define( 'ALEXANDRA_VERSION', '1.2.0' );
 
 function ara_content_pages() {
 	return array(
@@ -542,11 +542,11 @@ function ara_nav_items() {
 		array( 'Private Sessions', 'private-sessions' ),
 		array( 'American Reiki Academy', 'reiki' ),
 		array( 'Vedic Healing Center', 'vedic-healing' ),
+		array( 'Podcast', 'spiritual-wealth-podcast' ),
 		array( 'Explore', '#', array(
 			array( 'Spiritual Mentorship', 'spiritual-mentorship' ),
 			array( 'Gatherings', 'gatherings' ),
 			array( 'Pilgrimages to India', 'pilgrimages-to-india' ),
-			array( 'Spiritual Wealth Podcast', 'spiritual-wealth-podcast' ),
 			array( 'Digital Offerings', 'digital-offerings' ),
 			array( 'Blog', 'blog' ),
 		) ),
@@ -1003,7 +1003,7 @@ function ara_reiki_content_fingerprint( $content ) {
 }
 
 function ara_migratable_content_slugs() {
-	return array( 'reiki', 'vedic-healing', 'spiritual-mentorship', 'pilgrimages-to-india', 'spiritual-wealth-podcast', 'digital-offerings', 'blog', 'privacy-policy', 'terms-conditions', 'gathering-in-sacred-sound', 'finding-a-spiritual-mentor', 'healing-is-not-linear', 'why-a-pilgrimage-to-india-changes-you', 'five-minutes-of-mantra-daily-practice', 'what-to-expect-first-reiki-session' );
+	return array( 'home', 'reiki', 'vedic-healing', 'spiritual-mentorship', 'pilgrimages-to-india', 'spiritual-wealth-podcast', 'digital-offerings', 'blog', 'privacy-policy', 'terms-conditions', 'gathering-in-sacred-sound', 'finding-a-spiritual-mentor', 'healing-is-not-linear', 'why-a-pilgrimage-to-india-changes-you', 'five-minutes-of-mantra-daily-practice', 'what-to-expect-first-reiki-session' );
 }
 
 function ara_bundled_title_update( $slug, $title ) {
@@ -1039,6 +1039,20 @@ function ara_is_legacy_bundled_content( $slug, $content ) {
 		'five-minutes-of-mantra-daily-practice' => 'df1a5fcb095fd1092c325812269178052705f571d25bd81c32e446c4e89f6ac2',
 		'what-to-expect-first-reiki-session' => '4992864d1c361e5cc0326d3161cec1a9a5d5f04fc5bfda264ee594f338f23c29',
 	);
+	// Bundled layouts are also recognised by section markers, so redesigned pages
+	// refresh even when the stored copy was filtered differently on import.
+	$markers = array(
+		'home'                     => array( 'journey-card-overlay', 'EXPLORE REIKI TRAINING' ),
+		'spiritual-wealth-podcast' => array( 'podcast-hero', 'podcast-cover' ),
+	);
+	if ( isset( $markers[ $slug ] ) ) {
+		foreach ( $markers[ $slug ] as $marker ) {
+			if ( false !== strpos( (string) $content, $marker ) ) {
+				return true;
+			}
+		}
+	}
+
 	// Only unchanged bundled content is eligible; editor changes are preserved.
 	$candidates = isset( $hashes[ $slug ] ) ? (array) $hashes[ $slug ] : array();
 	return in_array( ara_bundled_content_fingerprint( $content ), $candidates, true );
@@ -1218,6 +1232,9 @@ function ara_newsletter_message( $state ) {
 }
 
 function ara_newsletter_form() {
+	if ( ! empty( $GLOBALS['ara_bundled_importing'] ) ) {
+		return '[alexandra_newsletter]';
+	}
 	$state = isset( $_GET['newsletter'] ) && is_string( $_GET['newsletter'] ) ? sanitize_key( wp_unslash( $_GET['newsletter'] ) ) : '';
 	$state = in_array( $state, array( 'success', 'invalid', 'error' ), true ) ? $state : '';
 	static $forms = 0;

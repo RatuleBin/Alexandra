@@ -98,6 +98,7 @@ button { cursor: pointer; }
 .whatsapp-btn svg { display: block; flex: 0 0 17px; width: 17px; height: 17px; filter: drop-shadow(0 0 4px rgba(37,211,102,.6)); }
 .footer-navigation { gap: 0; }
 .footer-org { margin: 0 0 12px; color: rgba(255,255,255,.55); font-size: 10px; font-weight: 400; line-height: 1.4em; letter-spacing: .6px; }
+.footer-org-name { text-transform: uppercase; letter-spacing: .09em; }
 .footer-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px; margin: 0; }
 .footer-links a { color: #F7F2E9; font-size: 11px; font-weight: 400; line-height: 26px; transition: color .2s ease; }
 .footer-links a:hover { color: #95946D; }
@@ -120,6 +121,8 @@ button { cursor: pointer; }
 @media (max-width: 1180px) {
   .site-header { padding: 0 32px; }
   .brand { width: auto; }
+  .main-nav, .main-nav-list { gap: 14px; }
+  .main-nav .nav-link, .main-nav a { font-size: 15px; }
 }
 @media (max-width: 1024px) {
   .site-header { padding: 0 24px; }
@@ -151,17 +154,18 @@ button { cursor: pointer; }
 .home-hero-right { position: relative; flex: 0 0 44%; width: 44%; min-height: 980px; display: flex; align-items: flex-end; justify-content: center; background: #EEE8F8; padding: 130px 72px 0 0; }
 .home-hero-right img { display: block; width: 100%; max-width: 510px; height: 629px; min-height: 0; object-fit: cover; object-position: center; border-radius: 260px 260px 0 0; }
 .hero-orbit { position: absolute; top: 120px; right: -75px; width: 170px; height: 170px; border: 1px solid rgba(247,242,233,.55); border-radius: 50%; pointer-events: none; }
-.hero-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 30px; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; line-height: 16px; letter-spacing: 2px; text-transform: capitalize; }
+.hero-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 26px; color: #493B53; font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: 1.6px; text-transform: uppercase; }
 .hero-eyebrow .line { width: 30px; height: 1px; flex: 0 0 30px; background: #696852; }
-.home-hero h1 { max-width: 710px; margin: 0; color: #493B53; font-family: 'Newsreader', serif; font-size: 75px; font-weight: 400; line-height: .95em; letter-spacing: -3.4px; }
+.home-hero h1 { max-width: 760px; margin: 0; color: #493B53; font-family: 'Newsreader', serif; font-size: 44px; font-weight: 400; line-height: 1.12em; letter-spacing: -1px; }
 .home-hero h1 em { color: #85609E; font-style: italic; }
-.founder-lines { max-width: 650px; margin: 16px 0 16px; padding: 0 0 16px; border-bottom: 1px solid rgba(149,114,176,.2); color: #85609E; }
-.founder-lines p { margin: 0; color: inherit; font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 26px; }
-.founder-lines p .founder-name { color: #493B53; }
+.founder-lines { max-width: 720px; margin: 18px 0 20px; padding: 0 0 18px; border-bottom: 1px solid rgba(73,59,83,.18); color: #000; }
+.founder-lines p { margin: 0; color: #000; font-family: 'Newsreader', serif; font-size: 18px; line-height: 1.55; }
+.founder-lines p + p { margin-top: 12px; }
+.founder-lines p .founder-name { color: #000; font-weight: 700; }
 .founder-lines p em { font-style: italic; }
 .home-hero h2 { max-width: 640px; margin: 20px 0 18px; color: #493B53; font-family: 'Newsreader', serif; font-size: 36px; font-weight: 400; line-height: 1.12em; letter-spacing: 0; }
 .hero-leads { max-width: 590px; margin: 16px 0 16px; }
-.home-hero .lead { margin: 0 0 15px; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 17px; line-height: 1.75em; }
+.home-hero .lead { margin: 0 0 15px; color: #4F4A57; font-family: 'Newsreader', serif; font-size: 19px; line-height: 1.7em; }
 .home-hero .lead:last-child { margin-bottom: 0; }
 .hero-actions { display: flex; align-items: center; gap: 34px; flex-wrap: wrap; }
 .hero-actions .btn-outline { padding: 0 0 4px; border-color: #493B53; color: #30263D; }
@@ -172,30 +176,28 @@ button { cursor: pointer; }
 .journey-top-left { max-width: 760px; }
 .section-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
 .section-eyebrow .line { width: 30px; height: 1px; flex: 0 0 30px; background: #696852; }
-.section-eyebrow .text { color: #696852; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; line-height: 16px; letter-spacing: 2px; text-transform: capitalize; }
+.section-eyebrow .text { color: #493B53; font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: 1.6px; text-transform: uppercase; }
 .section-heading { margin: 0; color: #493B53; font-family: 'Newsreader', serif; font-size: 68px; font-weight: 400; line-height: 1.04em; letter-spacing: -2.4px; }
 .journey-top .section-heading { font-size: 68px; line-height: 1.05em; letter-spacing: 0; }
 .journey-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(16px, 1.85vw, 28px); }
-.journey-card { position: relative; display: flex; grid-column: span 3; width: 100%; min-width: 0; min-height: 650px; flex-direction: column; justify-content: flex-end; padding: 34px 34px 31px; overflow: hidden; border: 0; background: #5a4a5f; text-decoration: none; transition: transform .3s ease, box-shadow .3s ease; }
+.journey-card { display: flex; grid-column: span 3; width: 100%; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid #ECE4F5; background: #fff; text-decoration: none; transition: transform .3s ease, box-shadow .3s ease; }
 .journey-card:first-child { grid-column: 1 / -1; }
 .journey-card:nth-child(n+4) { grid-column: span 2; }
-.journey-card-image { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; }
+.journey-card-image { position: static; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #EEE8F8; }
+.journey-card:first-child .journey-card-image { aspect-ratio: 16 / 6; }
 .journey-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.journey-card-overlay { position: absolute; z-index: 1; inset: 0; background: linear-gradient(0deg, #25192DF5 28%, #2E1F38B8 41%); opacity: .8; }
-.journey-card:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(48,38,61,.18); }
-.journey-card-body { display: flex; flex-direction: column; justify-content: flex-end; padding: 0; }
-.journey-card-body > div { position: relative; z-index: 2; }
-.journey-card h3 { margin: 0 0 16px; color: #fff; font-family: 'Newsreader', serif; font-size: 55px; font-weight: 400; line-height: 60px; letter-spacing: 0; }
-.journey-card p { margin: 0; color: rgba(255,255,255,.61); font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.7em; }
-.journey-card:nth-child(2) p { max-width: 80%; }
-.journey-card .card-link { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; margin-top: 40px; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.16); color: #fff; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; line-height: 16px; letter-spacing: 2px; text-transform: capitalize; }
-.journey-card .card-link { position: static; z-index: 2; }
-.journey-card .card-link::before { position: absolute; z-index: 3; inset: 0; content: ''; }
-.journey-card:focus-within { outline: 2px solid #85609E; outline-offset: -4px; }
+.journey-card:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(48,38,61,.12); }
+.journey-card-body { display: flex; flex: 1 1 auto; flex-direction: column; align-items: flex-start; padding: 30px 30px 32px; }
+.journey-card h3 { margin: 0 0 14px; color: #493B53; font-family: 'Newsreader', serif; font-size: 34px; font-weight: 400; line-height: 1.12em; letter-spacing: 0; }
+.journey-card:first-child h3 { font-size: 44px; }
+.journey-card p { margin: 0 0 14px; color: #4F4A57; font-family: 'Newsreader', serif; font-size: 18px; line-height: 1.6em; }
+.journey-card p:last-of-type { margin-bottom: 24px; }
+.journey-card:nth-child(2) p { max-width: none; }
+.journey-card .card-link { display: inline-flex; width: auto; align-items: center; gap: 10px; margin-top: auto; padding-top: 20px; border-top: 1px solid #EAE2F3; color: #30263D; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; line-height: 1.4; letter-spacing: .02em; text-transform: none; }
 .journey-card .card-link span:first-child { position: relative; }
-.journey-card .card-link span:first-child::after { position: absolute; right: 0; bottom: -4px; left: 0; height: 2px; background: #fff; content: ''; transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+.journey-card .card-link span:first-child::after { position: absolute; right: 0; bottom: -4px; left: 0; height: 1px; background: currentColor; content: ''; transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
 .journey-card .card-link:hover span:first-child::after { transform: scaleX(1); }
-.journey-card .card-link .arr { display: none; }
+.journey-card:focus-within { outline: 2px solid #85609E; outline-offset: -4px; }
 @media (min-width: 1025px) {
   .journey-card:nth-child(n+4) h3 { font-size: clamp(34px, 3.1vw, 46px); line-height: 1.12; }
   .journey-card:nth-child(n+4) .card-link { font-size: clamp(11px, 1vw, 14px); letter-spacing: clamp(1px, .14vw, 2px); }
@@ -211,7 +213,7 @@ button { cursor: pointer; }
 .stat-label { display: block; margin-top: 4px; color: #493B53; font-family: 'DM Sans', sans-serif; font-size: 8px; font-weight: 400; line-height: 1.3em; letter-spacing: .8px; text-transform: uppercase; white-space: nowrap; }
 .about-teaser .section-eyebrow { margin-bottom: 30px; }
 .about-teaser .section-heading { margin-bottom: 30px; }
-.about-teaser .body-text { max-width: 700px; margin: 0 0 15px; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.75em; }
+.about-teaser .body-text { max-width: 700px; margin: 0 0 16px; color: #4F4A57; font-family: 'Newsreader', serif; font-size: 19px; line-height: 1.7em; }
 .about-teaser .btn-row { margin-top: 15px; }
 
 /* TESTIMONIALS */
@@ -239,23 +241,24 @@ button { cursor: pointer; }
 .podcast-title { font-family: 'Newsreader', serif; font-size: 86px; font-weight: 400; line-height: .9em; }
 .podcast-credit { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 400; line-height: 1.4em; letter-spacing: 1.8px; text-transform: uppercase; }
 .podcast-copy .section-eyebrow { margin-bottom: 30px; }
+.podcast-copy .section-heading { font-size: 52px; line-height: 1.05em; letter-spacing: -1.2px; }
 .podcast-copy .subhead { margin: 26px 0; color: #493B53; font-family: 'Newsreader', serif; font-size: 26px; font-weight: 400; line-height: 1.35em; }
-.podcast-copy .body-text { margin: 0; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.8em; }
+.podcast-copy .body-text { margin: 0; color: #4F4A57; font-family: 'Newsreader', serif; font-size: 18px; line-height: 1.7em; }
 .podcast-copy .btn-pill { margin-top: 20px; background: #fff; color: #30263D; }
 .podcast-copy .btn-pill:hover { background: #FDFBF7; color: #30263D; }
 
 /* SANSKRIT BANNER */
 .sanskrit-banner { padding: 150px; background: #fff; text-align: center; }
 .sanskrit-card { display: flex; min-height: 0; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 80px; border-radius: 20px; background: #EEE8F8; }
-.sanskrit-banner .sanskrit { margin: 0; color: #493B53; font-family: 'Newsreader', serif; font-size: 36px; font-weight: 400; line-height: 1.12em; letter-spacing: 0; }
-.sanskrit-banner .translation { margin: 0; color: #493B53; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; line-height: 16px; letter-spacing: 2px; text-transform: capitalize; }
+.sanskrit-banner .sanskrit { margin: 0; color: #493B53; font-family: 'Newsreader', serif; font-size: 32px; font-weight: 400; line-height: 1.2em; letter-spacing: 0; }
+.sanskrit-banner .translation { margin: 0; color: #493B53; font-family: 'Newsreader', serif; font-size: 18px; font-weight: 400; line-height: 1.5em; letter-spacing: 0; text-transform: none; }
 
 /* STAY CONNECTED */
 .stay-connected { display: grid; grid-template-columns: 1fr 1fr; gap: 144px; padding: 120px 115px; background: #FBF9FD; }
 .stay-connected-heading { display: flex; flex-direction: column; justify-content: center; }
 .stay-connected .section-heading { margin: 0; }
 .stay-connected-content { min-width: 0; }
-.stay-connected .subtext { margin: 0 0 32px; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.8em; }
+.stay-connected .subtext { margin: 0 0 32px; color: #4F4A57; font-family: 'Newsreader', serif; font-size: 19px; line-height: 1.7em; }
 .newsletter-label { display: block; margin: 0 0 10px; color: #493B53; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; line-height: 1.4em; letter-spacing: 1.2px; text-transform: uppercase; }
 .newsletter-form { display: flex; width: 100%; max-width: none; flex-direction: column; align-items: flex-end; gap: 10px; margin: 0; }
 .newsletter-form input[type='email'] { display: block; width: 100%; min-width: 0; padding: 6px 0; border: 0; border-bottom: 1px solid #493B53; border-radius: 0; outline: none; background: transparent; color: #493B53; font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.5em; }
@@ -277,7 +280,10 @@ button { cursor: pointer; }
   .home-hero-left { padding: 150px 40px 80px; }
   .home-hero-right { min-height: 600px; padding: 70px 24px 0; }
   .home-hero-right img { width: 90%; max-width: 90%; height: 480px; }
-  .home-hero h1 { font-size: 62px; letter-spacing: -2.8px; }
+  .home-hero h1 { font-size: 38px; letter-spacing: -.6px; }
+  .journey-card:first-child .journey-card-image { aspect-ratio: 4 / 3; }
+  .journey-card:first-child h3 { font-size: 36px; }
+  .journey-card h3 { font-size: 30px; }
   .home-hero h2 { font-size: 32px; }
   .journey-section { padding: 100px 40px; }
   .journey-top { flex-direction: column; align-items: flex-start; gap: 20px; }
@@ -297,6 +303,7 @@ button { cursor: pointer; }
   .podcast-left, .podcast-right { flex: none; width: 100%; }
   .podcast-left { min-height: 580px; }
   .podcast-right { padding: 85px 40px; }
+  .podcast-copy .section-heading { font-size: 46px; }
   .sanskrit-banner .sanskrit { font-size: 32px; }
   .stay-connected { grid-template-columns: 1fr; gap: 45px; padding: 100px 40px; }
 }
@@ -305,18 +312,20 @@ button { cursor: pointer; }
   .home-hero-left { padding: 50px 24px 80px; }
   .home-hero-right { min-height: 500px; padding: 70px 24px 0; }
   .home-hero-right img { width: 94%; max-width: 94%; height: 420px; }
-  .home-hero h1 { font-size: 55px; letter-spacing: -2.5px; }
+  .home-hero h1 { font-size: 30px; letter-spacing: -.3px; }
+  .hero-eyebrow { font-size: 16px; letter-spacing: 1.2px; }
+  .section-eyebrow .text { font-size: 16px; letter-spacing: 1.2px; }
+  .founder-lines p { font-size: 16px; }
+  .journey-card-body { padding: 24px 24px 26px; }
+  .journey-card h3, .journey-card:first-child h3 { font-size: 27px; }
   .home-hero h2 { font-size: 29px; }
-  .hero-eyebrow { font-size: 11px; }
   .hero-actions { flex-direction: column; align-items: flex-start; gap: 22px; }
   .journey-section { padding: 85px 24px; }
   .journey-top .section-heading { font-size: 45px; }
-  .journey-grid > .journey-card { min-height: 500px; padding: 28px 24px; }
-  .journey-card h3 { font-size: 40px; line-height: 50px; }
+  .journey-grid > .journey-card { min-height: 0; padding: 0; }
   .journey-card p, .journey-card:nth-child(2) p { max-width: 100%; }
-  .journey-card .card-link { font-size: 11px; }
+  .journey-card .card-link { font-size: 13px; }
   .section-heading { font-size: 45px; letter-spacing: -1.6px; }
-  .section-eyebrow .text { font-size: 11px; }
   .about-teaser-left { min-height: 480px; }
   .about-teaser-right { padding: 120px 24px 90px; }
   .testimonials-section { padding: 85px 24px; }
@@ -326,10 +335,11 @@ button { cursor: pointer; }
   .podcast-ring-inner { width: 340px; height: 340px; }
   .podcast-title { font-size: 67px; }
   .podcast-right { padding: 85px 24px; }
+  .podcast-copy .section-heading { font-size: 38px; }
   .sanskrit-banner { padding: 10px; }
   .sanskrit-card { padding: 20px; }
   .sanskrit-banner .sanskrit { font-size: 29px; }
-  .sanskrit-banner .translation { font-size: 11px; }
+  .sanskrit-banner .translation { font-size: 16px; }
   .stay-connected { padding: 85px 24px; }
 }
 
@@ -1146,29 +1156,32 @@ button { cursor: pointer; }
 .pilgrimage-quotes blockquote { margin: 0 0 20px; color: #493B53; font: 400 37px/55px 'Newsreader', serif; }
 .pilgrimage-quotes-grid p { margin: 0; color: #493B53; font: 600 10px/1.4 'DM Sans', sans-serif; letter-spacing: 1.3px; text-transform: uppercase; }
 
-.podcast-hero { min-height: 680px; }
-.podcast-hero .page-hero-content { flex-basis: 53%; width: 53%; min-width: 0; }
-.podcast-hero .page-hero-image { flex-basis: 47%; width: 47%; min-width: 0; display: grid; place-items: center; min-height: 680px; }
-.podcast-hero .page-hero-image::after { opacity: .5; }
-.podcast-hero .eyebrow-text { font-size: 11px; line-height: 1.4; letter-spacing: 1.87px; text-transform: uppercase; }
-.podcast-hero-copy { margin: 20px 0; color: #493B53; font: 400 24px/36px 'Newsreader', serif; }
-.podcast-hero-copy p { margin: 0; }
-.podcast-cover { position: relative; z-index: 1; display: flex; width: 420px; min-height: 420px; flex-direction: column; align-items: center; justify-content: center; padding: 50px; background: #EEE8F8; color: #30263D; text-align: center; }
-.podcast-cover span { font: 400 42px/38px 'Newsreader', serif; }
-.podcast-cover strong { margin-bottom: 30px; font: 400 78px/70px 'Newsreader', serif; }
-.podcast-cover small { color: #493B53; font: 600 10px/1.4 'DM Sans', sans-serif; letter-spacing: 1.3px; text-transform: uppercase; }
-.podcast-about { padding: 115px 101px 125px; background: #F5F0FA; }
-.podcast-about > div { max-width: 1080px; margin: auto; color: #6F637B; font: 400 15px/26px 'DM Sans', sans-serif; text-align: center; }
-.podcast-about p { margin: 0 0 15px; }
-.podcast-about p:last-child { margin-bottom: 0; }
-.podcast-episodes { padding: 112px 101px 125px; background: #EEE8F8; }
-.podcast-episodes-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 60px; margin-bottom: 70px; }
-.podcast-episodes-heading .section-eyebrow { margin-bottom: 30px; }
-.podcast-episodes-heading .text { font-size: 11px; line-height: 1.4; letter-spacing: 1.87px; text-transform: uppercase; }
-.podcast-episodes h2 { max-width: 650px; margin: 0; color: #493B53; font: 400 68px/1.05 'Newsreader', serif; }
-.podcast-episodes-heading > p { width: 390px; max-width: 100%; margin: 0; color: #696852; font: 400 15px/26px 'DM Sans', sans-serif; }
-.podcast-player { width: 100%; }
-.podcast-player iframe { display: block; width: 100%; height: 352px; border: 0; border-radius: 12px; }
+/* PODCAST PAGE */
+.podcast-page-hero { display: flex; align-items: center; gap: 90px; padding: 170px 101px 110px; background: #F5F0FA; }
+.podcast-page-copy { flex: 1 1 58%; min-width: 0; max-width: 780px; }
+.podcast-page-title { margin: 0 0 14px; color: #493B53; font-family: 'Newsreader', serif; font-size: 84px; font-weight: 400; line-height: 1.02em; letter-spacing: -1.8px; }
+.podcast-page-title em { color: #85609E; font-style: italic; }
+.podcast-page-byline { margin: 0 0 34px; color: #493B53; font-family: 'Newsreader', serif; font-size: 26px; line-height: 1.3em; }
+.podcast-page-lead { margin: 0 0 22px; color: #30263D; font-family: 'Newsreader', serif; font-size: 30px; font-style: italic; line-height: 1.3em; }
+.podcast-page-body p { margin: 0 0 16px; color: #4F4A57; font-family: 'Newsreader', serif; font-size: 18px; line-height: 1.7em; }
+.podcast-page-body p:last-child { margin-bottom: 0; }
+.podcast-stats { margin: 30px 0 0; color: #85609E; font-family: 'Newsreader', serif; font-size: 22px; line-height: 1.5em; }
+.podcast-page-art { position: relative; display: flex; flex: 0 0 36%; width: 36%; max-width: 460px; aspect-ratio: 1 / 1; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border-radius: 24px; background: #EEE8F8; color: #554361; }
+.podcast-page-art .podcast-ring-outer { width: 86%; height: auto; aspect-ratio: 1 / 1; }
+.podcast-page-art .podcast-ring-inner { width: 66%; height: auto; aspect-ratio: 1 / 1; }
+.podcast-page-art .podcast-word { font-size: 40px; }
+.podcast-page-art .podcast-title { font-size: 78px; }
+.podcast-page-art .podcast-credit { margin-top: 14px; padding: 0 18px; font-size: 9px; letter-spacing: 1.4px; text-align: center; }
+
+.podcast-teachings { padding: 110px 101px 130px; background: #FBF9FD; }
+.podcast-teachings-intro { max-width: 900px; margin: 0 auto 56px; text-align: center; }
+.podcast-teachings h2 { margin: 0 0 24px; color: #493B53; font-family: 'Newsreader', serif; font-size: 54px; font-weight: 400; line-height: 1.08em; letter-spacing: -.8px; }
+.podcast-teachings-intro p { margin: 0 0 16px; color: #4F4A57; font-family: 'Newsreader', serif; font-size: 18px; line-height: 1.7em; }
+.podcast-teachings-intro p:last-child { margin-bottom: 0; }
+.podcast-teachings-intro .podcast-new { color: #493B53; font-weight: 600; }
+.podcast-teachings .podcast-player { max-width: 1080px; margin: 0 auto; }
+.podcast-player iframe { display: block; width: 100%; height: 700px; border: 0; border-radius: 16px; background: #fff; }
+.podcast-listen-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 40px 0 0; }
 .podcast-episode-grid[hidden] { display: none; }
 
 .digital-hero { position: relative; display: grid; min-height: 520px; place-items: center; overflow: hidden; padding: 90px 24px; background: #EEE8F8; }
@@ -1312,11 +1325,18 @@ button { cursor: pointer; }
 .ara-article-tags a { color: #85609E; }
 
 @media (max-width: 1024px) {
-  .mentorship-hero, .podcast-hero { min-height: 0; flex-direction: column; }
-  .mentorship-hero .page-hero-content, .mentorship-hero .page-hero-image, .podcast-hero .page-hero-content, .podcast-hero .page-hero-image { flex: none; width: 100%; }
+  .mentorship-hero { min-height: 0; flex-direction: column; }
+  .podcast-page-hero { flex-direction: column; align-items: flex-start; gap: 50px; padding: 130px 40px 90px; }
+  .podcast-page-copy { flex: none; width: 100%; max-width: none; }
+  .podcast-page-art { flex: none; width: 100%; max-width: 520px; }
+  .mentorship-hero .page-hero-content, .mentorship-hero .page-hero-image { flex: none; width: 100%; }
   .mentorship-hero .page-hero-content { padding: 85px 40px 70px; }
   .mentorship-hero .page-hero-image { min-height: 520px; }
-  .mentorship-hero .page-hero-title, .podcast-hero .page-hero-title { font-size: 62px; letter-spacing: -2.8px; }
+  .mentorship-hero .page-hero-title { font-size: 62px; letter-spacing: -2.8px; }
+  .podcast-page-title { font-size: 62px; letter-spacing: -1.4px; }
+  .podcast-page-byline { font-size: 22px; }
+  .podcast-page-lead { font-size: 26px; }
+  .podcast-stats { font-size: 20px; }
   .mentorship-invitation, .mentorship-why, .mentorship-works { min-height: 460px; padding: 80px 40px; }
   .mentorship-invitation-grid, .mentorship-why { gap: 80px; }
   .mentorship-invitation h2, .mentorship-why h2, .mentorship-works h2 { font-size: 46px; }
@@ -1329,12 +1349,9 @@ button { cursor: pointer; }
   .pilgrimage-story { min-height: 460px; padding: 80px 40px; }
   .pilgrimage-quotes { padding: 100px 40px; }
   .pilgrimage-quotes blockquote { font-size: 46px; }
-  .podcast-hero .page-hero-content { padding: 85px 40px 70px; }
-  .podcast-hero .page-hero-image { min-height: 520px; }
-  .podcast-cover span, .podcast-cover strong { font-size: 46px; }
-  .podcast-about, .podcast-episodes { padding: 100px 40px; }
-  .podcast-episodes-heading { flex-direction: column; align-items: flex-start; gap: 20px; }
-  .podcast-episodes h2 { font-size: 52px; }
+  .podcast-teachings { padding: 100px 40px; }
+  .podcast-player iframe { height: 620px; }
+  .podcast-teachings h2 { font-size: 44px; }
   .digital-content h1, .legal-hero h1 { font-size: 62px; letter-spacing: -2.8px; }
   .legal-hero { padding: 96px 24px 84px; }
   .legal-content { padding: 0 24px 100px; }
@@ -1345,10 +1362,14 @@ button { cursor: pointer; }
   .ara-blog-title { font-size: 54px; }
 }
 @media (max-width: 767px) {
-  .mentorship-hero .page-hero-content, .mentorship-hero .page-hero-image, .podcast-hero .page-hero-content, .podcast-hero .page-hero-image { flex: none; width: 100%; }
-  .mentorship-hero .page-hero-content, .podcast-hero .page-hero-content { padding: 85px 24px 70px; }
-  .mentorship-hero .page-hero-image, .podcast-hero .page-hero-image { min-height: 480px; }
-  .mentorship-hero .page-hero-title, .podcast-hero .page-hero-title { font-size: 55px; letter-spacing: -2.5px; }
+  .mentorship-hero .page-hero-content, .mentorship-hero .page-hero-image { flex: none; width: 100%; }
+  .mentorship-hero .page-hero-content { padding: 85px 24px 70px; }
+  .mentorship-hero .page-hero-image { min-height: 480px; }
+  .mentorship-hero .page-hero-title { font-size: 55px; letter-spacing: -2.5px; }
+  .podcast-page-title { font-size: 46px; letter-spacing: -1px; }
+  .podcast-page-byline { font-size: 20px; }
+  .podcast-page-lead { font-size: 23px; }
+  .podcast-stats { font-size: 18px; }
   .mentorship-invitation, .mentorship-why, .mentorship-works { padding: 60px 24px 40px; }
   .mentorship-invitation-label { margin-bottom: 20px; }
   .mentorship-invitation-grid, .mentorship-why { grid-template-columns: 1fr; gap: 20px; }
@@ -1371,11 +1392,13 @@ button { cursor: pointer; }
   .pilgrimage-quotes { padding: 85px 24px; }
   .pilgrimage-quotes-grid { grid-template-columns: 1fr; gap: 50px; margin-bottom: 30px; }
   .pilgrimage-quotes blockquote { font-size: 24px; line-height: 40px; }
-  .podcast-cover { width: 250px; min-height: 250px; padding: 30px; }
-  .podcast-cover span { font-size: 37px; }
-  .podcast-cover strong { margin-bottom: 20px; font-size: 55px; line-height: 45px; }
-  .podcast-about, .podcast-episodes { padding: 85px 24px; }
-  .podcast-episodes h2 { font-size: 45px; }
+  .podcast-teachings { padding: 80px 24px 90px; }
+  .podcast-page-hero { padding: 110px 24px 70px; }
+  .podcast-page-art { width: 100%; max-width: 340px; }
+  .podcast-page-art .podcast-word { font-size: 30px; }
+  .podcast-page-art .podcast-title { font-size: 58px; }
+  .podcast-player iframe { height: 520px; }
+  .podcast-teachings h2 { font-size: 36px; }
   .digital-ring-outer { width: 380px; height: 380px; }
   .digital-ring-middle { width: 300px; height: 300px; }
   .digital-ring-inner { width: 220px; height: 220px; }

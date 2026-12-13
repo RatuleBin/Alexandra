@@ -1,32 +1,48 @@
 <?php
-/** Template part: Spiritual Wealth Podcast. */
+/**
+ * Template part: Spiritual Wealth Podcast.
+ */
 ?>
-<section class="page-hero podcast-hero" aria-labelledby="podcast-title">
-  <div class="page-hero-content">
-    <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">Listen &amp; reflect</span></div>
-    <h1 class="page-hero-title" id="podcast-title">Spiritual <em>Wealth</em> Podcast</h1>
-    <div class="podcast-hero-copy"><p>Exploring Reiki, Vedic Healing, meditation, mantra, and the spiritual path.</p><p>Spiritual Wealth is an extension of my work, offering conversations, guided practices, and reflections drawn from decades of healing, teaching, and spiritual practice.</p></div>
-    <a class="btn-pill" href="#"><span>New episodes weekly</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<section class="podcast-page-hero" aria-labelledby="podcast-title">
+  <div class="podcast-page-copy">
+    <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">The Podcast</span></div>
+    <h1 class="podcast-page-title" id="podcast-title">Spiritual <em>Wealth</em></h1>
+    <p class="podcast-page-byline">With Alexandra Savithri Amba, M.A.</p>
+    <p class="podcast-page-lead">It all begins with energy.</p>
+    <div class="podcast-page-body">
+      <p>Drawing upon more than 35 years of healing, teaching, spiritual practice, and study, I share teachings on metaphysics, Reiki, Vedic Healing, meditation, Sanskrit mantra, intuition, manifestation, spiritual growth, and Feng Shui.</p>
+      <p>I also share stories from my healing work, my many years and experiences in India, my studies with spiritual teachers and gurus, and my own continuing spiritual practice.</p>
+      <p>The aim of Spiritual Wealth is to help you awaken, develop, and tap into your spiritual power so that you may live well, manifest your dreams, and ultimately fulfill your unique divine destiny&mdash;by working from the inside out.</p>
+    </div>
+    <p class="podcast-stats">155+ Episodes &middot; 106 Countries and Territories &middot; Podcasting Since 2023</p>
   </div>
-  <div class="page-hero-image podcast-hero-image">
-    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Spiritual-Wealth-Podcast.jpg" alt="Microphone and headphones in a podcast studio" fetchpriority="high" width="1400" height="933">
-    <div class="podcast-cover"><span>Spiritual</span><strong>Wealth</strong><small>with Alexandra Savithri</small></div>
+  <div class="podcast-page-art podcast-art" role="img" aria-label="Spiritual Wealth podcast artwork with Alexandra Savithri Amba, M.A.">
+    <span class="podcast-ring podcast-ring-outer" aria-hidden="true"></span>
+    <span class="podcast-ring podcast-ring-inner" aria-hidden="true"></span>
+    <span class="podcast-word">Spiritual</span>
+    <span class="podcast-title">Wealth</span>
+    <span class="podcast-credit">with Alexandra Savithri Amba, M.A.</span>
   </div>
 </section>
 
-<section class="podcast-about" aria-label="About the Spiritual Wealth Podcast">
-  <div><p>The <strong>Spiritual Wealth Podcast</strong> draws from more than 35 years of healing, teaching, spiritual practice, and study.</p><p>On the podcast, I share what I have learned about Reiki, Vedic Healing, meditation, Sanskrit mantra, intuition, manifestation, energy, relationships, healing old patterns, and the spiritual questions that arise in everyday life.</p><p>Episodes bring together spiritual teachings, personal reflections, and stories drawn from my healing work, my many years and experiences in India, and my own continuing spiritual practice. Some include guided meditation, mantra, energy practices, or other experiential elements, and every episode begins and ends with a bit of chanting.</p></div>
-</section>
+<section class="podcast-teachings" aria-labelledby="podcast-teachings-title">
+  <div class="podcast-teachings-intro">
+    <h2 id="podcast-teachings-title">Explore the Teachings</h2>
+    <p>Each episode brings together spiritual teaching, personal reflection, and stories drawn from my life and work. Some include guided meditation, mantra, energy practices, or other experiential elements, and every episode begins and ends with sacred chanting.</p>
+    <p class="podcast-new">New episodes weekly.</p>
+  </div>
 
-<section class="podcast-episodes" id="podcast-episodes" aria-labelledby="podcast-episodes-title">
-  <div class="podcast-episodes-heading">
-    <div><div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">New episodes published regularly.</span></div><h2 id="podcast-episodes-title">Listen, learn, and deepen your practice.</h2></div>
-    <p>Explore a selection of episodes from the Spiritual Wealth Podcast.</p>
+  <div class="podcast-player">
+    <iframe
+      title="Spiritual Wealth with Alexandra Savithri Amba, M.A. &ndash; podcast player"
+      src="https://www.buzzsprout.com/2183559?client_source=large_player&amp;iframe=true"
+      height="700"
+      loading="lazy"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
   </div>
-  <div class="podcast-player"><iframe title="VEDANTA SUTRA - Top tracks | Spotify" src="https://open.spotify.com/embed/artist/0NthVahAOjkbuGNMsM9Jyd?utm_source=generator&amp;si=9acdf913cc034cbf" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-  <div class="podcast-episode-grid" hidden>
-    <article><div><span>01</span><span class="podcast-play" aria-hidden="true">&#9654;</span></div><div><p>Energy &middot; Healing &middot; Practice</p><h3>Reiki &amp; the Healing Path</h3><a href="https://open.spotify.com/search/Spiritual%20Wealth%20Alexandra%20Savithri" target="_blank" rel="noopener noreferrer">Listen to episode <span aria-hidden="true">&rarr;</span></a></div></article>
-    <article><div><span>02</span><span class="podcast-play" aria-hidden="true">&#9654;</span></div><div><p>Meditation &middot; Sacred sound</p><h3>Meditation, Mantra &amp; Inner Peace</h3><a href="https://open.spotify.com/search/Spiritual%20Wealth%20Alexandra%20Savithri" target="_blank" rel="noopener noreferrer">Listen to episode <span aria-hidden="true">&rarr;</span></a></div></article>
-    <article><div><span>03</span><span class="podcast-play" aria-hidden="true">&#9654;</span></div><div><p>Guidance &middot; Awareness &middot; Trust</p><h3>Intuition in Everyday Life</h3><a href="https://open.spotify.com/search/Spiritual%20Wealth%20Alexandra%20Savithri" target="_blank" rel="noopener noreferrer">Listen to episode <span aria-hidden="true">&rarr;</span></a></div></article>
-  </div>
+
+  <p class="podcast-listen-links">
+    <a class="btn-pill" href="https://podcasts.apple.com/us/podcast/spiritual-wealth-with-alexandra-savithri-m-a/id1689332384" target="_blank" rel="noopener noreferrer"><span>Listen on Apple Podcasts</span></a>
+    <a class="btn-pill" href="https://open.spotify.com/show/7oI18o4rHEoVtbX36zmfNZ" target="_blank" rel="noopener noreferrer"><span>Listen on Spotify</span></a>
+  </p>
 </section>

@@ -51,7 +51,7 @@ The original site was exported as a static HTML workspace. This theme keeps **ev
 2. In WordPress, go to **Appearance → Themes** and activate **Alexandra**.
 3. (Recommended) Go to **Tools → Import → WordPress** and import `content/alexandra-content.xml` so the Pages/Posts exist in the database. Set the imported "Home" page as the static front page under **Settings → Reading**.
 4. The theme renders correctly even **without** the import because each page falls back to its `template-parts/content-<slug>.php`. The bundled links also work with WordPress’s default permalink setting; if you import the content, edits made in WordPress are displayed instead of the bundled copy.
-5. Existing installations that imported unmodified bundled content receive the refreshed Mentorship, Pilgrimages, Podcast, Digital Offerings, Blog, Privacy Policy, Terms & Conditions, Vedic Healing hero and six journal posts automatically, alongside the prior Reiki and Vedic Healing updates. Only exact bundled content is migrated; custom WordPress editor content and titles are preserved. No re-import is necessary. Fresh imports also include the journal categories, tags and comment settings.
+5. Existing installations that imported unmodified bundled content receive the refreshed Home, Podcast, Mentorship, Pilgrimages, Digital Offerings, Blog, Privacy Policy, Terms & Conditions, Vedic Healing hero and six journal posts automatically, alongside the prior Reiki and Vedic Healing updates. Unmodified bundled content is migrated; custom WordPress editor content and titles are preserved. No re-import is necessary. Fresh imports also include the journal categories, tags and comment settings.
 6. The Blog page always renders the theme's dynamic listing, so its layout updates on upgrade without editing the page in WordPress.
 
 ## Images and the old website
@@ -63,7 +63,7 @@ The original site was exported as a static HTML workspace. This theme keeps **ev
 
 ## Navigation
 
-The primary menu is hard-coded in `functions.php` (`ara_nav_items()`) and mirrored in `header.php`, matching the original structure (Home, About, Private Sessions, American Reiki Academy, Vedic Healing Center, and the Explore dropdown). You can also assign a WordPress menu to the **Primary Menu** location.
+The primary menu is hard-coded in `functions.php` (`ara_nav_items()`) and mirrored in `header.php` (Home, About, Private Sessions, American Reiki Academy, Vedic Healing Center, Podcast, and an Explore dropdown with Spiritual Mentorship, Gatherings, Pilgrimages to India, Digital Offerings and Blog). You can also assign a WordPress menu to the **Primary Menu** location.
 
 ## Recent design updates
 
@@ -72,6 +72,11 @@ The primary menu is hard-coded in `functions.php` (`ara_nav_items()`) and mirror
 - **Vedic Healing Center** — the page hero uses the new garden-shrine photograph (`vedic-healing-center-shrine.jpg`).
 - **Blog** — restyled to match the live site: a two-column journal layout with large images, category labels, serif headlines, dates, reading time and "Read article" links, plus pill-shaped category filters.
 - **Privacy Policy & Terms & Conditions** — redesigned legal layout with a soft gradient hero, "last updated" meta, a sticky "On this page" table of contents with scroll spy, numbered sections, refined lists and a contact card.
+- **Client feedback round** — the homepage hero restores the ALL CAPS credential line (18 px) and a 44 px name, both founder descriptions are 18 px black text, the two hero buttons share one dark-purple style, and every homepage button and card link lost its arrow. Cards show the photograph above the Title Case title, description and link; "Begin Your Journey" and "Spiritual Wealth Podcast" use the approved headings, and the Sanskrit prayer is 32 px Newsreader with an 18 px translation.
+- **Homepage palette** — the homepage now uses the About page's pale lavender (`#F5F0FA` panels alternating with `#EEE8F8`); the exact shade is still open for a final decision.
+- **Navigation** — Podcast moved into the primary menu before Explore and out of the Explore dropdown.
+- **Footer** — only the two school names are set in ALL CAPS; the location line keeps upper- and lower-case lettering.
+- **Podcast page** — rebuilt around the Spiritual Wealth artwork: "The Podcast" eyebrow, "Spiritual Wealth" title, byline, the approved teaching copy, the 155+ episodes / 106 countries / since 2023 stats line, an "Explore the Teachings" section, the Buzzsprout player and Apple Podcasts/Spotify links.
 
 ## Notes
 
