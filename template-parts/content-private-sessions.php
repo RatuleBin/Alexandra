@@ -11,7 +11,7 @@
     <h2>Restore &middot; Release &middot; Reconnect</h2>
     <p>Healing means a return to wholeness. Receiving a healing session can help you reconnect with yourself, release what may be holding you back, and find greater peace and clarity in your life.</p>
     <div class="healing-hero-cta">
-      <a class="btn-pill" href="mailto:hello@americanreikiacademy.com?subject=Healing%20Session%20Request"><span>Request a Healing Session</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=Healing%20Session%20Request"><span>Request a Healing Session</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
   </div>
   <div class="healing-hero-image">

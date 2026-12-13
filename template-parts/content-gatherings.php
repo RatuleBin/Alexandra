@@ -5,7 +5,7 @@
 ?>
 <section class="page-hero gatherings-hero">
     <div class="page-hero-image">
-      <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gatherings.jpg" alt="Person in meditation holding a Tibetan singing bowl" width="1400" height="931" loading="lazy" decoding="async">
+      <img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/gatherings.jpg" alt="Person in meditation holding a Tibetan singing bowl" width="1400" height="931" loading="lazy" decoding="async">
     </div>
     <div class="page-hero-content">
       <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">Gather in Sacred Practice</span></div>

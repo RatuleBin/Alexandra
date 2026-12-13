@@ -2,7 +2,7 @@
 /** Template part: Pilgrimages to India. */
 ?>
 <section class="pilgrimage-hero" aria-labelledby="pilgrimage-title">
-  <img src="<?php echo get_template_directory_uri(); ?>/assets/images/image-3-scaled.png" alt="Alexandra in India, standing in front of the Taj Mahal" fetchpriority="high" width="1600" height="1217">
+  <img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/image-3-scaled.png" alt="Alexandra in India, standing in front of the Taj Mahal" fetchpriority="high" width="1600" height="1217">
   <div class="pilgrimage-hero-content">
     <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">Ways to work with me</span></div>
     <h1 id="pilgrimage-title">Discover India. <em>Discover Yourself.</em></h1>

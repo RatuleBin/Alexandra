@@ -56,9 +56,9 @@ The original site was exported as a static HTML workspace. This theme keeps **ev
 
 ## Images and the old website
 
-- The 35 original image files are already in this repository, alongside one client-supplied photograph for the Reiki Academy hero (`reiki-group-session.jpg`, resized to 1600 px and saved as a 128 KB progressive JPEG). This includes 23 directly referenced filenames and 12 additional original logo/size/JPEG variants. The theme and WXR reference these from the new WordPress installation, not from the old website. No original file is modified or renamed.
+- All 45 image files used or retained by the theme are bundled in `assets/images/`. The manifest lists 39 files for optional Media Library import; theme-only assets (the favicons and Vedic Healing shrine hero) remain served directly from the theme. The theme and WXR reference local files rather than the old website.
 - The theme also includes `author-avatar.png`, a neutral local avatar. The original journal markup pointed to Gravatar rather than an old-site photo; its image could not be retrieved. The bundled avatar is used instead for the journal author and for native comment avatars on the public site (custom avatar plugins can override it). The Spotify podcast player is still an external embed; it is not a site photo.
-- On activation or an administrator’s next dashboard visit, WordPress schedules a copy of all 38 images into **Media → Library**. It processes small batches in the background; opening Media → Library also advances a batch. It does not overwrite existing uploads or re-import deleted attachments. The theme continues to serve the bundled originals even if the upload directory is unavailable. If an import fails, WordPress retries and shows a warning on the Media Library screen.
+- On activation or an administrator’s next dashboard visit, WordPress schedules a copy of the 39 manifest-listed images into **Media → Library**. It processes small batches in the background; opening Media → Library also advances a batch. It does not overwrite existing uploads or re-import deleted attachments. The theme continues to serve the bundled originals even if the upload directory is unavailable. If an import fails, WordPress retries and shows a warning on the Media Library screen.
 - Existing imported journal posts automatically replace only the known Gravatar author avatar, preserving custom editor content. The WXR and fallback templates already reference the local avatar. The website does not need the old site to remain online for its photos.
 
 ## Navigation
@@ -77,12 +77,12 @@ The primary menu is hard-coded in `functions.php` (`ara_nav_items()`) and mirror
 - **Navigation** — Podcast moved into the primary menu before Explore and out of the Explore dropdown.
 - **Footer** — only the two school names are set in ALL CAPS; the location line keeps upper- and lower-case lettering.
 - **Podcast page** — rebuilt around the Spiritual Wealth artwork: "The Podcast" eyebrow, "Spiritual Wealth" title, byline, the approved teaching copy, the 155+ episodes / 106 countries / since 2023 stats line, an "Explore the Teachings" section, the Buzzsprout player and Apple Podcasts/Spotify links.
-- **Device support** — audited from 320 px phones to 1600 px desktops (1600 / 1440 / 1280 / 1180 / 1024 / 980 / 767 / 414 / 360 px widths checked). Every hero, card grid, teaser, footer column and legal layout stacks cleanly; the journal hero, featured card, sticky filter bar, related-reading grid, podcast page and the landscape Reiki hero all reflow; decorative rings are clipped inside their panels; tap targets are at least 44 px on phones and tablets (nav drawer links, filter pills, footer links, buttons, form fields); form text is 16 px so iOS does not zoom on focus; the mobile drawer uses dynamic viewport height. No element forces horizontal scrolling at 320 px.
+- **Device support** — responsive styles cover desktop, tablet and phone breakpoints, with mobile layout changes for the page heroes, cards, footer, legal pages, podcast player and navigation. Tap targets and form text are sized for touch devices. Static stylesheet checks do not replace rendered viewport testing; verify representative pages in a browser at phone, tablet and desktop widths after deployment.
 
 ## Notes
 
 - The WhatsApp channel, Instagram, Facebook and YouTube links are preserved from the original site.
-- General contact links use `mailto:hello@americanreikiacademy.com`; the Vedic Healing training inquiry links to `mailto:alexandrapj108@gmail.com` as on the current site.
+- General contact links use `mailto:hello@reikiacademy.org`; the Vedic Healing training inquiry links to `mailto:alexandrapj108@gmail.com` as on the current site.
 - The theme is self-contained; no build or conversion step is required.
 - The homepage newsletter form sends requests to the WordPress administration email. Configure WordPress mail delivery (for example, SMTP) so requests can be delivered; the `alexandra_newsletter_recipient` filter can override the recipient.
 - The journal supports native WordPress comments and replies when comments are open. Blog category and tag filters work with or without JavaScript; category `reiki` and tag `reiki` are distinct.
