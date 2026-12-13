@@ -787,7 +787,7 @@ button { cursor: pointer; }
 .healing-hero-cta { margin-top: 34px; }
 .healing-hero-image { position: relative; z-index: 2; flex: 0 0 47%; width: 47%; min-width: 0; align-self: center; margin: 0; padding: 28px 30px 28px 0; overflow: visible; }
 .healing-hero-image::before { position: absolute; top: 2%; right: 12%; width: min(72%, 470px); aspect-ratio: 1; border-radius: 50%; background: #E6DCF4; content: ''; z-index: 0; }
-.healing-hero-image img { position: relative; z-index: 1; display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; border-radius: 22px; box-shadow: 0 34px 64px -26px rgba(73,59,83,.45); object-fit: contain; object-position: center; }
+.healing-hero-image img { position: relative; z-index: 1; display: block; width: auto; max-width: min(100%, 440px); height: auto; max-height: min(78vh, 720px); margin: 0 auto; border-radius: 22px; box-shadow: 0 34px 64px -26px rgba(73,59,83,.45); object-fit: contain; object-position: center; }
 .healing-section { display: flex; gap: 100px; padding: 120px 115px; }
 .healing-reiki { background: #FDFBF7; }
 .healing-soul { background: #EEE8F8; }
