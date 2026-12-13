@@ -732,33 +732,37 @@ button { cursor: pointer; }
 .about-hero .page-hero-content { flex-basis: 53%; width: 53%; }
 .about-hero .page-hero-image { flex-basis: 47%; width: 47%; overflow: visible; }
 .about-hero .page-hero-image::after { opacity: .5; }
-.about-subtitle { margin: 20px 0 0; color: #493B53; font-family: 'Newsreader', serif; font-size: 36px; font-weight: 400; line-height: 1.12em; }
-.about-hero .page-hero-lead { margin-top: 20px; }
+.about-hero .page-hero-lead { margin-top: 24px; }
+.about-hero .page-hero-lead p { margin: 0 0 14px; }
+.about-hero .page-hero-lead p:last-child { margin-bottom: 0; }
+.about-hero .page-hero-lead .body-text { color: #696852; font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.85em; }
+.about-hero .page-hero-lead .about-hero-opening { color: #493B53; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.5em; }
 .about-hero .page-hero-lead strong { font-weight: 700; }
+.about-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; }
+.about-eyebrow .line { flex: 0 0 26px; width: 26px; height: 1px; background: #696852; }
+.about-eyebrow .text { color: #696852; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600; line-height: 1.4; letter-spacing: 1.8px; text-transform: uppercase; }
 .about-badge { position: absolute; bottom: 70px; left: -60px; z-index: 3; display: flex; width: 120px; height: 120px; align-items: center; justify-content: center; padding: 50px 4px 50px 5px; border-radius: 50%; background: #B9A7D9; color: #493B53; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; line-height: 1.3em; letter-spacing: .8px; text-align: center; text-transform: uppercase; }
-.about-early { padding: 120px 115px; background: #F5F0FA; }
-.about-early-label { margin: 0; display: flex; align-items: center; gap: 10px; padding-bottom: 17px; border-bottom: 1px solid #85609E33; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; line-height: 16px; letter-spacing: 2px; text-transform: capitalize; }
-.about-early-label .line { flex: 0 0 30px; width: 30px; height: 1px; background: #696852; }
-.about-early-columns { display: flex; align-items: flex-start; gap: 144px; padding-top: 65px; }
-.about-early-intro { flex: 0 0 37.5%; width: 37.5%; margin: 0; color: #493B53; font-family: 'Newsreader', serif; font-size: 45px; font-weight: 400; line-height: 1.25em; }
-.about-early-copy { flex: 0 0 50.5%; width: 50.5%; }
-.about-early-copy p { margin: 0 0 22px; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.85em; }
-.about-early-copy p:last-child { margin-bottom: 0; }
-.about-studies { display: flex; gap: 0; background: #EEE8F8; }
-.about-studies-heading { flex: 0 0 42.5%; width: 42.5%; min-height: 560px; padding: 80px 101px; border-right: 1px solid #FFFFFF29; }
-.about-studies-heading .section-eyebrow { margin-bottom: 18px; }
-.about-studies-heading .section-heading { margin: 0; font-size: 66px; line-height: 1.05em; letter-spacing: 0; }
-.about-studies-heading .body-text { margin: 22px 0; }
-.about-studies-copy { display: flex; flex: 0 0 57.5%; width: 57.5%; flex-direction: column; justify-content: center; padding: 90px 130px; }
-.about-studies-copy .body-text { margin: 0 0 22px; }
-.about-studies-copy .body-text:last-child { margin-bottom: 0; }
-.about-today { display: flex; gap: 144px; padding: 120px 115px; background: #F5F0FA; }
-.about-today-heading, .about-today-copy { flex: 1 1 0; min-width: 0; }
-.about-today-heading { padding-bottom: 40px; }
-.about-today-heading .section-eyebrow { margin-bottom: 30px; }
-.about-today-heading h2 { margin: 0; color: #493B53; font-family: 'Newsreader', serif; font-size: 45px; font-weight: 400; line-height: 1.25em; }
-.about-today-copy .body-text { margin: 0 0 22px; }
-.about-today-copy .body-text:last-child { margin-bottom: 0; }
+.about-early, .about-studies, .about-today { padding: 112px 101px; }
+.about-early { background: #F5F0FA; }
+.about-studies { background: #EEE8F8; }
+.about-today { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 72px; background: #F5F0FA; }
+.about-section-head { margin-bottom: 48px; }
+.about-section-title { margin: 0; color: #30263D; font-family: 'Newsreader', serif; font-size: 56px; font-weight: 400; line-height: 1.1em; letter-spacing: -1.6px; }
+.about-section-title em { color: #85609E; font-style: italic; }
+.about-early-columns, .about-studies-columns { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: start; gap: 72px; }
+.about-feature-intro { margin: 0 0 32px; color: #493B53; font-family: 'Newsreader', serif; font-size: 45px; font-weight: 400; line-height: 1.25em; }
+.about-story-photo { position: relative; z-index: 1; margin: 0; }
+.about-story-photo img { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; border-radius: 22px; box-shadow: 0 34px 64px -26px rgba(73,59,83,.45); }
+.about-story-photo figcaption { margin: 14px auto 0; max-width: 440px; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 12px; line-height: 1.5em; }
+.about-early-copy p, .about-studies-copy p, .about-today-copy .body-text { margin: 0 0 22px; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.85em; }
+.about-early-copy p:last-child, .about-studies-copy p:last-child, .about-today-copy .body-text:last-child { margin-bottom: 0; }
+.about-early-copy strong, .about-studies-copy strong, .about-today-copy strong { color: #493B53; font-weight: 700; }
+.about-studies-heading { margin-bottom: 48px; }
+.about-studies-closing { max-width: 1000px; margin: 56px 0 0; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.85em; }
+.about-today-heading { align-self: start; }
+.about-today-heading .about-section-title { margin: 0; }
+.about-today-copy .about-feature-intro { margin-bottom: 28px; }
+.about-today-copy .body-text { margin-bottom: 18px; }
 .closing-quote { display: flex; min-height: 490px; flex-direction: column; align-items: center; justify-content: center; padding: 90px 24px; border-bottom: 1px solid #FFFFFF29; background: #30263D; text-align: center; }
 .closing-quote h2 { max-width: 980px; margin: 30px 0 24px; color: #fff; font-family: 'Newsreader', serif; font-size: 32px; font-weight: 400; line-height: 1.2em; letter-spacing: .5px; word-spacing: 5px; }
 .closing-quote p { margin: 0; color: rgba(255,255,255,.6); font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 400; line-height: 1.4em; letter-spacing: 1.4px; text-transform: uppercase; }
@@ -819,18 +823,14 @@ button { cursor: pointer; }
   .about-hero .page-hero-content { padding: 85px 40px 70px; }
   .about-hero .page-hero-image { min-height: 520px; }
   .about-badge { bottom: -55px; }
-  .about-subtitle { font-size: 32px; }
-  .about-early { padding: 115px 40px 85px; }
-  .about-early-columns { flex-direction: column; gap: 38px; padding-top: 45px; }
-  .about-early-intro, .about-early-copy { flex: none; width: 100%; }
-  .about-early-intro { font-size: 38px; }
-  .about-studies { flex-direction: column; }
-  .about-studies-heading, .about-studies-copy { flex: none; width: 100%; }
-  .about-studies-heading { min-height: 0; padding: 85px 40px; border-right: 0; border-bottom: 1px solid #FFFFFF29; }
-  .about-studies-heading .section-heading { font-size: 50px; }
-  .about-studies-copy { padding: 75px 40px; }
-  .about-today { flex-direction: column; gap: 45px; padding: 100px 40px; }
-  .about-today-heading h2 { font-size: 38px; }
+  .about-hero .page-hero-lead .about-hero-opening { font-size: 20px; }
+  .about-early, .about-studies, .about-today { padding: 85px 40px; }
+  .about-section-head, .about-studies-heading { margin-bottom: 38px; }
+  .about-early-columns, .about-studies-columns, .about-today { grid-template-columns: 1fr; gap: 44px; }
+  .about-section-title { font-size: 50px; }
+  .about-feature-intro { font-size: 38px; }
+  .about-story-photo img { max-width: 400px; }
+  .about-studies-closing { margin-top: 40px; }
   .closing-quote { min-height: 430px; }
   .closing-quote h2 { font-size: 46px; }
   .gatherings-quote { min-height: 460px; }
@@ -849,15 +849,13 @@ button { cursor: pointer; }
   .about-hero .page-hero-content { padding: 85px 24px 70px; }
   .about-hero .page-hero-image { min-height: 480px; }
   .about-badge { left: 20px; }
-  .about-subtitle { font-size: 29px; }
-  .about-early { padding: 115px 24px 85px; }
-  .about-early-label { font-size: 11px; }
-  .about-early-intro { font-size: 32px; }
-  .about-studies-heading { padding: 85px 24px; }
-  .about-studies-heading .section-heading { font-size: 45px; }
-  .about-studies-copy { padding: 75px 24px; }
-  .about-today { padding: 85px 24px; }
-  .about-today-heading h2 { font-size: 32px; }
+  .about-hero .page-hero-lead .about-hero-opening { font-size: 19px; }
+  .about-early, .about-studies, .about-today { padding: 64px 24px; }
+  .about-section-head, .about-studies-heading { margin-bottom: 32px; }
+  .about-section-title { font-size: 42px; letter-spacing: -1px; }
+  .about-feature-intro { font-size: 32px; }
+  .about-story-photo img { max-width: 360px; }
+  .about-studies-closing { margin-top: 32px; }
   .closing-quote h2 { font-size: 22px; word-spacing: .1em; }
   .gatherings-hero .page-hero-image { min-height: 480px; }
   .gatherings-practices .col.narrow { flex: none; max-width: 100%; }
