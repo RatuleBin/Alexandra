@@ -15,7 +15,7 @@
     </div>
   </div>
   <div class="healing-hero-image">
-    <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/healing-session-altar.jpg' ); ?>" alt="Alexandra Savithri Amba in quiet meditation before her altar, beside a garlanded statue of Ganesha" width="710" height="533" fetchpriority="high" decoding="async">
+    <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/healing-session-altar.jpg?ver=1.3.6' ); ?>" alt="Alexandra Savithri Amba offering a Reiki healing session to a client in front of a devotional altar" width="710" height="1536" fetchpriority="high" decoding="async">
   </div>
 </section>
 
