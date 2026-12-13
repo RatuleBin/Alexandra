@@ -1250,38 +1250,79 @@ button { cursor: pointer; }
   .legal-layout:has(.legal-toc) .legal-inner { margin: 0; }
 }
 
-/* Journal: blog listing (matches the live site's two-column card layout). */
-.ara-blog { padding: 92px 24px 124px; background: #F5F0FA; }
-.ara-blog-inner { max-width: 1240px; margin: 0 auto; }
-.ara-blog-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 34px; margin: 0 0 56px; padding-bottom: 32px; border-bottom: 1px solid rgba(149,114,176,.22); }
-.ara-blog-heading { max-width: 780px; }
-.ara-blog-header .eyebrow { margin-bottom: 22px; }
-.ara-blog-title { margin: 0; color: #493B53; font: 400 64px/.99 'Newsreader', serif; letter-spacing: -2.6px; }
+/* ===== THE JOURNAL (blog listing) ===== */
+.ara-blog { padding: 0 0 120px; background: #F5F0FA; }
+
+/* Hero */
+.ara-blog-hero { position: relative; overflow: hidden; padding: 128px 24px 68px; background: radial-gradient(120% 140% at 80% 0%, #ECE2F7 0%, #F5F0FA 52%, #FBF9FD 100%); }
+.ara-blog-hero-inner { position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; }
+.ara-blog-orb { position: absolute; top: -200px; right: -130px; width: 540px; height: 540px; border: 1px solid rgba(149,114,176,.22); border-radius: 50%; pointer-events: none; }
+.ara-blog-orb::after { position: absolute; inset: 74px; border: 1px solid rgba(149,114,176,.14); border-radius: 50%; content: ''; }
+.ara-blog-hero .eyebrow { margin-bottom: 26px; }
+.ara-blog-title { max-width: 940px; margin: 0; color: #493B53; font: 400 72px/1.02 'Newsreader', serif; letter-spacing: -2.4px; }
 .ara-blog-title em { color: #85609E; font-style: italic; }
-.ara-blog-lead { max-width: 620px; margin: 18px 0 0; color: #696852; font: 400 16px/1.72 'DM Sans', sans-serif; }
+.ara-blog-lead { max-width: 640px; margin: 22px 0 0; color: #4F4A57; font: 400 18px/1.7 'Newsreader', serif; }
+.ara-blog-count { margin: 30px 0 0; color: #6E5589; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 2px; text-transform: uppercase; }
+
+/* Sticky category bar */
+.ara-blog-bar { position: sticky; top: 0; z-index: 12; border-top: 1px solid rgba(149,114,176,.18); border-bottom: 1px solid rgba(149,114,176,.18); background: rgba(251,249,253,.94); -webkit-backdrop-filter: saturate(140%) blur(8px); backdrop-filter: saturate(140%) blur(8px); }
+.admin-bar .ara-blog-bar { top: 32px; }
+@media (max-width: 782px) { .admin-bar .ara-blog-bar { top: 46px; } }
+.ara-blog-bar-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; max-width: 1240px; margin: 0 auto; padding: 14px 24px; }
+.ara-blog-bar-label { color: #696852; font: 600 10px/1.4 'DM Sans', sans-serif; letter-spacing: 2px; text-transform: uppercase; }
 .ara-blog-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
-.ara-blog-filters a { display: inline-flex; align-items: center; padding: 8px 16px; border: 1px solid rgba(149,114,176,.35); border-radius: 999px; color: #493B53; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1.3px; text-transform: uppercase; text-decoration: none; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.ara-blog-filters a { display: inline-flex; align-items: center; padding: 9px 18px; border: 1px solid rgba(149,114,176,.35); border-radius: 999px; color: #493B53; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1.3px; text-transform: uppercase; text-decoration: none; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
 .ara-blog-filters a:hover { border-color: #85609E; color: #70578A; }
 .ara-blog-filters a[aria-current] { border-color: #30263D; background: #30263D; color: #fff; }
-.ara-blog .blog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 56px; align-items: start; }
-.ara-blog .ara-card { display: flex; min-width: 0; flex-direction: column; overflow: visible; border: 0; background: transparent; }
-.ara-blog .ara-card[hidden] { display: none; }
-.ara-blog .ara-card-image { display: block; aspect-ratio: 4/3; overflow: hidden; background: #EEE8F8; }
-.ara-blog .ara-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
-.ara-blog .ara-card-image:hover img { transform: scale(1.045); }
-.ara-blog .ara-card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 26px 0 0; }
-.ara-blog .ara-card-category { margin: 0 0 12px; color: #85609E; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1.8px; text-decoration: none; text-transform: uppercase; }
-.ara-blog .ara-card-category:hover { color: #493B53; }
-.ara-blog .ara-card h3 { margin: 0 0 14px; color: #493B53; font: 400 36px/1.14 'Newsreader', serif; letter-spacing: -.6px; }
-.ara-blog .ara-card h3 a { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-position: 0 100%; background-repeat: no-repeat; background-size: 0 1px; transition: color .3s ease, background-size .3s ease; }
-.ara-blog .ara-card:hover h3 a { color: #70578A; background-size: 100% 1px; }
-.ara-blog .ara-card p { margin: 0 0 22px; color: #696852; font: 400 15px/1.75 'DM Sans', sans-serif; }
-.ara-blog .ara-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; color: #696852; font: 400 12px/1.5 'DM Sans', sans-serif; letter-spacing: .2px; }
-.ara-blog .ara-card-meta > * + * { position: relative; padding-left: 16px; }
-.ara-blog .ara-card-meta > * + *::before { position: absolute; top: 50%; left: 0; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: #B9A7D9; content: ''; }
-.ara-blog .ara-card-read { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; padding: 0; border: 0; border-bottom: 1px solid rgba(73,59,83,.35); color: #493B53; font: 600 12px/1.4 'DM Sans', sans-serif; letter-spacing: 1.6px; text-transform: uppercase; text-decoration: none; transition: gap .2s ease, color .2s ease, border-color .2s ease; }
-.ara-blog .ara-card-read:hover { gap: 16px; border-color: #85609E; color: #70578A; }
-.ara-blog .ara-card-read span { color: #85609E; font-size: 15px; line-height: 1; }
+
+/* Listing */
+.ara-blog-inner { max-width: 1240px; margin: 0 auto; padding: 56px 24px 0; }
+.ara-blog .blog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: stretch; }
+.ara-blog .ara-card[hidden], .ara-card[hidden] { display: none !important; }
+
+/* Article card (journal grid + related reading) */
+.ara-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid #ECE4F5; background: #fff; transition: box-shadow .35s ease, transform .35s ease; }
+.ara-card:hover { box-shadow: 0 26px 52px rgba(48,38,61,.10); }
+.ara-card-image { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #EEE8F8; }
+.ara-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+.ara-card:hover .ara-card-image img { transform: scale(1.045); }
+.ara-card-body { display: flex; flex: 1 1 auto; flex-direction: column; align-items: flex-start; padding: 28px 30px 30px; }
+.ara-card-category { margin: 0 0 12px; color: #85609E; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1.8px; text-decoration: none; text-transform: uppercase; }
+.ara-card-category:hover { color: #493B53; }
+.ara-card h3 { margin: 0 0 14px; color: #493B53; font: 400 32px/1.14 'Newsreader', serif; letter-spacing: -.5px; }
+.ara-card h3 a { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-position: 0 100%; background-repeat: no-repeat; background-size: 0 1px; transition: color .3s ease, background-size .3s ease; }
+.ara-card:hover h3 a { color: #70578A; background-size: 100% 1px; }
+.ara-card p { margin: 0 0 22px; color: #696852; font: 400 15px/1.75 'DM Sans', sans-serif; }
+.ara-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; color: #696852; font: 400 12px/1.5 'DM Sans', sans-serif; letter-spacing: .2px; }
+.ara-card-meta > * + * { position: relative; padding-left: 16px; }
+.ara-card-meta > * + *::before { position: absolute; top: 50%; left: 0; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: #B9A7D9; content: ''; }
+.ara-card-read { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; padding: 0; border: 0; border-bottom: 1px solid rgba(73,59,83,.35); color: #493B53; font: 600 12px/1.4 'DM Sans', sans-serif; letter-spacing: 1.6px; text-transform: uppercase; text-decoration: none; transition: gap .2s ease, color .2s ease, border-color .2s ease; }
+.ara-card-read:hover { gap: 16px; border-color: #85609E; color: #70578A; }
+.ara-card-read span { color: #85609E; font-size: 15px; line-height: 1; }
+
+/* Featured article */
+.ara-blog .ara-card-featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: stretch; }
+.ara-card-featured .ara-card-image { aspect-ratio: auto; min-height: 420px; height: 100%; }
+.ara-card-featured .ara-card-body { justify-content: center; padding: 48px 48px 44px; }
+.ara-card-featured h3 { font-size: 46px; letter-spacing: -.9px; }
+.ara-card-featured p { max-width: 520px; font-size: 18px; line-height: 1.7; }
+.ara-card-flag { display: inline-flex; align-items: center; margin: 0 0 16px; padding: 6px 12px; border-radius: 999px; background: #EEE8F8; color: #6E5589; font: 600 10px/1.2 'DM Sans', sans-serif; letter-spacing: 2px; text-transform: uppercase; }
+
+/* Related reading on article pages */
+.ara-related .ara-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.ara-related .ara-card h3 { font-size: 24px; }
+.ara-related .ara-card-body { padding: 22px 22px 24px; }
+.ara-related .ara-card-read { display: none; }
+
+/* Closing newsletter band */
+.ara-blog-subscribe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 56px; align-items: center; margin: 72px 0 0; padding: 56px; border: 1px solid #ECE4F5; background: #FBF9FD; }
+.ara-blog-subscribe .eyebrow { margin-bottom: 18px; }
+.ara-blog-subscribe h2 { margin: 0 0 14px; color: #493B53; font: 400 42px/1.1 'Newsreader', serif; letter-spacing: -.8px; }
+.ara-blog-subscribe p { margin: 0; color: #4F4A57; font: 400 16px/1.7 'Newsreader', serif; }
+.ara-blog-subscribe-form { min-width: 0; }
+.ara-blog-subscribe .newsletter-form { align-items: stretch; gap: 14px; }
+.ara-blog-subscribe .newsletter-form button { align-self: flex-start; padding-bottom: 4px; }
+
 .ara-blog-empty { color: #696852; font: 400 15px/1.6 'DM Sans', sans-serif; }
 
 .ara-article { padding: 110px 100px 100px; background: #F5F0FA; }
@@ -1357,9 +1398,17 @@ button { cursor: pointer; }
   .legal-content { padding: 0 24px 100px; }
   .legal-inner h2 { font-size: 31px; }
   .ara-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ara-blog { padding: 88px 32px 100px; }
-  .ara-blog .blog-grid { gap: 52px 36px; }
-  .ara-blog-title { font-size: 54px; }
+  .ara-blog-hero { padding: 104px 32px 56px; }
+  .ara-blog-inner { padding: 44px 32px 0; }
+  .ara-blog-bar-inner { padding: 12px 32px; }
+  .ara-blog-title { font-size: 56px; letter-spacing: -1.8px; }
+  .ara-blog .blog-grid { gap: 26px; }
+  .ara-blog .ara-card-featured { grid-template-columns: minmax(0, 1fr); }
+  .ara-card-featured .ara-card-image { min-height: 340px; }
+  .ara-card-featured .ara-card-body { padding: 34px 32px 36px; }
+  .ara-card-featured h3 { font-size: 38px; }
+  .ara-blog-subscribe { grid-template-columns: minmax(0, 1fr); gap: 30px; padding: 40px; margin-top: 56px; }
+  .ara-related .ara-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
   .mentorship-hero .page-hero-content, .mentorship-hero .page-hero-image { flex: none; width: 100%; }
@@ -1414,12 +1463,27 @@ button { cursor: pointer; }
   .legal-inner > section { margin-bottom: 30px; padding-bottom: 30px; }
   .legal-inner > section:last-of-type { padding: 24px; }
   .legal-inner > section:last-of-type h2 { font-size: 23px; }
-  .ara-blog { padding: 72px 24px 85px; }
-  .ara-blog-header { gap: 26px; margin-bottom: 40px; padding-bottom: 26px; }
-  .ara-blog-title { font-size: 42px; letter-spacing: -1.8px; }
-  .ara-blog-lead { font-size: 15px; }
-  .ara-blog .blog-grid { grid-template-columns: 1fr; gap: 44px; }
-  .ara-blog .ara-card h3 { font-size: 30px; }
+  .ara-blog { padding: 0 0 80px; }
+  .ara-blog-hero { padding: 88px 24px 44px; }
+  .ara-blog-orb { top: -150px; right: -140px; width: 340px; height: 340px; }
+  .ara-blog-title { font-size: 40px; letter-spacing: -1.2px; }
+  .ara-blog-lead { font-size: 16px; }
+  .ara-blog-count { margin-top: 22px; }
+  .ara-blog-bar-inner { flex-wrap: nowrap; gap: 10px; padding: 12px 24px; }
+  .ara-blog-bar-label { display: none; }
+  .ara-blog-filters { flex-wrap: nowrap; width: 100%; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .ara-blog-filters::-webkit-scrollbar { display: none; }
+  .ara-blog-filters a { flex: 0 0 auto; }
+  .ara-blog-inner { padding: 36px 24px 0; }
+  .ara-blog .blog-grid { grid-template-columns: 1fr; gap: 22px; }
+  .ara-blog .ara-card h3 { font-size: 27px; }
+  .ara-card-featured .ara-card-image { min-height: 240px; }
+  .ara-card-featured .ara-card-body { padding: 24px 22px 26px; }
+  .ara-blog .ara-card-featured h3 { font-size: 30px; }
+  .ara-card-featured p { font-size: 16px; }
+  .ara-blog-subscribe { margin-top: 44px; padding: 28px 24px; }
+  .ara-blog-subscribe h2 { font-size: 30px; }
+  .ara-related .ara-grid { grid-template-columns: 1fr; }
   .ara-grid { grid-template-columns: 1fr; gap: 24px; }
   .ara-card-body { padding: 22px; }
   .ara-article { padding: 105px 24px 65px; }
