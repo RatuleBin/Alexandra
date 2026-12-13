@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ALEXANDRA_VERSION', '1.2.0' );
+define( 'ALEXANDRA_VERSION', '1.2.1' );
 
 function ara_content_pages() {
 	return array(
