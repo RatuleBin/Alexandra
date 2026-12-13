@@ -746,14 +746,15 @@ button { cursor: pointer; }
 .about-early { background: #F5F0FA; }
 .about-studies { background: #EEE8F8; }
 .about-today { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 72px; background: #F5F0FA; }
-.about-section-head { margin-bottom: 48px; }
+.about-section-head { margin-bottom: 54px; }
 .about-section-title { margin: 0; color: #30263D; font-family: 'Newsreader', serif; font-size: 56px; font-weight: 400; line-height: 1.1em; letter-spacing: -1.6px; }
 .about-section-title em { color: #85609E; font-style: italic; }
-.about-early-columns, .about-studies-columns { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: start; gap: 72px; }
+.about-early-columns, .about-studies-columns { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: start; gap: 80px; }
 .about-feature-intro { margin: 0 0 32px; color: #493B53; font-family: 'Newsreader', serif; font-size: 45px; font-weight: 400; line-height: 1.25em; }
-.about-story-photo { position: relative; z-index: 1; margin: 0; }
-.about-story-photo img { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; border-radius: 22px; box-shadow: 0 34px 64px -26px rgba(73,59,83,.45); }
-.about-story-photo figcaption { margin: 14px auto 0; max-width: 440px; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 12px; line-height: 1.5em; }
+.about-story-photo { position: relative; z-index: 1; margin: 0; isolation: isolate; }
+.about-story-photo::before { position: absolute; top: -22px; right: -16px; z-index: -1; width: min(72%, 360px); aspect-ratio: 1; border-radius: 50%; background: #E6DCF4; content: ''; pointer-events: none; }
+.about-story-photo img { position: relative; z-index: 1; display: block; width: 100%; max-width: 540px; height: auto; margin: 0 auto; border: 1px solid rgba(73,59,83,.08); border-radius: 22px; box-shadow: 0 34px 64px -26px rgba(73,59,83,.45); }
+.about-story-photo figcaption { position: relative; z-index: 1; margin: 14px auto 0; max-width: 540px; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 12px; line-height: 1.5em; }
 .about-early-copy p, .about-studies-copy p, .about-today-copy .body-text { margin: 0 0 22px; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.85em; }
 .about-early-copy p:last-child, .about-studies-copy p:last-child, .about-today-copy .body-text:last-child { margin-bottom: 0; }
 .about-early-copy strong, .about-studies-copy strong, .about-today-copy strong { color: #493B53; font-weight: 700; }
@@ -829,7 +830,7 @@ button { cursor: pointer; }
   .about-early-columns, .about-studies-columns, .about-today { grid-template-columns: 1fr; gap: 44px; }
   .about-section-title { font-size: 50px; }
   .about-feature-intro { font-size: 38px; }
-  .about-story-photo img { max-width: 400px; }
+  .about-story-photo img { max-width: 540px; }
   .about-studies-closing { margin-top: 40px; }
   .closing-quote { min-height: 430px; }
   .closing-quote h2 { font-size: 46px; }
