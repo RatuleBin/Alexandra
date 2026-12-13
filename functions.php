@@ -214,6 +214,20 @@ function ara_local_image_dimensions( $url ) {
 	return array( (int) $size[0], (int) $size[1] );
 }
 
+function ara_blog_read_time( $slug ) {
+	$minutes = array(
+		'gathering-in-sacred-sound'              => 2,
+		'finding-a-spiritual-mentor'             => 2,
+		'healing-is-not-linear'                  => 2,
+		'why-a-pilgrimage-to-india-changes-you'  => 2,
+		'five-minutes-of-mantra-daily-practice'  => 2,
+		'what-to-expect-first-reiki-session'     => 2,
+	);
+	$value = isset( $minutes[ $slug ] ) ? (int) $minutes[ $slug ] : 2;
+	/* translators: %d: estimated reading time in minutes. */
+	return sprintf( __( '%d min read', 'alexandra' ), $value );
+}
+
 function ara_blog_card( $slug, $context = 'grid' ) {
 	$articles = ara_blog_articles();
 	if ( ! isset( $articles[ $slug ] ) || ! ara_blog_article_visible( $slug ) ) {
@@ -233,7 +247,7 @@ function ara_blog_card( $slug, $context = 'grid' ) {
 	$card .= '<a class="ara-card-image" href="' . $url . '" tabindex="-1" aria-hidden="true"><img src="' . $image . '" alt=""' . $size_attr . ' loading="lazy" decoding="async"></a>';
 	$card .= '<div class="ara-card-body"><a class="ara-card-category" href="' . $category_url . '">' . esc_html( $categories[ $article['category'] ] ) . '</a>';
 	$card .= '<h3><a href="' . $url . '">' . esc_html( $title ) . '</a></h3><p>' . esc_html( $excerpt ) . '</p>';
-	$card .= '<div class="ara-card-meta"><time datetime="' . esc_attr( $date['iso'] ) . '">' . esc_html( $date['display'] ) . '</time><span>1 min read</span></div>';
+	$card .= '<div class="ara-card-meta"><time datetime="' . esc_attr( $date['iso'] ) . '">' . esc_html( $date['display'] ) . '</time><span>' . esc_html( ara_blog_read_time( $slug ) ) . '</span></div>';
 	if ( 'grid' === $context ) {
 		$card .= '<a class="ara-card-read" href="' . $url . '">Read article <span aria-hidden="true">&rarr;</span></a>';
 	}
