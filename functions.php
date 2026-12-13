@@ -9,6 +9,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'ALEXANDRA_VERSION', '1.2.1' );
 
+/*
+ * Temporary diagnostic. Request any URL with ?ara_diag=1 to receive the PHP
+ * error that a fatal page (e.g. /vedic-healing/) is throwing. Remove after use.
+ */
+if ( isset( $_GET['ara_diag'] ) ) {
+	ini_set( 'display_errors', '1' );
+	error_reporting( E_ALL );
+	register_shutdown_function( function () {
+		$error = error_get_last();
+		echo "\n<!--ARA_DIAG_START-->\n";
+		if ( $error ) {
+			echo 'LAST_ERROR: ' . $error['type'] . ' | ' . $error['message'] . ' | ' . $error['file'] . ':' . $error['line'] . "\n";
+		} else {
+			echo "LAST_ERROR: none\n";
+		}
+		echo 'REQUEST_URI: ' . ( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '' ) . "\n";
+		echo 'QUERY: ' . wp_json_encode( $_GET ) . "\n";
+		echo 'MEMORY: ' . memory_get_peak_usage( true ) . "\n";
+		echo "<!--ARA_DIAG_END-->\n";
+	} );
+}
+
 function ara_content_pages() {
 	return array(
 		'home' => 'Alexandra Savithri Amba',
