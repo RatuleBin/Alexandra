@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ALEXANDRA_VERSION', '1.2.0' );
+define( 'ALEXANDRA_VERSION', '1.3.0' );
 
 function ara_content_pages() {
 	return array(
@@ -366,7 +366,7 @@ function ara_blog_article_footer( $slug ) {
 	foreach ( $article['next'] as $next ) {
 		$footer .= ara_blog_card( $next, 'related' );
 	}
-	$footer .= '</div></section><div class="ara-article-tags">Tagged <a href="' . esc_url( ara_blog_taxonomy_url( 'tag', 'demo' ) ) . '">demo</a>, <a href="' . esc_url( ara_blog_taxonomy_url( 'tag', $article['tag'] ) ) . '">' . esc_html( $article['tag'] ) . '</a></div>';
+	$footer .= '</div></section><div class="ara-article-tags">Tagged <a href="' . esc_url( ara_blog_taxonomy_url( 'tag', $article['tag'] ) ) . '">' . esc_html( $article['tag'] ) . '</a></div>';
 	return $footer;
 }
 
@@ -1017,7 +1017,7 @@ function ara_reiki_content_fingerprint( $content ) {
 }
 
 function ara_migratable_content_slugs() {
-	return array( 'home', 'reiki', 'vedic-healing', 'spiritual-mentorship', 'pilgrimages-to-india', 'spiritual-wealth-podcast', 'digital-offerings', 'blog', 'privacy-policy', 'terms-conditions', 'gathering-in-sacred-sound', 'finding-a-spiritual-mentor', 'healing-is-not-linear', 'why-a-pilgrimage-to-india-changes-you', 'five-minutes-of-mantra-daily-practice', 'what-to-expect-first-reiki-session' );
+	return array( 'home', 'about', 'reiki', 'vedic-healing', 'spiritual-mentorship', 'pilgrimages-to-india', 'spiritual-wealth-podcast', 'digital-offerings', 'blog', 'privacy-policy', 'terms-conditions', 'gathering-in-sacred-sound', 'finding-a-spiritual-mentor', 'healing-is-not-linear', 'why-a-pilgrimage-to-india-changes-you', 'five-minutes-of-mantra-daily-practice', 'what-to-expect-first-reiki-session' );
 }
 
 function ara_bundled_title_update( $slug, $title ) {
@@ -1039,6 +1039,7 @@ function ara_is_legacy_bundled_content( $slug, $content ) {
 	$hashes = array(
 		'reiki' => 'ce8137a845e4083338fff20a055243564689f5d593af1ad4874d76f9a7a43fbf',
 		'vedic-healing' => array( 'df5216d651e6a25e72088ee2c85eaf87c2913a33176b50eb7600463bec78a6dc', '6d8def11d28b3291b5114cf817ee6135d1a084f70c79b50f4659db9ef80f5dc0' ),
+		'about' => array( 'c271b7306fd13dd0558476a47ad6a658568372520ccb5b97bfb819ff9ee3459e', '9bec58f3c5f1d0f23dc68a2860959c3e5510ce8497270690444912a645dbf71b' ),
 		'spiritual-mentorship' => 'bcdd4d2b6255f2f15b2ca5ce494ab1e8a5980cfd05360beb248e71afe300641b',
 		'pilgrimages-to-india' => 'd302023fa5a63d3392b668df49f93322bfc1c076955b12e1e31e98301c9c053a',
 		'spiritual-wealth-podcast' => '0a042e447e2f6c06610f56c64f95db4e3495f1d0bab06aeaeceeaf40a17625c7',
@@ -1129,7 +1130,7 @@ function ara_migrate_bundled_blog_taxonomy( $post, $slug ) {
 	$tags = wp_get_post_terms( $post->ID, 'post_tag', array( 'fields' => 'slugs' ) );
 	if ( is_array( $tags ) && empty( $tags ) ) {
 		$ids = array();
-		foreach ( array( 'demo', $article['tag'] ) as $tag ) {
+		foreach ( array( $article['tag'] ) as $tag ) {
 			$term = get_term_by( 'slug', $tag, 'post_tag' );
 			if ( ! $term ) {
 				$created = wp_insert_term( $tag, 'post_tag', array( 'slug' => $tag ) );
@@ -1205,6 +1206,17 @@ function ara_migrate_bundled_editor() {
 }
 add_action( 'load-post.php', 'ara_migrate_bundled_editor' );
 
+function ara_is_degenerate_content( $content ) {
+	if ( ! is_string( $content ) || '' === trim( $content ) ) {
+		return true;
+	}
+	$text = wp_strip_all_tags( $content );
+	$text = trim( (string) preg_replace( '/\s+/', ' ', $text ) );
+	// Treat as degenerate when there is essentially no readable text (for example,
+	// an imported or edited page that was reduced to a single hero image).
+	return '' === $text || strlen( $text ) < 60;
+}
+
 function ara_render_content( $slug ) {
 	// The blog is a dynamic listing rendered by the theme; always use the current layout.
 	if ( 'blog' === $slug ) {
@@ -1219,6 +1231,18 @@ function ara_render_content( $slug ) {
 			get_template_part( 'template-parts/content', $slug );
 			return;
 		}
+
+		// Curated pages ship a canonical layout in the theme. Stored copies can be
+		// damaged (reduced to a single image) or contain markup that errors while
+		// rendering, which left pages like /vedic-healing/ showing only a hero
+		// image or failing outright. Render the bundled layout instead so these
+		// pages always display in full.
+		$bundled = ara_has_bundled_layout( $slug ) && apply_filters( 'ara_use_bundled_layout', true, $slug, $post );
+		if ( $bundled ) {
+			get_template_part( 'template-parts/content', $slug );
+			return;
+		}
+
 		// These bundled layouts already contain their paragraphs; avoid extra ones from wpautop.
 		$marker = ara_content_marker( $slug );
 		$structured = $marker && false !== strpos( $post->post_content, $marker );
@@ -1226,13 +1250,36 @@ function ara_render_content( $slug ) {
 		if ( false !== $autop ) {
 			remove_filter( 'the_content', 'wpautop', $autop );
 		}
+		ob_start();
 		the_content();
+		$rendered = ob_get_clean();
 		if ( false !== $autop ) {
 			add_filter( 'the_content', 'wpautop', $autop );
 		}
+
+		// A stored page that renders to nothing but an image (or almost no text)
+		// is broken; fall back to the canonical bundled layout.
+		if ( $marker && ara_is_degenerate_content( $rendered ) ) {
+			$rendered = '';
+		}
+		if ( '' === $rendered ) {
+			get_template_part( 'template-parts/content', $slug );
+			return;
+		}
+		echo $rendered;
 		return;
 	}
 	get_template_part( 'template-parts/content', $slug );
+}
+
+/**
+ * Whether the theme ships a bundled layout for a slug.
+ */
+function ara_has_bundled_layout( $slug ) {
+	if ( ! is_string( $slug ) || '' === $slug || ! preg_match( '/\A[a-z0-9-]+\z/', $slug ) ) {
+		return false;
+	}
+	return is_readable( get_template_directory() . '/template-parts/content-' . $slug . '.php' );
 }
 
 function ara_newsletter_message( $state ) {
