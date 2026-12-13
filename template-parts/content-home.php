@@ -5,11 +5,11 @@
 ?>
 <section class="home-hero">
   <div class="home-hero-left">
-    <p class="hero-eyebrow"><span class="line" aria-hidden="true"></span><span>Reiki Master &middot; Vedic Healing Master &middot; Clairaudient Channel &middot; Healer</span></p>
+    <p class="hero-eyebrow"><span class="line" aria-hidden="true"></span><span class="hero-eyebrow-items"><span>Reiki Master</span><span>Vedic Healing Master</span><span>Clairaudient Channel</span><span>Healer</span></span></p>
     <h1>Alexandra <em>Savithri Amba,</em> M.A.</h1>
     <div class="founder-lines">
-      <p><strong class="founder-name">Founder, American Reiki Academy,</strong> Los Angeles&rsquo; longest-running Reiki school &ndash; Since 1991, offering Reiki training, sessions, and circles.</p>
-      <p><strong class="founder-name">Founder, Vedic Healing Center</strong> &ndash; Since 1998, offering spiritual classes, gatherings, and rituals rooted in the ancient Vedic traditions of India.</p>
+      <p><strong class="founder-name"><em>Founder</em>, American Reiki Academy,</strong> Los Angeles&rsquo; longest-running Reiki school &ndash; Since 1991, offering Reiki training, sessions, and circles.</p>
+      <p><strong class="founder-name"><em>Founder</em>, Vedic Healing Center</strong> &ndash; Since 1998, offering spiritual classes, gatherings, and rituals rooted in the ancient Vedic traditions of India.</p>
     </div>
     <h2>Receive healing. Learn Reiki. Deepen your spiritual practice.</h2>
     <div class="hero-leads">
@@ -88,8 +88,8 @@
 </section>
 
 <section class="about-teaser">
-  <div class="about-teaser-left about-teaser-image">
-    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/image_main-4.png" alt="Alexandra Savithri Amba" loading="lazy" width="1065" height="1400" decoding="async">
+  <div class="about-teaser-left about-teaser-panel">
+    <span class="about-teaser-ring" aria-hidden="true"></span>
     <div class="stat-block"><span class="stat-num">35+</span><span class="stat-label">years on the path</span></div>
   </div>
   <div class="about-teaser-right">
