@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ALEXANDRA_VERSION', '1.0.9' );
+define( 'ALEXANDRA_VERSION', '1.1.0' );
 
 function ara_content_pages() {
 	return array(
@@ -236,7 +236,9 @@ function ara_blog_custom_card( $post ) {
 		$card .= '<a class="ara-card-category" href="' . esc_url( get_term_link( $category ) ) . '">' . esc_html( $category->name ) . '</a>';
 	}
 	$card .= '<h3><a href="' . $url . '">' . esc_html( get_the_title( $post ) ) . '</a></h3><p>' . esc_html( wp_strip_all_tags( get_the_excerpt( $post ) ) ) . '</p>';
-	$card .= '<div class="ara-card-meta"><time datetime="' . esc_attr( get_the_date( 'Y-m-d', $post ) ) . '">' . esc_html( get_the_date( 'F j, Y', $post ) ) . '</time></div>';
+	$words = str_word_count( wp_strip_all_tags( (string) $post->post_content ) );
+	$minutes = max( 1, (int) ceil( $words / 200 ) );
+	$card .= '<div class="ara-card-meta"><time datetime="' . esc_attr( get_the_date( 'Y-m-d', $post ) ) . '">' . esc_html( get_the_date( 'F j, Y', $post ) ) . '</time><span>' . esc_html( $minutes . ' min read' ) . '</span></div>';
 	$card .= '<a class="ara-card-read" href="' . $url . '">Read article <span aria-hidden="true">&rarr;</span></a></div></article>';
 	return $card;
 }
@@ -1001,14 +1003,14 @@ function ara_bundled_title_update( $slug, $title ) {
 function ara_is_legacy_bundled_content( $slug, $content ) {
 	$hashes = array(
 		'reiki' => 'ce8137a845e4083338fff20a055243564689f5d593af1ad4874d76f9a7a43fbf',
-		'vedic-healing' => 'df5216d651e6a25e72088ee2c85eaf87c2913a33176b50eb7600463bec78a6dc',
+		'vedic-healing' => array( 'df5216d651e6a25e72088ee2c85eaf87c2913a33176b50eb7600463bec78a6dc', '6d8def11d28b3291b5114cf817ee6135d1a084f70c79b50f4659db9ef80f5dc0' ),
 		'spiritual-mentorship' => 'bcdd4d2b6255f2f15b2ca5ce494ab1e8a5980cfd05360beb248e71afe300641b',
 		'pilgrimages-to-india' => 'd302023fa5a63d3392b668df49f93322bfc1c076955b12e1e31e98301c9c053a',
 		'spiritual-wealth-podcast' => '0a042e447e2f6c06610f56c64f95db4e3495f1d0bab06aeaeceeaf40a17625c7',
 		'digital-offerings' => 'dd817f027188658adb8a5a359586d662ece930363b7bd6de12bfaa6f582e7607',
 		'blog' => '8dc62de0bcf7252850eb9924355a427e6b4e9123f19aee0f1554052d5b7a9f22',
-		'privacy-policy' => '63607d853e6c216a9ce73e526ef6328723bcfee609da3bd1fc1230704b9a54d1',
-		'terms-conditions' => '8e48d97891b2ed6c1bc174d4ab635b13b6186ae8db13620ee1f4f5fea6cc6bca',
+		'privacy-policy' => array( '63607d853e6c216a9ce73e526ef6328723bcfee609da3bd1fc1230704b9a54d1', 'ad1589e6f0138ec8458cd22506f8bd1bbbbe0a3fd226fe6612d207d4f42246e1' ),
+		'terms-conditions' => array( '8e48d97891b2ed6c1bc174d4ab635b13b6186ae8db13620ee1f4f5fea6cc6bca', 'cf6fa41c33ae171a50b5712c9406bf4e105a6c4b20d0d2002bcb31bd591eaff3' ),
 		'gathering-in-sacred-sound' => '12c392abe134bcd7c63e7fbcc177ff80694d27c4f232882f94bb684e60d89084',
 		'finding-a-spiritual-mentor' => '04073fe98f3d0896f5d534c18e95bd7e45d1c376e53b2e66084b19bee336c260',
 		'healing-is-not-linear' => '3aa978b1efc08fef515712f49ac86e50f2a83b4e56c525fac835a5beb59f9873',
@@ -1017,7 +1019,8 @@ function ara_is_legacy_bundled_content( $slug, $content ) {
 		'what-to-expect-first-reiki-session' => '4992864d1c361e5cc0326d3161cec1a9a5d5f04fc5bfda264ee594f338f23c29',
 	);
 	// Only unchanged bundled content is eligible; editor changes are preserved.
-	return isset( $hashes[ $slug ] ) && $hashes[ $slug ] === ara_bundled_content_fingerprint( $content );
+	$candidates = isset( $hashes[ $slug ] ) ? (array) $hashes[ $slug ] : array();
+	return in_array( ara_bundled_content_fingerprint( $content ), $candidates, true );
 }
 
 function ara_is_legacy_reiki_content( $content ) {
@@ -1154,6 +1157,11 @@ function ara_migrate_bundled_editor() {
 add_action( 'load-post.php', 'ara_migrate_bundled_editor' );
 
 function ara_render_content( $slug ) {
+	// The blog is a dynamic listing rendered by the theme; always use the current layout.
+	if ( 'blog' === $slug ) {
+		get_template_part( 'template-parts/content', $slug );
+		return;
+	}
 	$post = get_post();
 	if ( $post && $post->ID && ara_current_slug() === $slug && trim( $post->post_content ) !== '' && is_singular() ) {
 		ara_persist_bundled_avatar( $post );
@@ -1268,10 +1276,32 @@ function ara_handle_newsletter() {
 add_action( 'admin_post_alexandra_newsletter', 'ara_handle_newsletter' );
 add_action( 'admin_post_nopriv_alexandra_newsletter', 'ara_handle_newsletter' );
 
+/**
+ * Print the bundled logo favicon unless the site owner chose a Site Icon
+ * in the Customizer (Appearance → Customize → Site Identity).
+ */
+function ara_favicon_tags() {
+	if ( function_exists( 'has_site_icon' ) && has_site_icon() ) {
+		return;
+	}
+	$images = get_template_directory_uri() . '/assets/images';
+	$tags   = array(
+		'<link rel="icon" href="' . esc_url( $images . '/favicon.ico' ) . '" sizes="any">',
+		'<link rel="icon" type="image/png" href="' . esc_url( $images . '/favicon-32x32.png' ) . '" sizes="32x32">',
+		'<link rel="icon" type="image/png" href="' . esc_url( $images . '/favicon-192x192.png' ) . '" sizes="192x192">',
+		'<link rel="apple-touch-icon" sizes="180x180" href="' . esc_url( $images . '/apple-touch-icon.png' ) . '">',
+		'<link rel="icon" type="image/png" href="' . esc_url( $images . '/favicon-512x512.png' ) . '" sizes="512x512">',
+		'<meta name="theme-color" content="#493B53">',
+	);
+	echo "\n" . implode( "\n", $tags ) . "\n";
+}
+add_action( 'wp_head', 'ara_favicon_tags', 5 );
+
 function alexandra_scripts() {
 	wp_enqueue_style( 'alexandra-theme', get_template_directory_uri() . '/assets/css/theme.css', array(), ALEXANDRA_VERSION );
 	wp_enqueue_style( 'alexandra-motion', get_template_directory_uri() . '/assets/css/motion.css', array( 'alexandra-theme' ), ALEXANDRA_VERSION );
 	wp_enqueue_script( 'alexandra-nav', get_template_directory_uri() . '/assets/js/nav.js', array(), ALEXANDRA_VERSION, true );
+	wp_enqueue_script( 'alexandra-legal', get_template_directory_uri() . '/assets/js/legal.js', array(), ALEXANDRA_VERSION, true );
 	wp_enqueue_script( 'alexandra-motion', get_template_directory_uri() . '/assets/js/motion.js', array( 'alexandra-nav' ), ALEXANDRA_VERSION, true );
 	if ( is_singular( 'post' ) && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );

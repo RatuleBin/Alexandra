@@ -7,28 +7,6 @@ get_header();
 <main id="content">
 	<?php if ( is_home() ) : ?>
 		<?php get_template_part( 'template-parts/content', 'blog' ); ?>
-		<?php
-		$ara_custom_posts = array();
-		if ( have_posts() ) {
-			while ( have_posts() ) {
-				the_post();
-				if ( ! isset( ara_content_posts()[ get_post_field( 'post_name', get_the_ID() ) ] ) ) {
-					$ara_custom_posts[] = get_post();
-				}
-			}
-			wp_reset_postdata();
-		}
-		if ( $ara_custom_posts ) : ?>
-			<div class="simple-content"><div class="content-wrap">
-			<?php foreach ( $ara_custom_posts as $ara_custom_post ) : ?>
-				<article id="post-<?php echo esc_attr( $ara_custom_post->ID ); ?>" <?php post_class( '', $ara_custom_post->ID ); ?>>
-					<h2><a href="<?php echo esc_url( get_permalink( $ara_custom_post ) ); ?>"><?php echo esc_html( get_the_title( $ara_custom_post ) ); ?></a></h2>
-					<?php echo wp_kses_post( get_the_excerpt( $ara_custom_post ) ); ?>
-				</article>
-			<?php endforeach; ?>
-			<?php the_posts_pagination(); ?>
-			</div></div>
-		<?php endif; ?>
 	<?php else : ?>
 		<div class="simple-content"><div class="content-wrap">
 			<h1 class="page-hero-title">Blog</h1>
