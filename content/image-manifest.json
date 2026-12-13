@@ -3,7 +3,7 @@
     "file": "Alexandra-Namaste-in-Lavender-Elegance-copy.jpg",
     "title": "Alexandra in namaste pose",
     "alt": "Alexandra Savithri Amba in namaste pose in lavender elegance",
-    "usage": "About; Vedic Healing (mobile)",
+    "usage": "Home hero; About; Vedic Healing (mobile)",
     "kind": "photo",
     "referenced": true,
     "source": "original export"
@@ -48,9 +48,9 @@
     "file": "Warm-Portrait-in-Lavender-Drapery-copy.jpg",
     "title": "Alexandra in lavender drapery",
     "alt": "Portrait of Alexandra Savithri Amba in lavender drapery",
-    "usage": "Home",
+    "usage": "Bundled original (former home hero, not referenced)",
     "kind": "photo",
-    "referenced": true,
+    "referenced": false,
     "source": "original export"
   },
   {
