@@ -10,12 +10,15 @@
   var revealNodes = [];
 
   var groups = [
-    { selector: '.journey-top-left, .testimonials-header, .stay-connected-heading, .stay-connected-content, .sanskrit-card, .closing-quote, .gatherings-quote, .mentorship-cta, .reiki-training-header, .reiki-circles-heading, .reiki-circles-copy, .reiki-disclaimer-heading, .reiki-disclaimer-copy, .vedic-temple-heading, .vedic-temple-copy, .vedic-preserving-heading, .vedic-preserving-copy, .podcast-about > div, .podcast-episodes-heading, .ara-related h2' },
+    { selector: '.journey-top-left, .about-section-head, .about-today-heading, .about-studies-closing, .testimonials-header, .stay-connected-heading, .stay-connected-content, .sanskrit-card, .closing-quote, .gatherings-quote, .mentorship-cta, .reiki-training-header, .reiki-circles-heading, .reiki-circles-copy, .reiki-disclaimer-heading, .reiki-disclaimer-copy, .vedic-temple-heading, .vedic-temple-copy, .vedic-preserving-heading, .vedic-preserving-copy, .podcast-about > div, .podcast-episodes-heading, .ara-related h2' },
     { selector: '.journey-card, .testimonial-card, .ara-card, .reiki-option, .reiki-testimonial, .cta-card', stagger: 75 },
-    { selector: '.about-teaser-left, .about-studies-heading, .about-today-heading, .vedic-what-image, .reiki-about-heading, .pilgrimage-since', direction: 'left' },
+    { selector: '.about-teaser-left, .vedic-what-image, .reiki-about-heading, .pilgrimage-since', direction: 'left' },
     { selector: '.reiki-about-copy, .pilgrimage-story-copy', direction: 'right' },
-    { selector: '.about-teaser-right, .about-studies-copy, .about-today-copy, .podcast-right, .vedic-why-image, .vedic-split-content' },
-    { selector: '.podcast-left, .about-early-intro, .about-early-copy, .healing-info, .healing-testimonial-card, .gatherings-practices .col.narrow, .gatherings-special .col, .reiki-level, .reiki-options > .section-heading, .reiki-testimonials > .section-heading, .reiki-dedication, .vedic-training-intro, .mentorship-invitation-grid > *, .mentorship-rebirth-grid > *, .mentorship-rebirth-note, .mentorship-why > *, .mentorship-works > *, .pilgrimage-quotes-grid > *' },
+    { selector: '.about-teaser-right, .about-today-copy, .podcast-right, .vedic-why-image, .vedic-split-content' },
+    { selector: '.podcast-left, .healing-info, .healing-testimonial-card, .gatherings-practices .col.narrow, .gatherings-special .col, .reiki-level, .reiki-options > .section-heading, .reiki-testimonials > .section-heading, .reiki-dedication, .vedic-training-intro, .mentorship-invitation-grid > *, .mentorship-rebirth-grid > *, .mentorship-rebirth-note, .mentorship-why > *, .mentorship-works > *, .pilgrimage-quotes-grid > *' },
+    { selector: '.about-early-feature, .about-studies-feature', direction: 'left' },
+    { selector: '.about-early-copy, .about-studies-copy', direction: 'right' },
+    { selector: '.about-story-photo', stagger: 90 },
     { selector: '.practice-item, .vedic-training-list li', stagger: 55 }
   ];
 
