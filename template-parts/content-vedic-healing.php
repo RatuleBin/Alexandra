@@ -17,15 +17,38 @@
 </section>
 
 <section class="vedic-split vedic-what" aria-labelledby="vedic-what-title">
-  <div class="vedic-split-content">
-    <h2 class="vedic-heading" id="vedic-what-title">What Is Vedic Healing?</h2>
-    <p>Vedic Healing is a comprehensive body of energetic practices rooted in the ancient spiritual wisdom of India. These practices work with the mind, breath, sacred sound, energy, and consciousness to support healing, self-awareness, and spiritual development.</p>
-    <p>Through meditation, mantra, pranayama, mudra, and yantra, students learn to work with subtle energy, deepen their connection with their inner selves, and develop a greater awareness of the Divine.</p>
-    <p>Some practices incorporate sacred symbols and forms of the Divine found in Indian spiritual traditions, while others focus on concentration, vibration, and inner stillness. Vedic Healing offers practices that can be explored by people of different spiritual backgrounds.</p>
-    <p>These practices can be incorporated into daily life, creating a foundation for ongoing spiritual practice.</p>
+  <div class="vedic-what-media">
     <figure class="vedic-what-figure">
-      <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/vedic-what-attached.jpg' ); ?>" alt="Visual representing the practices of Vedic Healing" width="800" height="1092" loading="lazy" decoding="async">
+      <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/vedic-what-attached.jpg' ); ?>" alt="Vedic Healing practice" width="800" height="1092" loading="lazy" decoding="async">
     </figure>
+  </div>
+  <div class="vedic-what-copy">
+    <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">Foundations of Practice</span></div>
+    <h2 class="vedic-heading" id="vedic-what-title">What Is Vedic Healing?</h2>
+    <p class="vedic-what-lead">Vedic Healing is a comprehensive body of energetic practices rooted in the ancient spiritual wisdom of India. Working with the mind, breath, sacred sound, energy, and consciousness, these practices support healing, self-awareness, and spiritual development &mdash; and can be explored by people of all spiritual backgrounds.</p>
+    <ul class="vedic-what-points">
+      <li>
+        <span class="vedic-what-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-4.5 2.7-7.5 7.5-7.5C16.5 13.5 13.5 10.5 12 6 10.5 10.5 7.5 13.5 4.5 13.5 9.3 13.5 12 16.5 12 21Z"/><path d="M12 21v-5"/></svg></span>
+        <div>
+          <h3>Meditation &amp; Mantra</h3>
+          <p>Through meditation, mantra, pranayama, mudra, and yantra, students learn to work with subtle energy and deepen their connection with the inner self.</p>
+        </div>
+      </li>
+      <li>
+        <span class="vedic-what-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 20H3Z"/><path d="M12 3v12"/><circle cx="12" cy="14" r="3"/></svg></span>
+        <div>
+          <h3>Yantra &amp; Sacred Symbols</h3>
+          <p>Some practices draw on sacred forms of the Divine found in Indian traditions; others focus on concentration, vibration, and inner stillness.</p>
+        </div>
+      </li>
+      <li>
+        <span class="vedic-what-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></span>
+        <div>
+          <h3>A Practice for Daily Life</h3>
+          <p>These practices can be woven into everyday life, creating a steady foundation for ongoing spiritual practice.</p>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 
