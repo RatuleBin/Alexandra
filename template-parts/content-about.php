@@ -12,7 +12,7 @@
     </div>
   </div>
   <div class="page-hero-image">
-    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Alexandra-Namaste-in-Lavender-Elegance-copy.jpg" alt="Alexandra Savithri Amba in namaste pose in lavender elegance" width="1200" height="1311" loading="lazy" decoding="async">
+    <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Warm-Portrait-in-Lavender-Drapery-copy.jpg' ); ?>" alt="Warm portrait of Alexandra Savithri Amba seated in a white wicker chair, wearing a lavender patterned drape over an ivory embroidered dress" width="1122" height="1402" fetchpriority="high" decoding="async">
     <div class="about-badge"><span>Since 1990</span></div>
   </div>
 </section>
