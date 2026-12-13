@@ -1017,7 +1017,7 @@ function ara_reiki_content_fingerprint( $content ) {
 }
 
 function ara_migratable_content_slugs() {
-	return array( 'home', 'reiki', 'vedic-healing', 'spiritual-mentorship', 'pilgrimages-to-india', 'spiritual-wealth-podcast', 'digital-offerings', 'blog', 'privacy-policy', 'terms-conditions', 'gathering-in-sacred-sound', 'finding-a-spiritual-mentor', 'healing-is-not-linear', 'why-a-pilgrimage-to-india-changes-you', 'five-minutes-of-mantra-daily-practice', 'what-to-expect-first-reiki-session' );
+	return array( 'home', 'about', 'reiki', 'vedic-healing', 'spiritual-mentorship', 'pilgrimages-to-india', 'spiritual-wealth-podcast', 'digital-offerings', 'blog', 'privacy-policy', 'terms-conditions', 'gathering-in-sacred-sound', 'finding-a-spiritual-mentor', 'healing-is-not-linear', 'why-a-pilgrimage-to-india-changes-you', 'five-minutes-of-mantra-daily-practice', 'what-to-expect-first-reiki-session' );
 }
 
 function ara_bundled_title_update( $slug, $title ) {
@@ -1039,6 +1039,7 @@ function ara_is_legacy_bundled_content( $slug, $content ) {
 	$hashes = array(
 		'reiki' => 'ce8137a845e4083338fff20a055243564689f5d593af1ad4874d76f9a7a43fbf',
 		'vedic-healing' => array( 'df5216d651e6a25e72088ee2c85eaf87c2913a33176b50eb7600463bec78a6dc', '6d8def11d28b3291b5114cf817ee6135d1a084f70c79b50f4659db9ef80f5dc0' ),
+		'about' => array( 'c271b7306fd13dd0558476a47ad6a658568372520ccb5b97bfb819ff9ee3459e', '9bec58f3c5f1d0f23dc68a2860959c3e5510ce8497270690444912a645dbf71b' ),
 		'spiritual-mentorship' => 'bcdd4d2b6255f2f15b2ca5ce494ab1e8a5980cfd05360beb248e71afe300641b',
 		'pilgrimages-to-india' => 'd302023fa5a63d3392b668df49f93322bfc1c076955b12e1e31e98301c9c053a',
 		'spiritual-wealth-podcast' => '0a042e447e2f6c06610f56c64f95db4e3495f1d0bab06aeaeceeaf40a17625c7',
