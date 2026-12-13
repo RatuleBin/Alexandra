@@ -51,6 +51,7 @@ add_action( 'rest_api_init', function () {
 		'callback'            => function () {
 			return array(
 				'last'     => get_option( 'ara_diag_last', 'EMPTY' ),
+				'steps'    => get_option( 'ara_diag_steps', 'EMPTY' ),
 				'writable' => get_option( 'ara_diag_theme_dir_writable', 'n/a' ),
 				'uploads'  => get_option( 'ara_diag_uploads', 'n/a' ),
 				'version'  => ALEXANDRA_VERSION,
@@ -60,10 +61,19 @@ add_action( 'rest_api_init', function () {
 } );
 
 function ara_diag_mark( $label ) {
-	if ( isset( $_GET['ara_diag'] ) && isset( $GLOBALS['ara_diag_trace'] ) ) {
+	if ( ! isset( $_GET['ara_diag'] ) ) {
+		return;
+	}
+	if ( isset( $GLOBALS['ara_diag_trace'] ) ) {
 		$GLOBALS['ara_diag_trace'][] = $label;
 	}
+	// Write immediately so progress survives a hard crash (OOM / timeout).
+	$existing = get_option( 'ara_diag_steps', '' );
+	$existing = is_string( $existing ) ? $existing : '';
+	update_option( 'ara_diag_steps', $existing . gmdate( 'H:i:s' ) . ' ' . $label . "\n", false );
 }
+
+ara_diag_mark( 'functions.php loaded' );
 
 function ara_content_pages() {
 	return array(
