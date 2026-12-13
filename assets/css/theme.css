@@ -776,8 +776,8 @@ button { cursor: pointer; }
 .healing-hero h2 { max-width: 560px; margin: 18px 0 0; color: #493B53; font-family: 'Newsreader', serif; font-size: 34px; font-weight: 400; line-height: 1.12em; }
 .healing-hero p { max-width: 560px; margin: 24px 0 0; color: #696852; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.5em; }
 .healing-hero-cta { margin-top: 34px; }
-.healing-hero-image { position: relative; z-index: 2; flex: 0 0 47%; width: 47%; min-height: 0; align-self: center; margin: 0; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; box-shadow: 0 32px 60px -22px rgba(73,59,83,.45); }
-.healing-hero-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.healing-hero-image { position: relative; z-index: 2; flex: 0 0 47%; width: 47%; min-height: 520px; align-self: center; margin: 0; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; box-shadow: 0 32px 60px -22px rgba(73,59,83,.45); }
+.healing-hero-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .healing-section { display: flex; gap: 100px; padding: 120px 115px; }
 .healing-reiki { background: #FDFBF7; }
 .healing-soul { background: #EEE8F8; }
