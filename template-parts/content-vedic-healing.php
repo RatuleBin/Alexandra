@@ -17,9 +17,6 @@
 </section>
 
 <section class="vedic-split vedic-what" aria-labelledby="vedic-what-title">
-  <div class="vedic-split-image vedic-what-image">
-    <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/image-1-scaled.png' ); ?>" alt="Alexandra practicing Vedic healing in India" width="1600" height="1217" loading="lazy" decoding="async">
-  </div>
   <div class="vedic-split-content">
     <h2 class="vedic-heading" id="vedic-what-title">What Is Vedic Healing?</h2>
     <p>Vedic Healing is a comprehensive body of energetic practices rooted in the ancient spiritual wisdom of India. These practices work with the mind, breath, sacred sound, energy, and consciousness to support healing, self-awareness, and spiritual development.</p>
