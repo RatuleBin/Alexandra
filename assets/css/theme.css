@@ -1609,6 +1609,39 @@ button { cursor: pointer; }
   .home-hero-right img { height: 360px; }
 }
 
+/* ---- Responsive safeguards for WordPress/editor content across templates ---- */
+:where(.ara-article-body, .simple-content, .legal-inner, .entry-content) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:where(.ara-article-body, .simple-content, .legal-inner, .entry-content) :is(img, video, iframe, embed, object, svg, figure) {
+  max-width: 100%;
+}
+:where(.ara-article-body, .simple-content, .legal-inner, .entry-content) :is(.wp-block-table, table) {
+  max-width: 100%;
+}
+:where(.ara-article-body, .simple-content, .legal-inner, .entry-content) .wp-block-table {
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+:where(.ara-article-body, .simple-content, .legal-inner, .entry-content) table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+}
+:where(.ara-article-body, .simple-content, .legal-inner, .entry-content) pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+@media (max-width: 767px) {
+  :where(.ara-article-body, .simple-content, .legal-inner, .entry-content) :is(.alignleft, .alignright) {
+    float: none;
+    margin-right: 0;
+    margin-left: 0;
+  }
+}
+
 /* ---- Touch-target polish (phones and tablets) ---- */
 @media (max-width: 1024px) {
   .whatsapp-btn { min-height: 44px; padding: 11px 18px; }
