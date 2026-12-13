@@ -77,6 +77,7 @@ The primary menu is hard-coded in `functions.php` (`ara_nav_items()`) and mirror
 - **Navigation** — Podcast moved into the primary menu before Explore and out of the Explore dropdown.
 - **Footer** — only the two school names are set in ALL CAPS; the location line keeps upper- and lower-case lettering.
 - **Podcast page** — rebuilt around the Spiritual Wealth artwork: "The Podcast" eyebrow, "Spiritual Wealth" title, byline, the approved teaching copy, the 155+ episodes / 106 countries / since 2023 stats line, an "Explore the Teachings" section, the Buzzsprout player and Apple Podcasts/Spotify links.
+- **Device support** — audited from 320 px phones to 1440 px desktops and tablets (1180 / 1024 / 980 / 767 / 414 px breakpoints). Every hero, card grid, teaser, footer column and legal layout stacks cleanly, decorative rings are clipped inside their panels, the transparent homepage header clears the hero image, tap targets are at least 44 px, form fields are 16 px so iOS does not zoom on focus, and the mobile drawer uses dynamic viewport height. No element forces horizontal scrolling at 320 px.
 
 ## Notes
 
