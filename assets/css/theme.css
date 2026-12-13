@@ -1025,6 +1025,8 @@ button { cursor: pointer; }
 .vedic-split-content { display: flex; flex: 0 1 53%; width: 53%; min-width: 0; flex-direction: column; justify-content: center; gap: 20px; padding: 90px 101px; }
 .vedic-heading { margin: 0; color: #30263D; font-family: 'Newsreader', serif; font-size: 45px; font-weight: 400; line-height: 1.25em; letter-spacing: -2.2px; }
 .vedic-split-content p { margin: 0; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 400; line-height: 1.85em; }
+.vedic-what-figure { margin: 32px 0 0; }
+.vedic-what-figure img { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; border-radius: 16px; box-shadow: 0 18px 44px rgba(73,59,83,.18); }
 .vedic-why { flex-direction: row-reverse; }
 
 .vedic-training { display: flex; gap: 80px; padding: 115px 101px 125px; background: #EEE8F8; }
