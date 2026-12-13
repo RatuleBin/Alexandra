@@ -1553,7 +1553,7 @@ button { cursor: pointer; }
   .mobile-nav-link.sub, .mobile-nav-inner .sub-menu a { padding-left: 14px; }
   .ara-blog-filters a { padding: 10px 16px; }
   .footer-links { gap: 10px 24px; }
-  .footer-links a { padding: 8px 0; line-height: 22px; }
+  .footer-links a { padding: 11px 0; line-height: 22px; }
   .journey-card .card-link, .ara-card-read { min-height: 44px; }
 
   /* 16px prevents iOS zoom-on-focus */
@@ -1569,4 +1569,24 @@ button { cursor: pointer; }
   .podcast-title { font-size: 52px; }
   .podcast-word { font-size: 34px; }
   .home-hero-right img { height: 360px; }
+}
+
+/* ---- Touch-target polish (phones and tablets) ---- */
+@media (max-width: 1024px) {
+  .whatsapp-btn { min-height: 44px; padding: 11px 18px; }
+  .newsletter-form input[type='email'] { min-height: 44px; padding: 10px 0; }
+  .newsletter-form button { display: inline-flex; min-height: 44px; align-items: center; }
+  .ara-comment-form input:not([type=checkbox]), .ara-comment-form textarea { min-height: 44px; }
+  .ara-comment-form .submit, .ara-comment-form button[type='submit'] { min-height: 44px; padding: 10px 20px; }
+  .ara-card-category { padding: 4px 0; }
+  .ara-article-back { padding: 8px 0; }
+  .btn-outline, .mobile-nav-toggle { min-height: 44px; }
+  .legal-return a, .legal-toc-top { min-height: 44px; display: inline-flex; align-items: center; }
+  .footer-links a { padding: 11px 0; line-height: 22px; }
+  .mobile-nav-link, .mobile-nav-inner a { padding: 13px 0; }
+  .ara-blog-filters a { min-height: 44px; }
+
+  /* 16px form text stops Safari zooming the page on focus */
+  input, select, textarea, .newsletter-form input[type='email'], .newsletter-form button,
+  .ara-comment-form input:not([type=checkbox]), .ara-comment-form textarea { font-size: 16px; }
 }
