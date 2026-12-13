@@ -37,7 +37,7 @@
   </div>
   <div class="journey-grid">
     <article class="journey-card">
-      <div class="journey-card-image"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/photo-1528319725582-ddc096101511cropentropycstinysrgbfitcropfmjpgq85w1400ext-1.jpg" alt="Reiki training and healing" loading="lazy"></div>
+      <div class="journey-card-image"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/photo-1528319725582-ddc096101511cropentropycstinysrgbfitcropfmjpgq85w1400ext-1.jpg" alt="Reiki training and healing" loading="lazy" width="1400" height="933" decoding="async"></div>
       <div class="journey-card-overlay"></div>
       <div class="journey-card-body">
         <div>
@@ -48,7 +48,7 @@
       </div>
     </article>
     <article class="journey-card">
-      <div class="journey-card-image"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/photo-1611934180042-da791b4091e7cropentropycstinysrgbfitcropfmjpgq85w1200ext-1.jpg" alt="Private healing session" loading="lazy"></div>
+      <div class="journey-card-image"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/photo-1611934180042-da791b4091e7cropentropycstinysrgbfitcropfmjpgq85w1200ext-1.jpg" alt="Private healing session" loading="lazy" width="1200" height="798" decoding="async"></div>
       <div class="journey-card-overlay"></div>
       <div class="journey-card-body">
         <div>
@@ -59,7 +59,7 @@
       </div>
     </article>
     <article class="journey-card">
-      <div class="journey-card-image"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/image_main-3.png" alt="Vedic healing practices" loading="lazy"></div>
+      <div class="journey-card-image"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/image_main-3.png" alt="Vedic healing practices" loading="lazy" width="1065" height="1400" decoding="async"></div>
       <div class="journey-card-overlay"></div>
       <div class="journey-card-body">
         <div>
@@ -72,7 +72,7 @@
       </div>
     </article>
     <article class="journey-card">
-      <div class="journey-card-image"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/photo-1522075782449-e45a34f1ddfbcropentropycstinysrgbfitcropfmjpgq85w1100ext-2.jpg" alt="Spiritual mentorship" loading="lazy"></div>
+      <div class="journey-card-image"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/photo-1522075782449-e45a34f1ddfbcropentropycstinysrgbfitcropfmjpgq85w1100ext-2.jpg" alt="Spiritual mentorship" loading="lazy" width="1100" height="733" decoding="async"></div>
       <div class="journey-card-overlay"></div>
       <div class="journey-card-body">
         <div>
@@ -83,7 +83,7 @@
       </div>
     </article>
     <article class="journey-card">
-      <div class="journey-card-image"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/photo-1778694276944-66df489166e6.jpg" alt="Sacred sound gathering" loading="lazy"></div>
+      <div class="journey-card-image"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/photo-1778694276944-66df489166e6.jpg" alt="Sacred sound gathering" loading="lazy" width="900" height="1350" decoding="async"></div>
       <div class="journey-card-overlay"></div>
       <div class="journey-card-body">
         <div>
@@ -94,7 +94,7 @@
       </div>
     </article>
     <article class="journey-card">
-      <div class="journey-card-image"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/photo-1504448252408-b32799ff32f3.jpg" alt="Pilgrimage to India" loading="lazy"></div>
+      <div class="journey-card-image"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/photo-1504448252408-b32799ff32f3.jpg" alt="Pilgrimage to India" loading="lazy" width="900" height="675" decoding="async"></div>
       <div class="journey-card-overlay"></div>
       <div class="journey-card-body">
         <div>
@@ -109,7 +109,7 @@
 
 <section class="about-teaser">
   <div class="about-teaser-left about-teaser-image">
-    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/image_main-4.png" alt="Alexandra Savithri Amba" loading="lazy">
+    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/image_main-4.png" alt="Alexandra Savithri Amba" loading="lazy" width="1065" height="1400" decoding="async">
     <div class="stat-block"><span class="stat-num">35+</span><span class="stat-label">years on the path</span></div>
   </div>
   <div class="about-teaser-right">
@@ -145,7 +145,7 @@
 </section>
 
 <section class="podcast-teaser">
-  <div class="podcast-left podcast-art" aria-label="Spiritual Wealth with Alexandra Savithri">
+  <div class="podcast-left podcast-art" role="img" aria-label="Spiritual Wealth podcast artwork with Alexandra Savithri">
     <span class="podcast-ring podcast-ring-outer" aria-hidden="true"></span>
     <span class="podcast-ring podcast-ring-inner" aria-hidden="true"></span>
     <span class="podcast-word">Spiritual</span>
@@ -161,7 +161,7 @@
   </div>
 </section>
 
-<section class="sanskrit-banner">
+<section class="sanskrit-banner" aria-label="Sanskrit blessing">
   <div class="sanskrit-card">
     <p class="sanskrit">Lokāḥ Samastāḥ Sukhino Bhavantu</p>
     <p class="translation">May all the beings in all the worlds be happy.</p>
