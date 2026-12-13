@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ALEXANDRA_VERSION', '1.2.0' );
+define( 'ALEXANDRA_VERSION', '1.2.1' );
 
 function ara_content_pages() {
 	return array(
@@ -1231,27 +1231,55 @@ function ara_render_content( $slug ) {
 			get_template_part( 'template-parts/content', $slug );
 			return;
 		}
-		// A known bundled page whose stored content has lost its structure (for
-		// instance, it was reduced to a single hero image) should fall back to the
-		// canonical bundled template so the page always renders in full.
-		$marker = ara_content_marker( $slug );
-		if ( $marker && ara_is_degenerate_content( $post->post_content ) ) {
+
+		// Curated pages ship a canonical layout in the theme. Stored copies can be
+		// damaged (reduced to a single image) or contain markup that errors while
+		// rendering, which left pages like /vedic-healing/ showing only a hero
+		// image or failing outright. Render the bundled layout instead so these
+		// pages always display in full.
+		$bundled = ara_has_bundled_layout( $slug ) && apply_filters( 'ara_use_bundled_layout', true, $slug, $post );
+		if ( $bundled ) {
 			get_template_part( 'template-parts/content', $slug );
 			return;
 		}
+
 		// These bundled layouts already contain their paragraphs; avoid extra ones from wpautop.
+		$marker = ara_content_marker( $slug );
 		$structured = $marker && false !== strpos( $post->post_content, $marker );
 		$autop = $structured ? has_filter( 'the_content', 'wpautop' ) : false;
 		if ( false !== $autop ) {
 			remove_filter( 'the_content', 'wpautop', $autop );
 		}
+		ob_start();
 		the_content();
+		$rendered = ob_get_clean();
 		if ( false !== $autop ) {
 			add_filter( 'the_content', 'wpautop', $autop );
 		}
+
+		// A stored page that renders to nothing but an image (or almost no text)
+		// is broken; fall back to the canonical bundled layout.
+		if ( $marker && ara_is_degenerate_content( $rendered ) ) {
+			$rendered = '';
+		}
+		if ( '' === $rendered ) {
+			get_template_part( 'template-parts/content', $slug );
+			return;
+		}
+		echo $rendered;
 		return;
 	}
 	get_template_part( 'template-parts/content', $slug );
+}
+
+/**
+ * Whether the theme ships a bundled layout for a slug.
+ */
+function ara_has_bundled_layout( $slug ) {
+	if ( ! is_string( $slug ) || '' === $slug || ! preg_match( '/\A[a-z0-9-]+\z/', $slug ) ) {
+		return false;
+	}
+	return is_readable( get_template_directory() . '/template-parts/content-' . $slug . '.php' );
 }
 
 function ara_newsletter_message( $state ) {
