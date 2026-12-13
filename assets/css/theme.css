@@ -1660,3 +1660,163 @@ button { cursor: pointer; }
   input, select, textarea, .newsletter-form input[type='email'], .newsletter-form button,
   .ara-comment-form input:not([type=checkbox]), .ara-comment-form textarea { font-size: 16px; }
 }
+/* ===== ABOUT: STUDIES IN VEDIC HEALING ===== */
+.about-studies {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(132deg, #F5F0FA 0%, #EEE8F8 48%, #F8F5FB 100%);
+}
+.about-studies::before,
+.about-studies::after {
+  position: absolute;
+  top: 150px;
+  right: -170px;
+  z-index: -1;
+  width: 520px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(149,114,176,.18);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+.about-studies::after {
+  top: 205px;
+  right: -115px;
+  width: 410px;
+  border-color: rgba(149,114,176,.13);
+}
+.about-studies-heading {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 58px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(73,59,83,.18);
+}
+.about-studies-heading .about-eyebrow {
+  align-self: center;
+  margin: 0;
+}
+.about-studies-heading .about-section-title {
+  font-size: clamp(46px, 5.2vw, 66px);
+  letter-spacing: -2px;
+}
+.about-studies-columns {
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  gap: clamp(44px, 7vw, 96px);
+}
+.about-studies-feature,
+.about-studies-copy {
+  min-width: 0;
+}
+.about-studies-feature .about-feature-intro {
+  font-size: clamp(30px, 3.25vw, 43px);
+  line-height: 1.2;
+}
+.about-studies-photo {
+  max-width: 480px;
+  margin-top: 42px;
+}
+.about-studies-photo img {
+  border-radius: 48% 48% 18px 18px;
+  box-shadow: 0 30px 58px -24px rgba(48,38,61,.42);
+}
+.about-studies-copy {
+  max-width: 700px;
+}
+.about-studies-copy p {
+  margin-bottom: 24px;
+}
+.about-studies-copy p:first-child {
+  color: #493B53;
+  font-family: 'Newsreader', serif;
+  font-size: 19px;
+  line-height: 1.7;
+}
+.about-studies-closing {
+  display: grid;
+  grid-template-columns: minmax(150px, .38fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  max-width: 1100px;
+  margin: 66px 0 0;
+  padding: 30px 34px;
+  border: 1px solid rgba(149,114,176,.2);
+  border-left: 3px solid #85609E;
+  background: rgba(253,251,247,.78);
+  box-shadow: 0 16px 38px rgba(48,38,61,.055);
+}
+.about-studies-closing-label {
+  margin: 3px 0 0;
+  color: #70578A;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.about-studies-closing-copy {
+  margin: 0;
+  color: #493B53;
+  font-family: 'Newsreader', serif;
+  font-size: 18px;
+  line-height: 1.7;
+}
+@media (max-width: 1024px) {
+  .about-studies-heading {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 42px;
+    padding-bottom: 22px;
+  }
+  .about-studies-heading .about-eyebrow {
+    align-self: start;
+  }
+  .about-studies-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 42px;
+  }
+  .about-studies-feature .about-feature-intro {
+    max-width: 780px;
+  }
+  .about-studies-photo {
+    margin-top: 34px;
+  }
+  .about-studies-closing {
+    margin-top: 48px;
+  }
+}
+@media (max-width: 767px) {
+  .about-studies::before {
+    top: 240px;
+    right: -255px;
+    width: 360px;
+  }
+  .about-studies::after {
+    top: 282px;
+    right: -215px;
+    width: 275px;
+  }
+  .about-studies-heading .about-section-title {
+    font-size: 42px;
+    letter-spacing: -1px;
+  }
+  .about-studies-feature .about-feature-intro {
+    font-size: 31px;
+  }
+  .about-studies-photo {
+    max-width: 360px;
+  }
+  .about-studies-closing {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 38px;
+    padding: 24px;
+  }
+  .about-studies-closing-copy {
+    font-size: 17px;
+  }
+}

@@ -40,10 +40,10 @@
   </div>
 </section>
 
-<section class="about-studies">
+<section class="about-studies" aria-labelledby="about-studies-title">
   <div class="about-section-head about-studies-heading">
     <div class="about-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">South India, 1998</span></div>
-    <h2 class="about-section-title">Studies in <em>Vedic Healing</em></h2>
+    <h2 class="about-section-title" id="about-studies-title">Studies in <em>Vedic Healing</em></h2>
   </div>
   <div class="about-studies-columns">
     <div class="about-studies-feature">
@@ -61,7 +61,10 @@
       <p>These years of study, initiation, and sustained spiritual practice profoundly shaped her understanding of the soul, the self, and the spiritual journey. In Los Angeles, she continued offering Vedic Healing courses and leading meditation, mantra, and sacred sound gatherings.</p>
     </div>
   </div>
-  <p class="about-studies-closing">The practices Alexandra learned and embraced in India became the foundation for her work with sacred sound. Rather than approaching sound as a separate healing modality, Alexandra draws upon her years of mantra, meditation, Vedic Healing practice, and Reiki, weaving these traditions together in immersive group experiences. Her gatherings today incorporate a personal collection of antique and traditional bells from India.</p>
+  <div class="about-studies-closing">
+    <p class="about-studies-closing-label">From study to practice</p>
+    <p class="about-studies-closing-copy">The practices Alexandra learned and embraced in India became the foundation for her work with sacred sound. Rather than approaching sound as a separate healing modality, Alexandra draws upon her years of mantra, meditation, Vedic Healing practice, and Reiki, weaving these traditions together in immersive group experiences. Her gatherings today incorporate a personal collection of antique and traditional bells from India.</p>
+  </div>
 </section>
 
 <section class="about-today">
