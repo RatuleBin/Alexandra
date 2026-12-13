@@ -1,0 +1,144 @@
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var preference = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var observer = null;
+  var progress = null;
+  var progressFrame = 0;
+  var revealTimers = [];
+  var revealNodes = [];
+
+  var groups = [
+    { selector: '.journey-top-left, .testimonials-header, .stay-connected-heading, .stay-connected-content, .sanskrit-card, .closing-quote, .gatherings-quote, .mentorship-cta, .reiki-training-header, .reiki-circles-heading, .reiki-circles-copy, .reiki-disclaimer-heading, .reiki-disclaimer-copy, .vedic-temple-heading, .vedic-temple-copy, .vedic-preserving-heading, .vedic-preserving-copy, .podcast-about > div, .podcast-episodes-heading, .ara-related h2' },
+    { selector: '.journey-card, .testimonial-card, .ara-card, .reiki-option, .reiki-testimonial, .cta-card', stagger: 75 },
+    { selector: '.about-teaser-left, .about-studies-heading, .about-today-heading, .vedic-what-image, .reiki-about-heading, .pilgrimage-since', direction: 'left' },
+    { selector: '.reiki-about-copy, .pilgrimage-story-copy', direction: 'right' },
+    { selector: '.about-teaser-right, .about-studies-copy, .about-today-copy, .podcast-right, .vedic-why-image, .vedic-split-content' },
+    { selector: '.podcast-left, .about-early-intro, .about-early-copy, .healing-info, .healing-testimonial-card, .gatherings-practices .col.narrow, .gatherings-special .col, .reiki-level, .reiki-options > .section-heading, .reiki-testimonials > .section-heading, .reiki-dedication, .vedic-training-intro, .mentorship-invitation-grid > *, .mentorship-rebirth-grid > *, .mentorship-rebirth-note, .mentorship-why > *, .mentorship-works > *, .pilgrimage-quotes-grid > *' },
+    { selector: '.practice-item, .vedic-training-list li', stagger: 55 }
+  ];
+
+  function isReduced() {
+    return preference && preference.matches;
+  }
+
+  function reveal(element) {
+    if (element) element.classList.add('ara-revealed');
+  }
+
+  function clearReveals() {
+    if (observer) observer.disconnect();
+    observer = null;
+    revealTimers.forEach(function (timer) { window.clearTimeout(timer); });
+    revealTimers = [];
+    revealNodes.forEach(reveal);
+    root.classList.remove('ara-motion-ready');
+  }
+
+  function setupReveals() {
+    if (isReduced() || !('IntersectionObserver' in window) || observer) return;
+
+    var selected = new Set();
+    var candidates = [];
+    groups.forEach(function (group) {
+      var elements = document.querySelectorAll('main ' + group.selector.split(',').map(function (selector) { return selector.trim(); }).join(', main '));
+      elements.forEach(function (element, index) {
+        if (selected.has(element) || element.closest('[data-ara-motion="off"]')) return;
+        selected.add(element);
+        var delay = group.stagger ? (index % 3) * group.stagger : 0;
+        candidates.push({ element: element, direction: group.direction || 'up', delay: delay });
+      });
+    });
+
+    if (!candidates.length) return;
+    try {
+      var currentObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var element = entry.target;
+          var delay = Number(element.getAttribute('data-ara-delay')) || 0;
+          currentObserver.unobserve(element);
+          if (delay) revealTimers.push(window.setTimeout(function () { reveal(element); }, delay));
+          else reveal(element);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      observer = currentObserver;
+    } catch (error) {
+      observer = null;
+      return;
+    }
+
+    candidates.forEach(function (item) {
+      var element = item.element;
+      element.setAttribute('data-ara-reveal', item.direction);
+      element.setAttribute('data-ara-delay', String(item.delay));
+      if (revealNodes.indexOf(element) === -1) revealNodes.push(element);
+      var rect = element.getBoundingClientRect();
+      if (rect.height > 0 && rect.top < window.innerHeight * 0.9 && rect.bottom > 0) reveal(element);
+      else observer.observe(element);
+    });
+    root.classList.add('ara-motion-ready');
+  }
+
+  function scrollProgress() {
+    progressFrame = 0;
+    if (!progress) return;
+    var range = Math.max(0, root.scrollHeight - window.innerHeight);
+    if (range < 200 || isReduced()) {
+      progress.classList.remove('is-scrolling');
+      progress.hidden = true;
+      return;
+    }
+    progress.hidden = false;
+    var ratio = Math.min(1, Math.max(0, window.scrollY / range));
+    progress.style.setProperty('--ara-scroll-progress', String(ratio));
+    progress.classList.toggle('is-scrolling', window.scrollY > 24);
+  }
+
+  function scheduleProgress() {
+    if (progressFrame || !progress) return;
+    progressFrame = window.requestAnimationFrame(scrollProgress);
+  }
+
+  function setupProgress() {
+    if (progress || !window.requestAnimationFrame) return;
+    progress = document.createElement('div');
+    progress.className = 'ara-scroll-progress';
+    progress.setAttribute('aria-hidden', 'true');
+    progress.hidden = true;
+    var bar = document.createElement('span');
+    progress.appendChild(bar);
+    document.body.appendChild(progress);
+    window.addEventListener('scroll', scheduleProgress, { passive: true });
+    window.addEventListener('resize', scheduleProgress, { passive: true });
+    window.addEventListener('load', scheduleProgress, { once: true });
+    scheduleProgress();
+  }
+
+  function onPreferenceChange() {
+    if (isReduced()) clearReveals();
+    else setupReveals();
+    scheduleProgress();
+  }
+
+  function init() {
+    if (!document.querySelector('main')) return;
+    setupReveals();
+    setupProgress();
+    document.addEventListener('focusin', function (event) {
+      var element = event.target && event.target.closest ? event.target.closest('[data-ara-reveal]') : null;
+      if (element) {
+        if (observer) observer.unobserve(element);
+        reveal(element);
+      }
+    });
+    if (preference) {
+      if (preference.addEventListener) preference.addEventListener('change', onPreferenceChange);
+      else if (preference.addListener) preference.addListener(onPreferenceChange);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+}());
