@@ -20,16 +20,18 @@ The repository root is the theme; there is no extra theme directory to unpack.
 ├── archive.php / 404.php / search.php / sidebar.php
 ├── template-parts/
 │   └── content-<slug>.php    # Verbatim content of every original page & post
+├── inc/media.php             # Local avatars and background Media Library import
 ├── assets/
 │   ├── css/theme.css         # All original shared + page + home styles (no data lost)
 │   ├── css/motion.css        # Progressive scroll reveals and hover effects
 │   ├── js/nav.js             # Navigation, filters and newsletter behavior
 │   ├── js/legal.js           # "On this page" table of contents + scroll spy for legal pages
 │   ├── js/motion.js          # Scroll reveals and reading progress
-│   ├── images/               # Every original image plus the favicon set
+│   ├── images/               # Every original image, the local avatar fallback and the favicon set
 │   └── fonts/                # DM Sans + Newsreader (ttf + woff2)
 ├── content/
-│   └── alexandra-content.xml # WXR import — loads all pages/posts into the DB
+│   ├── alexandra-content.xml # WXR import — loads all pages/posts into the DB
+│   └── image-manifest.json   # Image titles, alt text and usage for Media Library
 └── README.md
 ```
 
@@ -51,6 +53,13 @@ The original site was exported as a static HTML workspace. This theme keeps **ev
 4. The theme renders correctly even **without** the import because each page falls back to its `template-parts/content-<slug>.php`. The bundled links also work with WordPress’s default permalink setting; if you import the content, edits made in WordPress are displayed instead of the bundled copy.
 5. Existing installations that imported unmodified bundled content receive the refreshed Mentorship, Pilgrimages, Podcast, Digital Offerings, Blog, Privacy Policy, Terms & Conditions, Vedic Healing hero and six journal posts automatically, alongside the prior Reiki and Vedic Healing updates. Only exact bundled content is migrated; custom WordPress editor content and titles are preserved. No re-import is necessary. Fresh imports also include the journal categories, tags and comment settings.
 6. The Blog page always renders the theme's dynamic listing, so its layout updates on upgrade without editing the page in WordPress.
+
+## Images and the old website
+
+- The 35 original image files are already in this repository. This includes 23 directly referenced filenames and 12 additional original logo/size/JPEG variants. The theme and WXR reference these from the new WordPress installation, not from the old website. No original file is modified or renamed.
+- The theme also includes `author-avatar.png`, a neutral local avatar. The original journal markup pointed to Gravatar rather than an old-site photo; its image could not be retrieved. The bundled avatar is used instead for the journal author and for native comment avatars on the public site (custom avatar plugins can override it). The Spotify podcast player is still an external embed; it is not a site photo.
+- On activation or an administrator’s next dashboard visit, WordPress schedules a copy of all 36 images into **Media → Library**. It processes small batches in the background; opening Media → Library also advances a batch. It does not overwrite existing uploads or re-import deleted attachments. The theme continues to serve the bundled originals even if the upload directory is unavailable. If an import fails, WordPress retries and shows a warning on the Media Library screen.
+- Existing imported journal posts automatically replace only the known Gravatar author avatar, preserving custom editor content. The WXR and fallback templates already reference the local avatar. The website does not need the old site to remain online for its photos.
 
 ## Navigation
 

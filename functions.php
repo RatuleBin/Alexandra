@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ALEXANDRA_VERSION', '1.0.9' );
+define( 'ALEXANDRA_VERSION', '1.1.0' );
 
 function ara_content_pages() {
 	return array(
@@ -243,6 +243,68 @@ function ara_blog_custom_card( $post ) {
 	return $card;
 }
 
+function ara_local_avatar_url() {
+	return get_template_directory_uri() . '/assets/images/author-avatar.png';
+}
+
+function ara_bundled_gravatar_url( $url ) {
+	return is_string( $url ) && (bool) preg_match( '~^(?:https?:)?//(?:[a-z0-9-]+\.)?gravatar\.com/avatar/51acb7ceaa3e998e5faf64d2f54a86f921d70475c901d405effe1b11367f71b4(?:\.[a-z0-9]+)?(?:[?#].*)?$~i', $url );
+}
+
+function ara_localize_bundled_avatar( $content, $replacement = null ) {
+	if ( ! is_string( $content ) || false === stripos( $content, 'gravatar.com' ) ) {
+		return $content;
+	}
+	if ( null === $replacement ) {
+		$replacement = ara_local_avatar_url();
+	}
+	return preg_replace_callback( '~<img\b[^>]*>~i', function ( $match ) use ( $replacement ) {
+		$tag = $match[0];
+		if ( ara_bundled_gravatar_url( ara_html_attribute( $tag, 'src' ) ) ) {
+			$tag = ara_set_html_attribute( $tag, 'src', $replacement );
+		}
+		foreach ( array( 'srcset', 'data-src', 'data-srcset' ) as $attribute ) {
+			$value = ara_html_attribute( $tag, $attribute );
+			if ( ! $value || false === stripos( $value, 'gravatar.com' ) ) {
+				continue;
+			}
+			$updated = preg_replace_callback( '~(?:https?:)?//(?:[a-z0-9-]+\.)?gravatar\.com/avatar/51acb7ceaa3e998e5faf64d2f54a86f921d70475c901d405effe1b11367f71b4(?:\.[a-z0-9]+)?(?:[?#][^,\s<>"\']*)?~i', function () use ( $replacement ) {
+				return $replacement;
+			}, $value );
+			if ( $updated !== $value ) {
+				$tag = ara_set_html_attribute( $tag, $attribute, $updated );
+			}
+		}
+		return $tag;
+	}, $content );
+}
+
+function ara_persist_bundled_avatar( $post ) {
+	if ( ! $post instanceof WP_Post || ! isset( ara_content_posts()[ ara_canonical_content_slug( $post ) ] ) ) {
+		return;
+	}
+	$old = $post->post_content;
+	$new = ara_localize_bundled_avatar( $old, '/wp-content/themes/alexandra/assets/images/author-avatar.png' );
+	if ( $old === $new ) {
+		return;
+	}
+	$fresh = get_post( $post->ID );
+	if ( ! $fresh || $fresh->post_content !== $old ) {
+		return;
+	}
+	$priority = has_filter( 'content_save_pre', 'wp_filter_post_kses' );
+	if ( false !== $priority ) {
+		remove_filter( 'content_save_pre', 'wp_filter_post_kses', $priority );
+	}
+	try {
+		wp_update_post( wp_slash( array( 'ID' => $fresh->ID, 'post_content' => $new ) ), true );
+	} finally {
+		if ( false !== $priority ) {
+			add_filter( 'content_save_pre', 'wp_filter_post_kses', $priority );
+		}
+	}
+}
+
 function ara_blog_article_header( $slug ) {
 	$articles = ara_blog_articles();
 	if ( ! isset( $articles[ $slug ] ) ) {
@@ -253,7 +315,7 @@ function ara_blog_article_header( $slug ) {
 	$blog = esc_url( ara_content_url( 'blog' ) );
 	$category = esc_url( ara_blog_taxonomy_url( 'category', $article['category'] ) );
 	$image = esc_url( get_template_directory_uri() . '/assets/images/' . $article['image'] );
-	$avatar = 'https://secure.gravatar.com/avatar/51acb7ceaa3e998e5faf64d2f54a86f921d70475c901d405effe1b11367f71b4?s=96&amp;d=mm&amp;r=g';
+	$avatar = ara_local_avatar_url();
 	$title = ara_blog_post_title( $slug );
 	$date = ara_blog_post_date( $slug );
 	return '<header class="ara-article-header"><a class="ara-article-back" href="' . $blog . '"><span aria-hidden="true">&larr;</span> All articles</a><a class="ara-card-category" href="' . $category . '">' . esc_html( $categories[ $article['category'] ] ) . '</a><h1 id="ara-article-title">' . esc_html( $title ) . '</h1><p class="ara-article-excerpt">' . esc_html( $article['excerpt'] ) . '</p><div class="ara-article-meta"><img src="' . esc_url( $avatar ) . '" alt="" width="36" height="36" loading="lazy"><span>admin</span><time datetime="' . esc_attr( $date['iso'] ) . '">' . esc_html( $date['display'] ) . '</time><span>1 min read</span></div><img class="ara-article-feature" src="' . $image . '" alt="' . esc_attr( $article['alt'] ) . '" decoding="async"></header>';
@@ -897,6 +959,7 @@ function ara_fix_imported_content( $content ) {
 		return 'href=' . $match[1] . esc_url( $append_suffix( home_url( '/' ), isset( $match[2] ) ? $match[2] : '' ) ) . $match[1];
 	}, $content );
 	$content = preg_replace( '!(?:https?://[^/"\']+)?(?:/[a-z0-9._~%-]+)*/wp-content/themes/alexandra/assets/!i', esc_url_raw( get_template_directory_uri() ) . '/assets/', $content );
+	$content = ara_localize_bundled_avatar( $content );
 	return ara_refresh_imported_blog_markup( $content );
 }
 
@@ -908,6 +971,7 @@ function ara_bundled_content_fingerprint( $content ) {
 	}
 	$content = preg_replace( '/<!--.*?-->/s', '', $content );
 	$content = preg_replace( '!(?:https?://[^/"\']+)?(?:/[a-z0-9._~%-]+)*/wp-content/themes/alexandra/assets/!i', '/wp-content/themes/alexandra/assets/', $content );
+	$content = ara_localize_bundled_avatar( $content, '/wp-content/themes/alexandra/assets/images/author-avatar.png' );
 	$content = html_entity_decode( $content, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 	$content = preg_replace( '/[\s\p{Z}]+/u', ' ', $content );
 	return is_string( $content ) ? hash( 'sha256', trim( $content ) ) : '';
@@ -1087,6 +1151,7 @@ function ara_migrate_bundled_editor() {
 		if ( in_array( $slug, ara_migratable_content_slugs(), true ) ) {
 			ara_migrate_legacy_bundled_content( $post, $slug );
 		}
+		ara_persist_bundled_avatar( $post );
 	}
 }
 add_action( 'load-post.php', 'ara_migrate_bundled_editor' );
@@ -1099,6 +1164,7 @@ function ara_render_content( $slug ) {
 	}
 	$post = get_post();
 	if ( $post && $post->ID && ara_current_slug() === $slug && trim( $post->post_content ) !== '' && is_singular() ) {
+		ara_persist_bundled_avatar( $post );
 		if ( in_array( $slug, ara_migratable_content_slugs(), true ) && ara_is_legacy_bundled_content( $slug, $post->post_content ) ) {
 			ara_migrate_legacy_bundled_content( $post, $slug );
 			get_template_part( 'template-parts/content', $slug );
@@ -1272,3 +1338,5 @@ function alexandra_widgets() {
 	) );
 }
 add_action( 'widgets_init', 'alexandra_widgets' );
+
+require_once get_template_directory() . '/inc/media.php';
