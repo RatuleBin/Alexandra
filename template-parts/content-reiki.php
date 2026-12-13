@@ -127,7 +127,7 @@
         <p class="reiki-option-level">Reiki Level I, Level II, and Mastership</p>
         <div class="reiki-option-copy"><p>Reiki Levels I and II are offered both in person in Los Angeles and live online, combining instruction, initiation, hands-on practice, guided study, and ongoing support. Reiki Mastership training is arranged individually.</p><p>Private and group training can also be arranged at other locations by invitation.</p></div>
       </div>
-      <div class="reiki-option-action"><a class="btn-pill" href="mailto:hello@americanreikiacademy.com?subject=Reiki%20Training%20Inquiry"><span>Inquire About Reiki Training</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+      <div class="reiki-option-action"><a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=Reiki%20Training%20Inquiry"><span>Inquire About Reiki Training</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
     </article>
     <article class="reiki-option">
       <div>
@@ -136,7 +136,7 @@
         <p class="reiki-option-level">Reiki Level I</p>
         <div class="reiki-option-copy"><p>Study Reiki Level I at your own pace through a comprehensive online course, with Reiki initiation provided upon completion via Zoom or in person.</p></div>
       </div>
-      <div class="reiki-option-action"><a class="btn-pill" href="mailto:hello@americanreikiacademy.com?subject=Digital%20Reiki%20Level%20I%20Waitlist"><span>Join the Digital Reiki Level I Waitlist</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+      <div class="reiki-option-action"><a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=Digital%20Reiki%20Level%20I%20Waitlist"><span>Join the Digital Reiki Level I Waitlist</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
     </article>
   </div>
 </section>
@@ -148,7 +148,7 @@
   </div>
   <div class="reiki-circles-copy">
     <div class="body-text"><p>We offer Reiki Healing Circles where practitioners and students come together to exchange Reiki, practice their skills, ask questions, and enjoy the experience of giving and receiving healing in a group setting.</p><p aria-hidden="true">&nbsp;</p><p>These gatherings offer an opportunity to reconnect with Reiki, continue learning, and experience the collective healing energy of the group.</p></div>
-    <div class="reiki-circles-action"><a class="btn-pill" href="mailto:hello@americanreikiacademy.com?subject=Be%20Notified%20of%20Upcoming%20Reiki%20Gatherings%20"><span>Be notified of upcoming Reiki Healing Circles</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+    <div class="reiki-circles-action"><a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=Be%20Notified%20of%20Upcoming%20Reiki%20Gatherings%20"><span>Be notified of upcoming Reiki Healing Circles</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
   </div>
 </section>
 

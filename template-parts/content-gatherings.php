@@ -90,7 +90,7 @@
           <p class="cta-card-desc">Receive announcements for future meditation, mantra, and sacred sound experiences.</p>
         </div>
         <div class="cta-card-bottom">
-          <a class="btn-pill" href="mailto:hello@americanreikiacademy.com?subject=Upcoming%20Gatherings">
+          <a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=Upcoming%20Gatherings">
             <span>Be Notified of Upcoming Gatherings</span>
             <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
@@ -103,7 +103,7 @@
           <p class="cta-card-desc">I am also available to lead meditation, mantra chanting, and sacred sound gatherings for private groups, retreats, wellness centers, and organizations.</p>
         </div>
         <div class="cta-card-bottom">
-          <a class="btn-pill" href="mailto:hello@americanreikiacademy.com?subject=Private%20Gathering%20Inquiry">
+          <a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=Private%20Gathering%20Inquiry">
             <span>Inquire About a Private Gathering</span>
             <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>

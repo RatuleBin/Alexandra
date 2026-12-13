@@ -156,7 +156,10 @@ button { cursor: pointer; }
 .hero-orbit { position: absolute; top: 120px; right: -75px; width: 170px; height: 170px; border: 1px solid rgba(247,242,233,.55); border-radius: 50%; pointer-events: none; }
 .hero-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 26px; color: #493B53; font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: 1.6px; text-transform: uppercase; }
 .hero-eyebrow .line { width: 30px; height: 1px; flex: 0 0 30px; background: #696852; }
-.home-hero h1 { max-width: 760px; margin: 0; color: #493B53; font-family: 'Newsreader', serif; font-size: 44px; font-weight: 400; line-height: 1.12em; letter-spacing: -1px; }
+.hero-eyebrow-items { display: flex; flex-wrap: wrap; align-items: center; }
+.hero-eyebrow-items > span { display: inline-flex; align-items: center; white-space: nowrap; }
+.hero-eyebrow-items > span + span::before { margin: 0 .55em; color: inherit; content: '\00b7'; }
+.home-hero h1 { max-width: 760px; margin: 0; color: #493B53; font-family: 'Newsreader', serif; font-size: 52px; font-weight: 400; line-height: 1.1em; letter-spacing: -1.2px; }
 .home-hero h1 em { color: #85609E; font-style: italic; }
 .founder-lines { max-width: 720px; margin: 18px 0 20px; padding: 0 0 18px; border-bottom: 1px solid rgba(73,59,83,.18); color: #000; }
 .founder-lines p { margin: 0; color: #000; font-family: 'Newsreader', serif; font-size: 18px; line-height: 1.55; }
@@ -209,6 +212,9 @@ button { cursor: pointer; }
 .stat-block { position: absolute; right: -72px; bottom: 70px; z-index: 3; display: flex; width: 145px; min-height: 134px; flex-direction: column; align-items: center; justify-content: center; padding: 43px 10px; border-radius: 50%; background: #fff; color: #493B53; text-align: center; }
 .stat-num { display: block; color: #493B53; font-family: 'Newsreader', serif; font-size: 34px; font-weight: 400; line-height: 1em; letter-spacing: 0; }
 .stat-label { display: block; margin-top: 4px; color: #493B53; font-family: 'DM Sans', sans-serif; font-size: 8px; font-weight: 400; line-height: 1.3em; letter-spacing: .8px; text-transform: uppercase; white-space: nowrap; }
+.about-teaser-panel { position: relative; flex: 0 0 48%; width: 48%; min-height: 750px; background: #EEE8F8; }
+.about-teaser-ring { position: absolute; top: 50%; left: 50%; width: min(78%, 430px); aspect-ratio: 1; border: 1px solid rgba(149,114,176,.22); border-radius: 50%; transform: translate(-50%,-50%); }
+.about-teaser-ring::after { position: absolute; top: 50%; left: 50%; width: 62%; aspect-ratio: 1; border: 1px solid rgba(149,114,176,.16); border-radius: 50%; content: ''; transform: translate(-50%,-50%); }
 .about-teaser .section-eyebrow { margin-bottom: 30px; }
 .about-teaser .section-heading { margin-bottom: 30px; }
 .about-teaser .body-text { max-width: 700px; margin: 0 0 16px; color: #4F4A57; font-family: 'Newsreader', serif; font-size: 19px; line-height: 1.7em; }
@@ -291,7 +297,7 @@ button { cursor: pointer; }
   .journey-card p, .journey-card:nth-child(2) p { max-width: 760px; }
   .about-teaser { min-height: 0; flex-direction: column; }
   .about-teaser-left, .about-teaser-right { flex: none; width: 100%; }
-  .about-teaser-left { min-height: 580px; }
+  .about-teaser-left, .about-teaser-panel { min-height: 580px; }
   .about-teaser-right { padding: 120px 40px 90px; }
   .stat-block { right: 25px; bottom: -55px; }
   .testimonials-section { padding: 100px 40px; }
@@ -311,7 +317,10 @@ button { cursor: pointer; }
   .home-hero-right { min-height: 500px; padding: 96px 24px 0; }
   .home-hero-right img { width: 94%; max-width: 94%; height: 420px; }
   .home-hero h1 { font-size: 30px; letter-spacing: -.3px; }
-  .hero-eyebrow { font-size: 16px; letter-spacing: 1.2px; }
+  .hero-eyebrow { align-items: flex-start; font-size: 16px; letter-spacing: 1.2px; }
+  .hero-eyebrow .line { margin-top: 10px; }
+  .hero-eyebrow-items { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .hero-eyebrow-items > span + span::before { content: none; }
   .section-eyebrow .text { font-size: 16px; letter-spacing: 1.2px; }
   .founder-lines p { font-size: 16px; }
   .journey-card-body { padding: 24px 24px 26px; }
@@ -1047,6 +1056,9 @@ button { cursor: pointer; }
 .vedic-preserving-inner { display: flex; gap: 144px; padding-top: 65px; }
 .vedic-preserving-heading { display: flex; flex: 0 1 37.5%; width: 37.5%; min-width: 0; flex-direction: column; justify-content: center; }
 .vedic-preserving-copy { flex: 0 1 50.5%; width: 50.5%; min-width: 0; }
+.vedic-preserving-photo { max-width: 420px; margin: 42px 0 0; }
+.vedic-preserving-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1065 / 1400; object-fit: cover; }
+.vedic-preserving-photo figcaption { margin-top: 14px; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 13px; line-height: 1.5em; }
 
 @media (max-width: 1024px) {
   .vedic-hero { min-height: 0; flex-direction: column; }

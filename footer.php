@@ -24,7 +24,7 @@
   <p class="footer-org"><span class="footer-org-name">American Reiki Academy</span> &middot; <span class="footer-org-name">Vedic Healing Center</span><br><br>Los Angeles, California &middot; Serving students worldwide</p>
 
   <div class="footer-links">
-    <a href="mailto:hello@americanreikiacademy.com">Contact</a>
+    <a href="mailto:hello@reikiacademy.org">Contact</a>
     <a href="<?php echo esc_url( ara_content_url( 'privacy-policy' ) ); ?>">Privacy Policy</a>
     <a href="<?php echo esc_url( ara_content_url( 'terms-conditions' ) ); ?>">Terms</a>
   </div>
@@ -42,7 +42,7 @@
   </nav>
   </div>
 
-  <div class="footer-copyright"><p class="footer-copy">&copy; 2026 Alexandra Savithri Amba. All rights reserved.</p></div>
+  <div class="footer-copyright"><p class="footer-copy">&copy; 2026 Alexandra Savithri Amba, M.A. All rights reserved.</p></div>
 </footer>
 <?php wp_footer(); ?>
 </body>

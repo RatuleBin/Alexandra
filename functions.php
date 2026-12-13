@@ -381,7 +381,7 @@ function ara_blog_comments() {
 		comments_template( '/comments.php', true );
 		return ob_get_clean();
 	}
-	return '<div class="ara-comments ara-comments-contact"><h2>Share your reflection</h2><p>This article is part of the bundled journal, so replies are handled by email. Write to <a href="mailto:hello@americanreikiacademy.com">hello@americanreikiacademy.com</a> and your note will reach Alexandra directly.</p></div>';
+	return '<div class="ara-comments ara-comments-contact"><h2>Share your reflection</h2><p>This article is part of the bundled journal, so replies are handled by email. Write to <a href="mailto:hello@reikiacademy.org">hello@reikiacademy.org</a> and your note will reach Alexandra directly.</p></div>';
 }
 add_shortcode( 'alexandra_article_comments', 'ara_blog_comments' );
 
@@ -1017,7 +1017,7 @@ function ara_reiki_content_fingerprint( $content ) {
 }
 
 function ara_migratable_content_slugs() {
-	return array( 'home', 'about', 'private-sessions', 'reiki', 'vedic-healing', 'spiritual-mentorship', 'pilgrimages-to-india', 'spiritual-wealth-podcast', 'digital-offerings', 'blog', 'privacy-policy', 'terms-conditions', 'gathering-in-sacred-sound', 'finding-a-spiritual-mentor', 'healing-is-not-linear', 'why-a-pilgrimage-to-india-changes-you', 'five-minutes-of-mantra-daily-practice', 'what-to-expect-first-reiki-session' );
+	return array( 'home', 'about', 'private-sessions', 'reiki', 'vedic-healing', 'gatherings', 'spiritual-mentorship', 'pilgrimages-to-india', 'spiritual-wealth-podcast', 'digital-offerings', 'blog', 'privacy-policy', 'terms-conditions', 'gathering-in-sacred-sound', 'finding-a-spiritual-mentor', 'healing-is-not-linear', 'why-a-pilgrimage-to-india-changes-you', 'five-minutes-of-mantra-daily-practice', 'what-to-expect-first-reiki-session' );
 }
 
 function ara_bundled_title_update( $slug, $title ) {
@@ -1037,12 +1037,14 @@ function ara_bundled_title_update( $slug, $title ) {
 
 function ara_is_legacy_bundled_content( $slug, $content ) {
 	$hashes = array(
-		'reiki' => 'ce8137a845e4083338fff20a055243564689f5d593af1ad4874d76f9a7a43fbf',
+		'reiki' => array( 'ce8137a845e4083338fff20a055243564689f5d593af1ad4874d76f9a7a43fbf', 'b96f117abd3dae64476e7dc00c5631354f7b5540ff7063b52dc0a722dc83cc4e' ),
 		'vedic-healing' => array( 'df5216d651e6a25e72088ee2c85eaf87c2913a33176b50eb7600463bec78a6dc', '6d8def11d28b3291b5114cf817ee6135d1a084f70c79b50f4659db9ef80f5dc0' ),
 		'about' => array( 'c271b7306fd13dd0558476a47ad6a658568372520ccb5b97bfb819ff9ee3459e', '9bec58f3c5f1d0f23dc68a2860959c3e5510ce8497270690444912a645dbf71b' ),
-		'private-sessions' => '4536e0d7601d2421c9f6164d5f681c8df2a096533aaadb939be62e97675b5980',
-		'spiritual-mentorship' => 'bcdd4d2b6255f2f15b2ca5ce494ab1e8a5980cfd05360beb248e71afe300641b',
-		'pilgrimages-to-india' => 'd302023fa5a63d3392b668df49f93322bfc1c076955b12e1e31e98301c9c053a',
+		'private-sessions' => array( '4536e0d7601d2421c9f6164d5f681c8df2a096533aaadb939be62e97675b5980', 'ceb0f5bc41c267cb5fd371c56ca859c7b996f8836da9180094d267f9a557fc32' ),
+		'spiritual-mentorship' => array( 'bcdd4d2b6255f2f15b2ca5ce494ab1e8a5980cfd05360beb248e71afe300641b', '69b5e1e8025ab7fb29395bb6dd3a1c10b946a9ce6ed03652ed13bb5b54b0c561' ),
+		'pilgrimages-to-india' => array( 'd302023fa5a63d3392b668df49f93322bfc1c076955b12e1e31e98301c9c053a', 'e7427777674573cde5e02a84616bebbb8130e06e6b15aacbf8ccbfaa57cc5961' ),
+		'gatherings' => 'f7a5d579832d04b7e6cfaee158c7ff3c1e6c44cb5127eb223037625d2f1e3b2e',
+		'home' => 'f441a639e30436716ee8bb9719089788dddc670d28cfbad83c70c72f6720bdee',
 		'spiritual-wealth-podcast' => '0a042e447e2f6c06610f56c64f95db4e3495f1d0bab06aeaeceeaf40a17625c7',
 		'digital-offerings' => 'dd817f027188658adb8a5a359586d662ece930363b7bd6de12bfaa6f582e7607',
 		'blog' => '8dc62de0bcf7252850eb9924355a427e6b4e9123f19aee0f1554052d5b7a9f22',
@@ -1318,7 +1320,7 @@ function ara_newsletter_form() {
 		<button type="submit"><?php esc_html_e( 'Join the List', 'alexandra' ); ?></button>
 	</form>
 	<p class="newsletter-status" id="newsletter-status<?php echo esc_attr( $suffix ); ?>" role="status" aria-live="polite" data-state="<?php echo esc_attr( $state ); ?>"><?php echo $state ? esc_html( ara_newsletter_message( $state ) ) : ''; ?></p>
-	<p class="newsletter-help"><a href="mailto:hello@americanreikiacademy.com"><?php esc_html_e( 'Prefer email? Contact us directly.', 'alexandra' ); ?></a></p>
+	<p class="newsletter-help"><a href="mailto:hello@reikiacademy.org"><?php esc_html_e( 'Prefer email? Contact us directly.', 'alexandra' ); ?></a></p>
 	<?php
 	return ob_get_clean();
 }
