@@ -16,19 +16,42 @@ define( 'ALEXANDRA_VERSION', '1.2.1' );
 if ( isset( $_GET['ara_diag'] ) ) {
 	ini_set( 'display_errors', '1' );
 	error_reporting( E_ALL );
+	$GLOBALS['ara_diag_trace'] = array();
 	register_shutdown_function( function () {
 		$error = error_get_last();
-		echo "\n<!--ARA_DIAG_START-->\n";
-		if ( $error ) {
-			echo 'LAST_ERROR: ' . $error['type'] . ' | ' . $error['message'] . ' | ' . $error['file'] . ':' . $error['line'] . "\n";
-		} else {
-			echo "LAST_ERROR: none\n";
+		$lines = array();
+		$lines[] = 'REQUEST_URI: ' . ( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '' );
+		$lines[] = 'MEMORY: ' . memory_get_peak_usage( true );
+		$lines[] = 'IS_404: ' . ( function_exists( 'is_404' ) && is_404() ? 'yes' : 'no' );
+		if ( function_exists( 'ara_current_slug' ) ) {
+			$lines[] = 'SLUG: ' . ara_current_slug();
 		}
-		echo 'REQUEST_URI: ' . ( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '' ) . "\n";
-		echo 'QUERY: ' . wp_json_encode( $_GET ) . "\n";
-		echo 'MEMORY: ' . memory_get_peak_usage( true ) . "\n";
-		echo "<!--ARA_DIAG_END-->\n";
+		if ( $error ) {
+			$lines[] = 'FATAL TYPE: ' . $error['type'];
+			$lines[] = 'FATAL MSG: ' . $error['message'];
+			$lines[] = 'FATAL FILE: ' . $error['file'] . ':' . $error['line'];
+		} else {
+			$lines[] = 'FATAL: none';
+		}
+		$lines[] = 'TRACE: ' . implode( ' > ', (array) $GLOBALS['ara_diag_trace'] );
+		$payload = implode( "\n", $lines ) . "\n";
+		$targets = array( get_template_directory() . '/ara-diag.log' );
+		$uploads = wp_upload_dir( null, false );
+		if ( empty( $uploads['error'] ) && ! empty( $uploads['basedir'] ) ) {
+			$targets[] = $uploads['basedir'] . '/ara-diag.log';
+		}
+		foreach ( $targets as $target ) {
+			@file_put_contents( $target, $payload, FILE_APPEND );
+		}
+		http_response_code( 200 );
+		echo "\n<!--ARA_DIAG\n" . $payload . "ARA_DIAG-->\n";
 	} );
+}
+
+function ara_diag_mark( $label ) {
+	if ( isset( $_GET['ara_diag'] ) && isset( $GLOBALS['ara_diag_trace'] ) ) {
+		$GLOBALS['ara_diag_trace'][] = $label;
+	}
 }
 
 function ara_content_pages() {
@@ -696,10 +719,13 @@ function ara_unpublished_bundled_content( $slug ) {
 }
 
 function ara_route_virtual_content() {
+	ara_diag_mark( 'template_redirect:enter' );
 	$slug = ara_virtual_slug();
+	ara_diag_mark( 'slug=' . var_export( $slug, true ) );
 	if ( ! $slug ) {
 		return;
 	}
+	ara_diag_mark( 'existing=' . ( ara_existing_content( $slug ) ? 'yes' : 'no' ) );
 
 	if ( 'home' === $slug && get_query_var( 'ara_page' ) ) {
 		wp_safe_redirect( home_url( '/' ) );
