@@ -740,6 +740,14 @@ function ara_unpublished_bundled_content( $slug ) {
 }
 
 function ara_route_virtual_content() {
+	if ( isset( $_GET['ara_diag'] ) ) {
+		global $wp_query;
+		$q = $wp_query;
+		ara_diag_mark( 'is404=' . ( is_404() ? '1' : '0' ) . ' is_singular=' . ( is_singular() ? '1' : '0' ) . ' is_single=' . ( is_single() ? '1' : '0' ) . ' is_page=' . ( is_page() ? '1' : '0' ) . ' is_attachment=' . ( is_attachment() ? '1' : '0' ) . ' is_home=' . ( is_home() ? '1' : '0' ) . ' is_archive=' . ( is_archive() ? '1' : '0' ) );
+		ara_diag_mark( 'pagename=' . var_export( get_query_var( 'pagename' ), true ) . ' name=' . var_export( get_query_var( 'name' ), true ) . ' attachment=' . var_export( get_query_var( 'attachment' ), true ) . ' post_type=' . var_export( get_query_var( 'post_type' ), true ) );
+		ara_diag_mark( 'posts=' . ( isset( $q->posts ) ? count( (array) $q->posts ) : '0' ) . ' ids=' . ( isset( $q->posts ) && $q->posts ? implode( ',', wp_list_pluck( (array) $q->posts, 'ID' ) ) : 'none' ) . ' types=' . ( isset( $q->posts ) && $q->posts ? implode( ',', wp_list_pluck( (array) $q->posts, 'post_type' ) ) : 'none' ) );
+		ara_diag_mark( 'matched_rule=' . var_export( isset( $q->matched_rule ) ? $q->matched_rule : '', true ) . ' qv=' . wp_json_encode( (array) ( isset( $q->query_vars ) ? $q->query_vars : array() ) ) );
+	}
 	ara_diag_mark( 'template_redirect:enter' );
 	$slug = ara_virtual_slug();
 	ara_diag_mark( 'slug=' . var_export( $slug, true ) );
