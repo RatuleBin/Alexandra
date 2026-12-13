@@ -5,7 +5,7 @@
 ?>
 <section class="page-hero gatherings-hero">
     <div class="page-hero-image">
-      <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gatherings.jpg" alt="Person in meditation holding a Tibetan singing bowl">
+      <img src="<?php echo get_template_directory_uri(); ?>/assets/images/gatherings.jpg" alt="Person in meditation holding a Tibetan singing bowl" width="1400" height="931" loading="lazy" decoding="async">
     </div>
     <div class="page-hero-content">
       <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">Gather in Sacred Practice</span></div>
@@ -27,10 +27,10 @@
       <div class="col narrow">
         <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">What To Expect</span></div>
         <h2 class="section-heading">Each gathering offers a unique experience,</h2>
-        <p class="body-text" style="font-size:14px;font-weight:600;letter-spacing:2px;text-transform:capitalize;color:#6F637B;line-height:16px;max-width:420px;">Often Centered Around A Particular Spiritual Theme, Intention, Or Occasion.</p>
+        <p class="body-text gathering-theme-note">Often Centered Around A Particular Spiritual Theme, Intention, Or Occasion.</p>
       </div>
       <div class="col">
-        <p style="font-family:'Newsreader',serif;font-size:34px;font-weight:400;line-height:51px;color:#493B53;margin:0 0 24px 0;">Practices may include:</p>
+        <p class="practices-lead">Practices may include:</p>
         <ul class="practice-list">
           <li class="practice-item">
             <span class="practice-num">01</span>
@@ -75,7 +75,7 @@
         <h2 class="section-heading">The Power of Gathering Together</h2>
         <p class="body-text">Throughout the year, special gatherings may be inspired by the full moon, solstices, traditional Vedic celebrations, and other spiritual occasions, with themes such as new beginnings, prosperity, creativity, healing, and gratitude.</p>
       </div>
-      <div class="col" style="padding-top:52px;">
+      <div class="col col--raised">
         <p class="body-text">There is great value in coming together as a community, chanting mantras, sharing spiritual practices, and experiencing the peace and power generated through the collective energy of the group.</p>
       </div>
     </div>

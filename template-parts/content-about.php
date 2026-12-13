@@ -12,13 +12,13 @@
     </div>
   </div>
   <div class="page-hero-image">
-    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Alexandra-Namaste-in-Lavender-Elegance-copy.jpg" alt="Alexandra Savithri Amba in namaste pose in lavender elegance">
+    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/Alexandra-Namaste-in-Lavender-Elegance-copy.jpg" alt="Alexandra Savithri Amba in namaste pose in lavender elegance" width="1200" height="1311" loading="lazy" decoding="async">
     <div class="about-badge"><span>Since 1990</span></div>
   </div>
 </section>
 
 <section class="about-early">
-  <div class="about-early-label"><span class="line" aria-hidden="true"></span><span>The Early Years: Reiki and the Healing Arts</span></div>
+  <h2 class="about-early-label"><span class="line" aria-hidden="true"></span><span>The Early Years: Reiki and the Healing Arts</span></h2>
   <div class="about-early-columns">
     <p class="about-early-intro">Alexandra&rsquo;s introduction to the healing arts came in 1989, when a single Reiki healing session changed the course of her life.</p>
     <div class="about-early-copy">

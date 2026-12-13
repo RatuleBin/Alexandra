@@ -6,7 +6,7 @@
 <footer class="site-footer">
   <div class="footer-branding">
   <div class="footer-logo-wrap">
-    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="American Reiki Academy home"><img class="footer-logo" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Alexandra_Savithri_Amba_logo.png' ); ?>" alt="American Reiki &amp; Sound Healing Academy logo" width="150" height="150"></a>
+    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="American Reiki Academy home"><img class="footer-logo" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Alexandra_Savithri_Amba_logo.png' ); ?>" alt="American Reiki &amp; Sound Healing Academy logo" width="150" height="150" loading="lazy" decoding="async"></a>
   </div>
 
   <div class="whatsapp-btn-container">
@@ -29,7 +29,7 @@
     <a href="<?php echo esc_url( ara_content_url( 'terms-conditions' ) ); ?>">Terms</a>
   </div>
 
-  <div class="footer-socials" aria-label="Social media">
+  <nav class="footer-socials" aria-label="Social media">
     <a class="social-icon" href="https://www.instagram.com/americanreikiacademy" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm0 2h10c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3zm11 1.5a1 1 0 100 2 1 1 0 000-2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
     </a>
@@ -39,7 +39,7 @@
     <a class="social-icon" href="https://www.youtube.com/@AlexandraJuliani" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M23.5 6.2a3 3 0 00-2.11-2.13C19.55 3.57 12 3.57 12 3.57s-7.55 0-9.39.5A3 3 0 00.5 6.2 31.2 31.2 0 000 12a31.2 31.2 0 00.61 5.8 3 3 0 002.11 2.13c1.84.5 9.39.5 9.39.5s7.55 0 9.39-.5a3 3 0 002.11-2.13A31.2 31.2 0 0024 12a31.2 31.2 0 00-.5-5.8zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
     </a>
-  </div>
+  </nav>
   </div>
 
   <div class="footer-copyright"><p class="footer-copy">&copy; 2026 Alexandra Savithri Amba. All rights reserved.</p></div>

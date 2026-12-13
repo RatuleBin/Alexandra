@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ALEXANDRA_VERSION', '1.1.0' );
+define( 'ALEXANDRA_VERSION', '1.1.1' );
 
 function ara_content_pages() {
 	return array(
@@ -195,6 +195,25 @@ function ara_blog_article_visible( $slug ) {
 	return ! ara_unpublished_bundled_content( $slug ) || (bool) ara_existing_content( $slug );
 }
 
+function ara_local_image_dimensions( $url ) {
+	if ( ! function_exists( 'getimagesize' ) ) {
+		return array();
+	}
+	$base = get_template_directory_uri();
+	if ( 0 !== strpos( (string) $url, $base ) ) {
+		return array();
+	}
+	$file = get_template_directory() . substr( (string) $url, strlen( $base ) );
+	if ( ! is_readable( $file ) ) {
+		return array();
+	}
+	$size = @getimagesize( $file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+	if ( ! is_array( $size ) || empty( $size[0] ) || empty( $size[1] ) ) {
+		return array();
+	}
+	return array( (int) $size[0], (int) $size[1] );
+}
+
 function ara_blog_card( $slug, $context = 'grid' ) {
 	$articles = ara_blog_articles();
 	if ( ! isset( $articles[ $slug ] ) || ! ara_blog_article_visible( $slug ) ) {
@@ -209,7 +228,9 @@ function ara_blog_card( $slug, $context = 'grid' ) {
 	$title = ara_blog_post_title( $slug );
 	$date = ara_blog_post_date( $slug );
 	$card = '<article class="ara-card" data-category="' . esc_attr( $article['category'] ) . '" data-tag="' . esc_attr( $article['tag'] ) . '">';
-	$card .= '<a class="ara-card-image" href="' . $url . '" tabindex="-1" aria-hidden="true"><img src="' . $image . '" alt="" loading="lazy" decoding="async"></a>';
+	$dimensions = ara_local_image_dimensions( $image );
+	$size_attr = $dimensions ? ' width="' . $dimensions[0] . '" height="' . $dimensions[1] . '"' : '';
+	$card .= '<a class="ara-card-image" href="' . $url . '" tabindex="-1" aria-hidden="true"><img src="' . $image . '" alt=""' . $size_attr . ' loading="lazy" decoding="async"></a>';
 	$card .= '<div class="ara-card-body"><a class="ara-card-category" href="' . $category_url . '">' . esc_html( $categories[ $article['category'] ] ) . '</a>';
 	$card .= '<h3><a href="' . $url . '">' . esc_html( $title ) . '</a></h3><p>' . esc_html( $excerpt ) . '</p>';
 	$card .= '<div class="ara-card-meta"><time datetime="' . esc_attr( $date['iso'] ) . '">' . esc_html( $date['display'] ) . '</time><span>1 min read</span></div>';
@@ -346,7 +367,7 @@ function ara_blog_comments() {
 		comments_template( '/comments.php', true );
 		return ob_get_clean();
 	}
-	return '<div class="ara-comments"><h2>Leave a Reply <a href="#respond">Cancel reply</a></h2><form class="ara-comment-form" action="mailto:hello@americanreikiacademy.com" method="post" enctype="text/plain" id="respond"><p>Your email address will not be published. Required fields are marked <span>*</span></p><p><label for="comment">Comment <span>*</span></label><textarea id="comment" name="comment" required></textarea></p><p><label for="author">Name <span>*</span></label><input id="author" name="author" required></p><p><label for="email">Email <span>*</span></label><input id="email" name="email" type="email" required></p><p><label for="url">Website</label><input id="url" name="url" type="url"></p><p><label><input name="wp-comment-cookies-consent" type="checkbox"> Save my name, email, and website in this browser for the next time I comment.</label></p><p><button class="ara-comment-submit" type="submit">Post Comment</button></p></form></div>';
+	return '<div class="ara-comments ara-comments-contact"><h2>Share your reflection</h2><p>This article is part of the bundled journal, so replies are handled by email. Write to <a href="mailto:hello@americanreikiacademy.com">hello@americanreikiacademy.com</a> and your note will reach Alexandra directly.</p></div>';
 }
 add_shortcode( 'alexandra_article_comments', 'ara_blog_comments' );
 
@@ -1319,7 +1340,6 @@ function alexandra_setup() {
 		'flex-height' => true,
 		'flex-width' => true,
 	) );
-	add_theme_support( 'menus' );
 	register_nav_menus( array(
 		'primary' => __( 'Primary Menu', 'alexandra' ),
 		'footer' => __( 'Footer Menu', 'alexandra' ),

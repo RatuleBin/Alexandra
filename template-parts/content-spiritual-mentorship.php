@@ -8,7 +8,7 @@
     <p class="mentorship-hero-lead">Align with Your Dharma, and Step into Your Divine Destiny</p>
   </div>
   <div class="page-hero-image mentorship-hero-image">
-    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/image_main-1-1.png" alt="Alexandra Savithri Amba offering a healing session" fetchpriority="high">
+    <img src="<?php echo get_template_directory_uri(); ?>/assets/images/image_main-1-1.png" alt="Alexandra Savithri Amba offering a healing session" fetchpriority="high" width="1065" height="1400">
     <p>Your life &middot; Your healing &middot; Your next chapter</p>
   </div>
 </section>

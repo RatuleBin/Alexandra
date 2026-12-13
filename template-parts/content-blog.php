@@ -21,6 +21,7 @@ $ara_blog_count = 0;
         <?php endforeach; ?>
       </nav>
     </header>
+    <h2 class="screen-reader-text">Latest articles</h2>
     <div class="ara-grid blog-grid">
       <?php foreach ( ara_blog_articles() as $article_slug => $article ) : ?>
         <?php

@@ -14,7 +14,7 @@
     <div class="reiki-hero-action"><a class="btn-pill" href="#Training"><span>Explore Reiki Training</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
   </div>
   <div class="page-hero-image">
-    <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/image_main-1.png' ); ?>" alt="Alexandra Savithri Amba offering hands-on Reiki healing" width="1065" height="1400" fetchpriority="high">
+    <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/image_main-1.png' ); ?>" alt="Alexandra Savithri Amba offering hands-on Reiki healing" width="1065" height="1400" fetchpriority="high" decoding="async">
     <div class="reiki-badge"><p>Usui System of Natural Healing</p></div>
   </div>
 </section>
