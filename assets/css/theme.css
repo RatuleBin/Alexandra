@@ -782,27 +782,27 @@ button { cursor: pointer; }
 
 .healing-hero { position: relative; display: flex; align-items: stretch; min-height: 620px; overflow: hidden; background: #EEE8F8; }
 .healing-hero::before { content: ''; position: absolute; top: -24%; left: -8%; width: 56%; height: 150%; background: radial-gradient(closest-side, rgba(149,114,176,.32), rgba(149,114,176,0) 72%); pointer-events: none; z-index: 0; }
-.healing-symbol { position: absolute; top: 28px; right: 32px; width: 142px; height: 142px; color: rgba(133,96,158,.14); pointer-events: none; z-index: 1; }
 .healing-hero-content { position: relative; z-index: 2; display: flex; flex: 0 0 53%; width: 53%; min-width: 0; flex-direction: column; align-items: flex-start; justify-content: center; padding: 100px 70px 100px 101px; }
-.healing-hero .eyebrow, .healing-hero h1, .healing-hero h2, .healing-hero p { position: relative; z-index: 2; }
+.healing-hero .eyebrow, .healing-hero h1, .healing-hero p { position: relative; z-index: 2; }
 .healing-hero .eyebrow { margin-bottom: 22px; }
 .healing-hero h1 { max-width: 100%; }
-.healing-hero h2 { max-width: 560px; margin: 18px 0 0; color: #493B53; font-family: 'Newsreader', serif; font-size: 34px; font-weight: 400; line-height: 1.12em; }
-.healing-hero p { max-width: 560px; margin: 24px 0 0; color: #696852; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.5em; }
-.healing-hero-cta { margin-top: 34px; }
-.healing-hero-image { position: relative; z-index: 2; flex: 0 0 47%; width: 47%; min-width: 0; align-self: center; margin: 0; padding: 28px 30px 28px 0; overflow: visible; }
-.healing-hero-image::before { position: absolute; top: 2%; right: 12%; width: min(72%, 470px); aspect-ratio: 1; border-radius: 50%; background: #E6DCF4; content: ''; z-index: 0; }
-.healing-hero-image img { position: relative; z-index: 1; display: block; width: auto; max-width: min(100%, 440px); height: auto; max-height: min(78vh, 720px); margin: 0 auto; border-radius: 22px; box-shadow: 0 34px 64px -26px rgba(73,59,83,.45); object-fit: contain; object-position: center; }
+.healing-hero p { max-width: 560px; margin: 22px 0 0; color: #696852; font-family: 'Newsreader', serif; font-size: 21px; line-height: 1.5em; }
+.healing-hero-cta { margin-top: 30px; }
+.healing-hero-gallery { position: relative; z-index: 2; display: grid; flex: 0 0 47%; width: 47%; min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); align-self: center; gap: 16px; padding: 28px 30px 28px 0; }
+.healing-photo-placeholder { display: flex; min-width: 0; aspect-ratio: 3 / 4; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; border: 1px dashed rgba(112,87,138,.42); border-radius: 18px; background: radial-gradient(circle at 50% 42%, rgba(230,220,244,.72), transparent 48%), #F8F5FB; color: #70578A; text-align: center; }
+.healing-photo-placeholder-mark { display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid rgba(112,87,138,.35); border-radius: 50%; background: rgba(253,251,247,.72); }
+.healing-photo-placeholder-mark::before { color: #70578A; content: '+'; font: 400 30px/1 'Newsreader', serif; }
+.healing-photo-placeholder-label { color: #70578A; font: 600 10px/1.4 'DM Sans', sans-serif; letter-spacing: 1.2px; text-transform: uppercase; }
 .healing-section { display: flex; gap: 100px; padding: 120px 115px; }
 .healing-reiki { background: #FDFBF7; }
 .healing-soul { background: #EEE8F8; }
 .healing-info, .healing-testimonial { flex: 1 1 0; min-width: 0; }
-.healing-number { display: block; margin-bottom: 50px; color: #85609E; font-family: 'Newsreader', serif; font-size: 15px; line-height: 1.2em; }
-.healing-soul .healing-number { color: #7C5A96; }
 .healing-info .section-eyebrow { margin-bottom: 30px; }
 .healing-info .section-heading { margin-bottom: 0; }
 .healing-intro { margin: 30px 0; color: #493B53; font-family: 'Newsreader', serif; font-size: 24px; line-height: 1.5em; }
 .healing-info .body-text { margin: 0 0 30px; }
+.healing-reiki-photo { margin: 26px 0 32px; }
+.healing-reiki-photo img { display: block; width: auto; max-width: 100%; max-height: 520px; margin: 0 auto 0 0; border-radius: 18px; box-shadow: 0 24px 50px -22px rgba(73,59,83,.38); object-fit: contain; }
 .session-length { display: flex; width: 520px; max-width: 100%; flex-direction: column; gap: 6px; margin: 6px 0 36px; padding: 18px 0; border-top: 1px solid rgba(149,114,176,.2); border-bottom: 1px solid rgba(149,114,176,.2); }
 .session-length span { color: #696852; font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 600; line-height: 1.4em; letter-spacing: 1.26px; text-transform: uppercase; }
 .session-length strong { color: #493B53; font-family: 'Newsreader', serif; font-size: 18px; font-weight: 400; line-height: 1.4em; }
@@ -838,7 +838,7 @@ button { cursor: pointer; }
   .gatherings-cta .cta-card { min-height: 0; padding: 38px; }
   .healing-hero { min-height: 0; flex-direction: column; }
   .healing-hero-content { flex: none; width: 100%; padding: 85px 40px 70px; }
-  .healing-hero-image { flex: none; width: min(100%, 520px); margin: 6px auto 56px; }
+  .healing-hero-gallery { flex: none; width: 100%; max-width: 640px; margin: 6px auto 56px; padding: 0 40px; }
   .healing-section { flex-direction: column; gap: 20px; padding: 100px 40px; }
   .healing-info, .healing-testimonial { flex: none; width: 100%; }
   .healing-testimonial { padding-top: 25px; }
@@ -863,10 +863,14 @@ button { cursor: pointer; }
   .gatherings-practices .practice-name { font-size: 22px; line-height: 32px; }
   .gatherings-practices .note-box { padding: 27px; }
   .gatherings-cta .cta-card { padding: 28px; }
-  .healing-symbol { top: auto; bottom: 14px; right: 14px; width: 88px; height: 88px; }
   .healing-hero-content { padding: 60px 24px 55px; }
-  .healing-hero h2 { font-size: 29px; }
+  .healing-hero-gallery { gap: 12px; margin-bottom: 44px; padding: 0 24px; }
+  .healing-photo-placeholder { min-height: 190px; gap: 10px; padding: 10px; border-radius: 14px; }
+  .healing-photo-placeholder-mark { width: 40px; height: 40px; }
+  .healing-photo-placeholder-label { font-size: 9px; letter-spacing: .8px; }
   .healing-hero p { font-size: 19px; }
+  .healing-reiki-photo { margin: 22px 0 28px; }
+  .healing-reiki-photo img { max-height: 440px; margin-right: auto; margin-left: auto; }
   .healing-section { padding: 85px 24px; }
   .healing-info .section-heading { font-size: 44px; letter-spacing: -1.5px; }
   .healing-testimonial-card { padding: 27px; }
