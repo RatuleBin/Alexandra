@@ -77,7 +77,7 @@
       </div>
     </article>
     <article class="journey-card">
-      <div class="journey-card-image"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/photo-1504448252408-b32799ff32f3.jpg" alt="Pilgrimage to India" loading="lazy" width="900" height="675" decoding="async"></div>
+      <div class="journey-card-image"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/image-3-scaled.png" alt="Pilgrimage to India" loading="lazy" width="1600" height="1217" decoding="async"></div>
       <div class="journey-card-body">
         <h3>Pilgrimages to India</h3>
         <p>Join me for an intimate spiritual and cultural journey through India. Drawing upon decades of experience leading pilgrimages and my lifelong connection to India&rsquo;s sacred spiritual traditions, I offer a deeply meaningful and transformative experience.</p>
