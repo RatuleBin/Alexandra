@@ -55,9 +55,10 @@
   <div class="about-early-columns">
     <div class="about-early-feature">
       <p class="about-feature-intro">Alexandra&rsquo;s introduction to the healing arts came in 1989, when a single Reiki healing session changed the course of her life.</p>
-      <figure class="about-story-photo">
-        <img src="/wp-content/themes/alexandra/assets/images/reiki-group-session.jpg" alt="Two Reiki practitioners sharing a healing session with a client" width="1600" height="1067" loading="lazy" decoding="async">
-      </figure>
+      <div class="about-story-photo about-photo-placeholder about-photo-placeholder--wide" role="img" aria-label="Photo placeholder for the Reiki and Healing Arts section">
+        <span class="about-photo-placeholder-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4.5" y="6.5" width="23" height="19" rx="2" stroke="currentColor"/><circle cx="11" cy="13" r="2" stroke="currentColor"/><path d="m7 22 6-5 4 3 3-2 5 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="about-photo-placeholder-label" aria-hidden="true">Photograph to come</span>
+      </div>
     </div>
     <div class="about-early-copy">
       <p>In 1990, she received Reiki Level I training in the traditional Usui System of Natural Healing from Reiki Master Margaret Krum and began practicing Reiki. She then studied Reiki Level II, Reiki Mastership, and crystal healing with Reiki Master Roxayne Veasey, who became her longtime spiritual mentor. She also studied channeling and energy healing with Reiki Master Rosemary Lane. Her broader studies included craniosacral work, soul pattern clearing, Magnified Healing, and Circles of Life.</p>
@@ -76,10 +77,10 @@
   <div class="about-studies-columns">
     <div class="about-studies-feature">
       <p class="about-feature-intro">In 1998, Alexandra traveled to South India, where she was introduced to Professor P. A. Seshan, also spiritually known as Guruji Amritapadananda. She became his dedicated student.</p>
-      <figure class="about-story-photo about-studies-photo">
-        <img src="/wp-content/themes/alexandra/assets/images/image_main-4.png" alt="Alexandra Savithri Amba with Guruji Amritapadananda and Professor Sheshin" width="1065" height="1400" loading="lazy" decoding="async">
-        <figcaption>Alexandra with Guruji Amritapadananda and Professor Sheshin.</figcaption>
-      </figure>
+      <div class="about-story-photo about-photo-placeholder about-photo-placeholder--portrait about-studies-photo" role="img" aria-label="Photo placeholder for Alexandra with Guruji Amritapadananda">
+        <span class="about-photo-placeholder-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4.5" y="6.5" width="23" height="19" rx="2" stroke="currentColor"/><circle cx="11" cy="13" r="2" stroke="currentColor"/><path d="m7 22 6-5 4 3 3-2 5 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="about-photo-placeholder-label" aria-hidden="true">Photograph to come</span>
+      </div>
     </div>
     <div class="about-studies-copy">
       <p>Guruji was a distinguished Sanskrit &amp; Vedanta scholar, Sri Vidya practitioner, Brahmin priest, Zen Master, Reiki Master, and Yoga Teacher, who possessed an extraordinary breadth of spiritual knowledge. Beyond his wisdom, Guruji was deeply loved for his compassion, generosity, and gentle humor.</p>
@@ -95,15 +96,15 @@
   </div>
 </section>
 
-<section class="about-today">
+<section class="about-today" aria-labelledby="about-today-title">
   <div class="about-today-heading">
     <div class="about-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">The Work Today</span></div>
-    <h2 class="about-section-title">Teaching and Spiritual Practice</h2>
+    <h2 class="about-section-title" id="about-today-title">Teaching <em>and Spiritual Practice</em></h2>
+    <p class="about-feature-intro about-today-intro">Today, Alexandra brings together more than three decades of healing, teaching, and spiritual practice in her work.</p>
   </div>
   <div class="about-today-copy">
-    <p class="about-feature-intro">Today, Alexandra brings together more than three decades of healing, teaching, and spiritual practice in her work with students and clients.</p>
-    <p class="body-text">Teaching has remained a central thread throughout her life, and her approach combines the depth of traditional spiritual practice with clear, accessible, and highly personal instruction.</p>
-    <p class="body-text">Today she offers <strong>private healing sessions, Reiki and Vedic Healing instruction, spiritual mentorship, meditation and sacred sound gatherings, women&rsquo;s empowerment circles, and pilgrimages to India.</strong></p>
+    <p class="body-text">Her work combines the depth of traditional spiritual wisdom with a deeply personal and accessible approach to healing and instruction.</p>
+    <p class="body-text">Her offerings include <strong>private healing sessions, Reiki and Vedic Healing instruction, spiritual mentorship, meditation and sacred sound gatherings, women&rsquo;s empowerment circles, and pilgrimages to India.</strong></p>
     <p class="body-text">She also hosts the Spiritual Wealth podcast and writes about spirituality, healing, and the traditions that have shaped her life.</p>
     <p class="body-text">Alexandra remains committed to honoring the teachers who so generously guided her and the traditions and practices that were entrusted to her.</p>
     <p class="body-text">The offerings on this website are lovingly dedicated to the memory of these teachers and to all who seek inner transformation.</p>
