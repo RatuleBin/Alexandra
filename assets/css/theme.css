@@ -283,7 +283,7 @@ button { cursor: pointer; }
 @media (max-width: 1180px) {
   .journey-section, .testimonials-section { padding-right: 40px; padding-left: 40px; }
   .section-heading { font-size: 52px; }
-  .home-hero h1 { font-size: 52px; }
+  .home-hero h1 { font-size: 68px; }
 }
 @media (max-width: 1024px) {
   .home-hero { min-height: auto; flex-direction: column; }
@@ -337,7 +337,7 @@ button { cursor: pointer; }
   .home-hero .btn-pill, .about-teaser .btn-pill, .podcast-copy .btn-pill { padding: 14px 24px; }
   .journey-section { padding: 85px 24px; }
   .journey-top { margin-bottom: 18px; }
-  .journey-top .section-heading { font-size: 45px; }
+  .journey-top .section-heading { font-size: 45px; line-height: 1.04em; letter-spacing: -1.6px; }
   .journey-grid > .journey-card { min-height: 0; padding: 0; }
   .journey-card p, .journey-card:nth-child(2) p { max-width: 100%; }
   .journey-card .card-link { font-size: 13px; }
