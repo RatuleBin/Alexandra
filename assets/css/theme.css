@@ -291,14 +291,14 @@ button { cursor: pointer; }
   .home-hero-left { padding: 150px 40px 80px; }
   .home-hero-right { min-height: 600px; padding: 96px 24px 0; }
   .home-hero-right img { width: 90%; max-width: 90%; height: 480px; }
-  .home-hero h1 { font-size: 52px; letter-spacing: 0; }
+  .home-hero h1 { font-size: 68px; letter-spacing: 0; }
   .journey-card:first-child .journey-card-image { aspect-ratio: 4 / 3; }
   .journey-card:first-child h3 { font-size: 36px; }
   .journey-card h3 { font-size: 30px; }
   .home-hero h2 { font-size: 32px; }
   .journey-section { padding: 100px 40px; }
   .journey-top { flex-direction: column; align-items: flex-start; gap: 20px; margin-bottom: 20px; }
-  .journey-top .section-heading { font-size: 52px; }
+  .journey-top .section-heading { font-size: 68px; }
   .journey-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .journey-grid > .journey-card { grid-column: 1 / -1; width: 100%; min-height: 0; }
   .journey-card p, .journey-card:nth-child(2) p { max-width: 760px; }
