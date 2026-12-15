@@ -1222,14 +1222,7 @@ button { cursor: pointer; }
 .podcast-episode-grid[hidden] { display: none; }
 
 .digital-hero { position: relative; display: grid; min-height: 520px; place-items: center; overflow: hidden; padding: 90px 24px; background: #EEE8F8; }
-.digital-ring { position: absolute; top: 50%; left: 50%; z-index: 0; border: 1px solid rgba(149,114,176,.2); border-radius: 50%; transform: translate(-50%,-50%); pointer-events: none; }
-.digital-ring-outer { width: 560px; height: 560px; }
-.digital-ring-middle { width: 430px; height: 430px; }
-.digital-ring-inner { width: 320px; height: 320px; }
-.digital-symbol { position: absolute; top: 18.517%; left: 51.487%; width: 192px; height: 170px; color: rgba(149,114,176,.06); transform: translate(-50%,-50%); pointer-events: none; }
 .digital-content { position: relative; z-index: 1; width: 100%; max-width: 700px; text-align: center; }
-.digital-eyebrow { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 22px; color: #696852; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1.87px; text-transform: uppercase; }
-.digital-eyebrow span:first-child { width: 30px; height: 1px; background: #D5C2A0; }
 .digital-badge { margin: 0 0 20px; color: #85609E; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1.87px; }
 .digital-content h1 { margin: 0 0 20px; color: #493B53; font: 400 75px/.95 'Newsreader', serif; letter-spacing: -3.4px; }
 .digital-content h1 em { color: #85609E; }
@@ -1485,10 +1478,6 @@ button { cursor: pointer; }
   .podcast-page-art .podcast-title { font-size: 58px; }
   .podcast-player iframe { height: 520px; }
   .podcast-teachings h2 { font-size: 36px; }
-  .digital-ring-outer { width: 380px; height: 380px; }
-  .digital-ring-middle { width: 300px; height: 300px; }
-  .digital-ring-inner { width: 220px; height: 220px; }
-  .digital-symbol { width: 147px; height: 130px; }
   .digital-content h1, .legal-hero h1 { font-size: 50px; letter-spacing: -2.2px; }
   .legal-hero { padding: 78px 24px 66px; }
   .legal-hero-lead { font-size: 16px; line-height: 1.7; }
