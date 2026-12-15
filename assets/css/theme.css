@@ -1820,3 +1820,72 @@ button { cursor: pointer; }
     font-size: 17px;
   }
 }
+
+/* About page: photo placeholders awaiting approved portraits. */
+.about-photo-placeholder {
+  display: flex;
+  width: 100%;
+  min-height: 280px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  margin-right: auto;
+  margin-left: auto;
+  border: 1px dashed rgba(112,87,138,.42);
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 38%, rgba(230,220,244,.72), transparent 48%), #F8F5FB;
+  color: #70578A;
+  text-align: center;
+}
+.about-photo-placeholder--wide {
+  max-width: 540px;
+  aspect-ratio: 4 / 3;
+}
+.about-photo-placeholder--portrait {
+  max-width: 480px;
+  aspect-ratio: 4 / 5;
+}
+.about-photo-placeholder-mark {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 1px solid rgba(112,87,138,.35);
+  border-radius: 50%;
+  background: rgba(253,251,247,.66);
+}
+.about-photo-placeholder-mark svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+.about-photo-placeholder-label {
+  color: #70578A;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.about-today-heading .about-today-intro {
+  margin: 26px 0 0;
+}
+.about-today-copy .body-text:first-child {
+  margin-top: 4px;
+}
+@media (max-width: 767px) {
+  .about-photo-placeholder {
+    min-height: 240px;
+  }
+  .about-photo-placeholder--wide {
+    max-width: 360px;
+  }
+  .about-photo-placeholder--portrait {
+    max-width: 320px;
+  }
+  .about-today-heading .about-today-intro {
+    margin-top: 22px;
+  }
+}
