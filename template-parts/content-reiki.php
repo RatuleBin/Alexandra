@@ -5,17 +5,17 @@
 ?>
 <section class="page-hero reiki-hero">
   <div class="page-hero-content">
-    <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">Los Angeles&rsquo; longest-running Reiki school &middot; Since 1991</span></div>
+    <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">Usui System of Natural Healing</span></div>
     <h1 class="page-hero-title">American <em>Reiki</em> Academy</h1>
     <p class="reiki-hero-subtitle">Learn to heal with your hands through Reiki</p>
     <div class="page-hero-lead">
       <p><strong>Founded by Alexandra Savithri Amba, M.A.</strong>, the American Reiki Academy is Los Angeles&rsquo; longest-running Reiki school. Since 1991, Alexandra has trained thousands of students in traditional Usui Reiki, sharing the art of Reiki through personal instruction, hands-on practice, and a deep commitment to the traditional teachings.</p>
+      <p>Whether you wish to learn Reiki for your own healing, your family and friends, or professional practice, I welcome you to explore this beautiful healing art.</p>
     </div>
-    <div class="reiki-hero-action"><a class="btn-pill" href="#Training"><span>Explore Reiki Training</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+    <div class="reiki-hero-action"><a class="btn-pill" href="#Training"><span>Explore Reiki Training</span></a></div>
   </div>
   <div class="page-hero-image">
     <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/reiki-group-session.jpg' ); ?>" alt="Two Reiki practitioners giving a healing session" width="1600" height="1067" fetchpriority="high" decoding="async">
-    <div class="reiki-badge"><p>Usui System of Natural Healing</p></div>
   </div>
 </section>
 
@@ -37,7 +37,7 @@
 <section class="reiki-training" id="Training" aria-labelledby="reiki-training-title">
   <div class="reiki-training-header">
     <div class="reiki-training-heading">
-      <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">Ways to work with me</span></div>
+      <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">Learn Reiki</span></div>
       <h2 class="section-heading" id="reiki-training-title">Reiki Training Levels</h2>
     </div>
     <p class="reiki-training-intro">Comprehensive, small-group training grounded in traditional Reiki teachings and personal attention.</p>
@@ -127,7 +127,7 @@
         <p class="reiki-option-level">Reiki Level I, Level II, and Mastership</p>
         <div class="reiki-option-copy"><p>Reiki Levels I and II are offered both in person in Los Angeles and live online, combining instruction, initiation, hands-on practice, guided study, and ongoing support. Reiki Mastership training is arranged individually.</p><p>Private and group training can also be arranged at other locations by invitation.</p></div>
       </div>
-      <div class="reiki-option-action"><a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=Reiki%20Training%20Inquiry"><span>Inquire About Reiki Training</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+      <div class="reiki-option-action"><a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=Reiki%20Training%20Inquiry"><span>Inquire About Reiki Training</span></a></div>
     </article>
     <article class="reiki-option">
       <div>
@@ -136,7 +136,7 @@
         <p class="reiki-option-level">Reiki Level I</p>
         <div class="reiki-option-copy"><p>Study Reiki Level I at your own pace through a comprehensive online course, with Reiki initiation provided upon completion via Zoom or in person.</p></div>
       </div>
-      <div class="reiki-option-action"><a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=Digital%20Reiki%20Level%20I%20Waitlist"><span>Join the Digital Reiki Level I Waitlist</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+      <div class="reiki-option-action"><a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=Digital%20Reiki%20Level%20I%20Waitlist"><span>Join the Digital Reiki Level I Waitlist</span></a></div>
     </article>
   </div>
 </section>
@@ -148,7 +148,7 @@
   </div>
   <div class="reiki-circles-copy">
     <div class="body-text"><p>We offer Reiki Healing Circles where practitioners and students come together to exchange Reiki, practice their skills, ask questions, and enjoy the experience of giving and receiving healing in a group setting.</p><p aria-hidden="true">&nbsp;</p><p>These gatherings offer an opportunity to reconnect with Reiki, continue learning, and experience the collective healing energy of the group.</p></div>
-    <div class="reiki-circles-action"><a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=Be%20Notified%20of%20Upcoming%20Reiki%20Gatherings%20"><span>Be notified of upcoming Reiki Healing Circles</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 28 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H26M26 5L21.5 1M26 5L21.5 9" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+    <div class="reiki-circles-action"><a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=Be%20Notified%20of%20Upcoming%20Reiki%20Gatherings%20"><span>Be notified of upcoming Reiki Healing Circles</span></a></div>
   </div>
 </section>
 
@@ -176,7 +176,7 @@
 </section>
 
 <section class="reiki-dedication" aria-label="Dedication">
-  <p>The work of the American Reiki Academy is dedicated to the memory of Reiki Master Roxayne Veasey, whose wisdom and guidance continue to inspire my work.</p>
+  <p>The work of the American Reiki Academy is dedicated to the memory of Reiki Master Roxanne Vesey, CCH, whose wisdom and guidance continue to inspire my work.</p>
 </section>
 
 <section class="reiki-disclaimer" aria-labelledby="reiki-disclaimer-title">

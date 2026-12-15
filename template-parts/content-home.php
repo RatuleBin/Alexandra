@@ -30,7 +30,7 @@
 <section class="journey-section" id="offerings">
   <div class="journey-top">
     <div class="journey-top-left">
-      <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">Ways to work with me</span></div>
+      <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">Learn Reiki</span></div>
       <h2 class="section-heading">Begin Your Journey</h2>
     </div>
   </div>
