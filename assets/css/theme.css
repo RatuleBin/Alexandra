@@ -332,7 +332,7 @@ button { cursor: pointer; }
   .hero-eyebrow-items { flex-direction: column; align-items: flex-start; gap: 4px; }
   .hero-eyebrow-items > span + span::before { content: none; }
   .section-eyebrow .text { font-size: 16px; letter-spacing: 1.2px; }
-  .founder-lines p { font-size: 16px; }
+  .founder-lines p { font-size: var(--body-size); }
   .journey-card-body { padding: 24px 24px 26px; }
   .journey-card h3, .journey-card:first-child h3 { font-size: 27px; }
   .home-hero h2 { font-size: 29px; }
@@ -419,10 +419,10 @@ button { cursor: pointer; }
 }
 .page-hero-title {
   font-family: 'Newsreader', serif;
-  font-size: 75px;
+  font-size: 68px;
   font-weight: 400;
   line-height: 0.95em;
-  letter-spacing: -3.4px;
+  letter-spacing: -1px;
   color: #493B53;
   max-width: 700px;
   margin: 0;
@@ -710,7 +710,7 @@ button { cursor: pointer; }
   .page-hero-content, .split-content { padding: 70px 48px; }
   .content-section, .cta-section { padding-left: 40px; padding-right: 40px; }
   .simple-hero, .simple-content { padding-left: 40px; padding-right: 40px; }
-  .page-hero-title { font-size: 60px; }
+  .page-hero-title { font-size: 60px; letter-spacing: -1px; }
   .section-heading { font-size: 52px; }
   .quote-heading { font-size: 52px; line-height: 56px; }
 }
@@ -729,7 +729,7 @@ button { cursor: pointer; }
   .offer-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 767px) {
-  .page-hero-title { font-size: 55px; letter-spacing: -2.5px; }
+  .page-hero-title { font-size: 52px; letter-spacing: -1px; }
   .section-heading { font-size: 45px; letter-spacing: -1.6px; }
   .quote-heading { font-size: 40px; line-height: 46px; letter-spacing: -1.2px; margin-top: 34px; }
   .cta-card-title { font-size: 40px; line-height: 50px; }
@@ -975,7 +975,7 @@ button { cursor: pointer; }
   .reiki-hero .page-hero-content, .reiki-hero .page-hero-image { flex: none; width: 100%; }
   .reiki-hero .page-hero-content { padding: 85px 40px 70px; }
   .reiki-hero .page-hero-image { min-height: 0; }
-  .reiki-hero .page-hero-title { font-size: 62px; letter-spacing: -2.8px; }
+  .reiki-hero .page-hero-title { font-size: 60px; letter-spacing: -1px; }
   .reiki-hero-subtitle { font-size: 32px; }
   .reiki-badge { bottom: -55px; }
   .reiki-about { flex-direction: column; gap: 35px; padding: 100px 40px; }
@@ -996,7 +996,7 @@ button { cursor: pointer; }
 @media (max-width: 767px) {
   .reiki-hero .page-hero-content { padding: 85px 24px 70px; }
   .reiki-hero .page-hero-image { min-height: 0; }
-  .reiki-hero .page-hero-title { font-size: 55px; letter-spacing: -2.5px; }
+  .reiki-hero .page-hero-title { font-size: 52px; letter-spacing: -1px; }
   .reiki-hero .eyebrow-text { font-size: 11px; }
   .reiki-hero-subtitle { font-size: 29px; }
   .reiki-hero .page-hero-lead { margin-top: 30px; }
@@ -1094,7 +1094,7 @@ button { cursor: pointer; }
   .vedic-hero .page-hero-content, .vedic-hero .page-hero-image { flex: none; width: 100%; }
   .vedic-hero .page-hero-content { padding: 85px 40px 70px; }
   .vedic-hero .page-hero-image { min-height: 520px; }
-  .vedic-hero .page-hero-title { font-size: 62px; letter-spacing: -2.8px; }
+  .vedic-hero .page-hero-title { font-size: 60px; letter-spacing: -1px; }
   .vedic-split { min-height: 0; flex-direction: column; }
   .vedic-split-image, .vedic-split-content { flex: none; width: 100%; }
   .vedic-split-image { min-height: 520px; }
@@ -1114,7 +1114,7 @@ button { cursor: pointer; }
   .vedic-hero { flex-direction: row-reverse; flex-wrap: wrap-reverse; }
   .vedic-hero .page-hero-content { padding: 85px 24px 70px; }
   .vedic-hero .page-hero-image { min-height: 480px; }
-  .vedic-hero .page-hero-title { font-size: 55px; letter-spacing: -2.5px; }
+  .vedic-hero .page-hero-title { font-size: 52px; letter-spacing: -1px; }
   .vedic-hero .eyebrow-text { font-size: 11px; }
   .vedic-split-image { min-height: 480px; }
   .vedic-split-content { padding: 85px 24px 70px; }
@@ -1188,7 +1188,7 @@ button { cursor: pointer; }
 .pilgrimage-hero .section-eyebrow { margin-bottom: 20px; }
 .pilgrimage-hero .section-eyebrow .line { background: #FFFFFFAD; }
 .pilgrimage-hero .section-eyebrow .text { color: #fff; font-size: 11px; line-height: 1.4; letter-spacing: 1.87px; text-transform: uppercase; }
-.pilgrimage-hero h1 { margin: 0 0 30px; color: #fff; font: 400 75px/.95 'Newsreader', serif; letter-spacing: -3.4px; }
+.pilgrimage-hero h1 { margin: 0 0 30px; color: #fff; font: 400 68px/.95 'Newsreader', serif; letter-spacing: -1px; }
 .pilgrimage-hero h1 em { color: #fff; }
 .pilgrimage-hero-quote { max-width: 640px; margin: 0 0 20px; color: #fff; font: 400 36px/1.12 'Newsreader', serif; }
 .pilgrimage-hero-author { margin: 0; color: #fff; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1.87px; text-transform: uppercase; }
@@ -1208,7 +1208,7 @@ button { cursor: pointer; }
 /* PODCAST PAGE */
 .podcast-page-hero { display: flex; align-items: center; gap: 90px; padding: 170px 101px 110px; background: #F5F0FA; }
 .podcast-page-copy { flex: 1 1 58%; min-width: 0; max-width: 780px; }
-.podcast-page-title { margin: 0 0 14px; color: #493B53; font-family: 'Newsreader', serif; font-size: 84px; font-weight: 400; line-height: 1.02em; letter-spacing: -1.8px; }
+.podcast-page-title { margin: 0 0 14px; color: #493B53; font-family: 'Newsreader', serif; font-size: 68px; font-weight: 400; line-height: 1.02em; letter-spacing: -1px; }
 .podcast-page-title em { color: #85609E; font-style: italic; }
 .podcast-page-byline { margin: 0 0 34px; color: #493B53; font-family: 'Newsreader', serif; font-size: 26px; line-height: 1.3em; }
 .podcast-page-lead { margin: 0 0 22px; color: #30263D; font-family: 'Newsreader', serif; font-size: 30px; font-style: italic; line-height: 1.3em; }
@@ -1237,7 +1237,7 @@ button { cursor: pointer; }
 .digital-hero { position: relative; display: grid; min-height: 520px; place-items: center; overflow: hidden; padding: 90px 24px; background: #EEE8F8; }
 .digital-content { position: relative; z-index: 1; width: 100%; max-width: 700px; text-align: center; }
 .digital-badge { margin: 0 0 20px; color: #85609E; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1.87px; }
-.digital-content h1 { margin: 0 0 20px; color: #493B53; font: 400 75px/.95 'Newsreader', serif; letter-spacing: -3.4px; }
+.digital-content h1 { margin: 0 0 20px; color: #493B53; font: 400 68px/.95 'Newsreader', serif; letter-spacing: -1px; }
 .digital-content h1 em { color: #85609E; }
 .digital-description, .digital-note { margin: 0; color: #696852; font-family: 'Newsreader', serif; font-size: var(--body-size); line-height: var(--body-line); }
 .digital-content hr { height: 1px; margin: 30px 0; border: 0; background: rgba(149, 114, 176, .35); }
@@ -1246,7 +1246,7 @@ button { cursor: pointer; }
 .legal-hero { position: relative; overflow: hidden; padding: 118px 24px 108px; background: radial-gradient(125% 130% at 82% 4%, #E6DBF3 0%, #EEE8F8 48%, #F5F0FA 100%); }
 .legal-hero-inner { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; }
 .legal-hero .eyebrow { margin-bottom: 24px; }
-.legal-hero h1 { max-width: 940px; margin: 0; color: #493B53; font: 400 82px/.95 'Newsreader', serif; letter-spacing: -3.6px; }
+.legal-hero h1 { max-width: 940px; margin: 0; color: #493B53; font: 400 68px/.95 'Newsreader', serif; letter-spacing: -1px; }
 .legal-hero h1 em { color: #85609E; font-style: italic; }
 .legal-hero-lead { max-width: 700px; margin: 26px 0 0; color: #696852; font-family: 'Newsreader', serif; font-size: var(--body-size); line-height: var(--body-line); }
 .legal-hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin: 32px 0 0; color: #696852; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1.7px; text-transform: uppercase; }
@@ -1416,8 +1416,8 @@ button { cursor: pointer; }
   .mentorship-hero .page-hero-content, .mentorship-hero .page-hero-image { flex: none; width: 100%; }
   .mentorship-hero .page-hero-content { padding: 85px 40px 70px; }
   .mentorship-hero .page-hero-image { min-height: 520px; }
-  .mentorship-hero .page-hero-title { font-size: 62px; letter-spacing: -2.8px; }
-  .podcast-page-title { font-size: 62px; letter-spacing: -1.4px; }
+  .mentorship-hero .page-hero-title { font-size: 60px; letter-spacing: -1px; }
+  .podcast-page-title { font-size: 60px; letter-spacing: -1px; }
   .podcast-page-byline { font-size: 22px; }
   .podcast-page-lead { font-size: 26px; }
   .podcast-stats { font-size: 20px; }
@@ -1428,7 +1428,7 @@ button { cursor: pointer; }
   .mentorship-cta { min-height: 430px; }
   .mentorship-cta h2 { font-size: 46px; }
   .pilgrimage-hero { padding: 100px 40px; }
-  .pilgrimage-hero h1 { font-size: 62px; letter-spacing: -2.8px; }
+  .pilgrimage-hero h1 { font-size: 60px; letter-spacing: -1px; }
   .pilgrimage-hero-quote { font-size: 32px; }
   .pilgrimage-story { min-height: 460px; padding: 80px 40px; }
   .pilgrimage-quotes { padding: 100px 40px; }
@@ -1436,7 +1436,7 @@ button { cursor: pointer; }
   .podcast-teachings { padding: 100px 40px; }
   .podcast-player iframe { height: 620px; }
   .podcast-teachings h2 { font-size: 44px; }
-  .digital-content h1, .legal-hero h1 { font-size: 62px; letter-spacing: -2.8px; }
+  .digital-content h1, .legal-hero h1 { font-size: 60px; letter-spacing: -1px; }
   .legal-hero { padding: 96px 24px 84px; }
   .legal-content { padding: 0 24px 100px; }
   .legal-inner h2 { font-size: 31px; }
@@ -1457,8 +1457,8 @@ button { cursor: pointer; }
   .mentorship-hero .page-hero-content, .mentorship-hero .page-hero-image { flex: none; width: 100%; }
   .mentorship-hero .page-hero-content { padding: 85px 24px 70px; }
   .mentorship-hero .page-hero-image { min-height: 480px; }
-  .mentorship-hero .page-hero-title { font-size: 55px; letter-spacing: -2.5px; }
-  .podcast-page-title { font-size: 46px; letter-spacing: -1px; }
+  .mentorship-hero .page-hero-title { font-size: 52px; letter-spacing: -1px; }
+  .podcast-page-title { font-size: 52px; letter-spacing: -1px; }
   .podcast-page-byline { font-size: 20px; }
   .podcast-page-lead { font-size: 23px; }
   .podcast-stats { font-size: 18px; }
@@ -1475,7 +1475,7 @@ button { cursor: pointer; }
   .mentorship-cta h2 { font-size: 38px; }
   .mentorship-cta hr, .mentorship-cta > p { width: 100%; max-width: 100%; }
   .pilgrimage-hero { min-height: 60vh; padding: 85px 24px; }
-  .pilgrimage-hero h1 { font-size: 55px; letter-spacing: -2.5px; }
+  .pilgrimage-hero h1 { font-size: 52px; letter-spacing: -1px; }
   .pilgrimage-hero-quote { font-size: 29px; letter-spacing: 0; }
   .pilgrimage-story { grid-template-columns: 1fr; gap: 20px; padding: 60px 24px 40px; }
   .pilgrimage-since strong { font-size: 50px; line-height: 50px; }
@@ -1491,9 +1491,9 @@ button { cursor: pointer; }
   .podcast-page-art .podcast-title { font-size: 58px; }
   .podcast-player iframe { height: 520px; }
   .podcast-teachings h2 { font-size: 36px; }
-  .digital-content h1, .legal-hero h1 { font-size: 50px; letter-spacing: -2.2px; }
+  .digital-content h1, .legal-hero h1 { font-size: 52px; letter-spacing: -1px; }
   .legal-hero { padding: 78px 24px 66px; }
-  .legal-hero-lead { font-size: 16px; line-height: 1.7; }
+  .legal-hero-lead { font-size: var(--body-size); line-height: 1.7; }
   .legal-hero-orb { top: -70px; right: -170px; width: 330px; height: 330px; }
   .legal-content { padding: 0 24px 85px; }
   .legal-inner { padding-top: 56px; }
