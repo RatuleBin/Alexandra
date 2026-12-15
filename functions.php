@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ALEXANDRA_VERSION', '1.4.0' );
+define( 'ALEXANDRA_VERSION', '1.4.1' );
 
 function ara_content_pages() {
 	return array(
@@ -1046,7 +1046,7 @@ function ara_is_legacy_bundled_content( $slug, $content ) {
 		'gatherings' => 'f7a5d579832d04b7e6cfaee158c7ff3c1e6c44cb5127eb223037625d2f1e3b2e',
 		'home' => 'f441a639e30436716ee8bb9719089788dddc670d28cfbad83c70c72f6720bdee',
 		'spiritual-wealth-podcast' => '0a042e447e2f6c06610f56c64f95db4e3495f1d0bab06aeaeceeaf40a17625c7',
-		'digital-offerings' => 'dd817f027188658adb8a5a359586d662ece930363b7bd6de12bfaa6f582e7607',
+		'digital-offerings' => array( 'dd817f027188658adb8a5a359586d662ece930363b7bd6de12bfaa6f582e7607', '4ae06b5fb8be1fe61fbd41a255dcb4b8598cbd5bb82f85fef31c1b65336187bf' ),
 		'blog' => '8dc62de0bcf7252850eb9924355a427e6b4e9123f19aee0f1554052d5b7a9f22',
 		'privacy-policy' => array( '63607d853e6c216a9ce73e526ef6328723bcfee609da3bd1fc1230704b9a54d1', 'ad1589e6f0138ec8458cd22506f8bd1bbbbe0a3fd226fe6612d207d4f42246e1' ),
 		'terms-conditions' => array( '8e48d97891b2ed6c1bc174d4ab635b13b6186ae8db13620ee1f4f5fea6cc6bca', 'cf6fa41c33ae171a50b5712c9406bf4e105a6c4b20d0d2002bcb31bd591eaff3' ),
