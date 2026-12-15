@@ -36,7 +36,7 @@
   </div>
   <div class="journey-grid">
     <article class="journey-card">
-      <div class="journey-card-image"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/photo-1528319725582-ddc096101511cropentropycstinysrgbfitcropfmjpgq85w1400ext-1.jpg" alt="Reiki training and healing" loading="lazy" width="1400" height="933" decoding="async"></div>
+      <div class="journey-card-image"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/reiki-group-session.jpg" alt="Two Reiki practitioners sharing a healing session with a client" loading="lazy" width="1600" height="1067" decoding="async"></div>
       <div class="journey-card-body">
         <h3>American Reiki Academy</h3>
         <p>Learn to heal with your hands through traditional Reiki training at the American Reiki Academy. Drawing upon more than 35 years of experience practicing and teaching Reiki. I have trained thousands of students to become accomplished Reiki practitioners and Reiki Masters.</p>
