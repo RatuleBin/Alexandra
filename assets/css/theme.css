@@ -256,7 +256,6 @@ button { cursor: pointer; }
 .podcast-title { font-family: 'Newsreader', serif; font-size: 86px; font-weight: 400; line-height: .9em; }
 .podcast-credit { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 400; line-height: 1.4em; letter-spacing: 1.8px; text-transform: uppercase; }
 .podcast-copy .section-eyebrow { margin-bottom: 30px; }
-.podcast-copy .section-heading { font-size: 52px; line-height: 1.05em; letter-spacing: -1.2px; }
 .podcast-copy .subhead { margin: 26px 0; color: #493B53; font-family: 'Newsreader', serif; font-size: 26px; font-weight: 400; line-height: 1.35em; }
 .podcast-copy .body-text { margin: 0; color: #4F4A57; font-family: 'Newsreader', serif; font-size: var(--body-size); line-height: var(--body-line); }
 .podcast-copy .btn-pill { margin-top: 20px; background: #fff; color: #30263D; }
@@ -319,7 +318,6 @@ button { cursor: pointer; }
   .podcast-left, .podcast-right { flex: none; width: 100%; }
   .podcast-left { min-height: 580px; }
   .podcast-right { padding: 85px 40px; }
-  .podcast-copy .section-heading { font-size: 46px; }
   .sanskrit-banner .sanskrit { font-size: 32px; }
   .stay-connected { grid-template-columns: 1fr; gap: 45px; padding: 100px 40px; }
 }
@@ -356,7 +354,6 @@ button { cursor: pointer; }
   .podcast-ring-inner { width: 340px; height: 340px; }
   .podcast-title { font-size: 67px; }
   .podcast-right { padding: 85px 24px; }
-  .podcast-copy .section-heading { font-size: 38px; }
   .sanskrit-banner { padding: 10px; }
   .sanskrit-card { padding: 20px; }
   .sanskrit-banner .sanskrit { font-size: 32px; }
