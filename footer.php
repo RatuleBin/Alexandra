@@ -6,7 +6,7 @@
 <footer class="site-footer">
   <div class="footer-branding">
   <div class="footer-logo-wrap">
-    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="American Reiki Academy home"><img class="footer-logo" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Alexandra_Savithri_Amba_logo.png' ); ?>" alt="American Reiki &amp; Sound Healing Academy logo" width="150" height="150" loading="lazy" decoding="async"></a>
+    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="American Reiki Academy home"><img class="footer-logo" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Alexandra_Savithri_Amba_logo.png' ); ?>" alt="American Reiki Academy logo" width="150" height="150" loading="lazy" decoding="async"></a>
   </div>
 
   <div class="whatsapp-btn-container">
