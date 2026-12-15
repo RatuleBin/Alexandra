@@ -5,7 +5,7 @@
 ?>
 <section class="page-hero reiki-hero">
   <div class="page-hero-content">
-    <div class="eyebrow"><span class="eyebrow-text">Los Angeles&rsquo; longest-running Reiki school &middot; Since 1991</span></div>
+    <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">Los Angeles&rsquo; longest-running Reiki school &middot; Since 1991</span></div>
     <h1 class="page-hero-title">American <em>Reiki</em> Academy</h1>
     <p class="reiki-hero-subtitle">Learn to heal with your hands through Reiki</p>
     <div class="page-hero-lead">
