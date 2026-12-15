@@ -1527,7 +1527,7 @@ button { cursor: pointer; }
   .ara-card-body { padding: 22px; }
   .ara-article { padding: 105px 24px 65px; }
   .ara-article-header h1 { font-size: 44px; letter-spacing: -1.3px; }
-  .ara-article-excerpt { font-size: 17px; }
+  .ara-article-excerpt { font-size: var(--body-size); }
   .ara-article-feature { max-height: 420px; }
   .ara-article-body h2, .ara-article-comments h2, .ara-article-comments h3, .ara-related h2 { font-size: 29px; }
   .ara-comment-form { grid-template-columns: 1fr; }
@@ -1819,7 +1819,7 @@ button { cursor: pointer; }
     padding: 24px;
   }
   .about-studies-closing-copy {
-    font-size: 17px;
+    font-size: var(--body-size);
   }
 }
 
