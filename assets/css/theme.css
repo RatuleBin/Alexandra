@@ -890,24 +890,21 @@ button { cursor: pointer; }
 
 /* ===== AMERICAN REIKI ACADEMY / REIKI PAGE ===== */
 .reiki-hero .page-hero-content { flex-basis: 53%; width: 53%; }
-.reiki-hero .page-hero-image { flex-basis: 47%; width: 47%; overflow: visible; align-self: center; min-height: 0; aspect-ratio: 4 / 3; }
+.reiki-hero .page-hero-image { flex-basis: 47%; width: 47%; align-self: center; min-height: 0; aspect-ratio: 4 / 3; border-radius: 12px; }
 .reiki-hero .page-hero-image::after { opacity: .5; }
 .reiki-hero .eyebrow { margin-bottom: 30px; }
-.reiki-hero .eyebrow-text { color: #85609E; }
+.reiki-hero .eyebrow-text { color: #85609E; text-transform: uppercase; }
 .reiki-hero .page-hero-title { max-width: 650px; }
 .reiki-hero-subtitle { max-width: 640px; margin: 25px 0 18px; color: #493B53; font-family: 'Newsreader', serif; font-size: 24px; font-weight: 400; line-height: 1.12em; }
 .reiki-hero .page-hero-lead { max-width: 610px; margin: 0 0 30px; }
 .reiki-hero .page-hero-lead p { margin: 0 0 var(--body-gap); }
 .reiki-hero .page-hero-lead strong { font-weight: 700; }
-.reiki-badge { position: absolute; bottom: 70px; left: -60px; z-index: 3; display: flex; width: 150px; max-width: 150px; align-items: center; justify-content: center; padding: 55px 4px 55px 5px; border-radius: 50%; background: #B9A7D9; color: #493B53; text-align: center; }
-.reiki-badge p { margin: 0; color: inherit; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; line-height: 1.3em; letter-spacing: .8px; text-transform: uppercase; }
-
 .reiki-about { display: flex; align-items: flex-start; gap: 150px; padding: 120px 115px; background: #EEE8F8; }
 .reiki-about-heading { flex: 0 1 45%; width: 45%; min-width: 0; }
 .reiki-about-copy { display: flex; flex: 0 1 55%; width: 55%; min-width: 0; flex-direction: column; }
 .reiki-about .section-eyebrow { margin-bottom: 30px; }
 .reiki-about-heading .section-heading { margin: 0 0 40px; }
-.reiki-about-image { width: 100%; height: auto; aspect-ratio: 1024 / 779; border-radius: 25% 25% 0 0; }
+.reiki-about-image { width: 100%; height: auto; aspect-ratio: 1024 / 779; border-radius: 12px; }
 .reiki-about-copy .body-text { margin: 0 0 var(--body-gap); }
 .reiki-about-copy .section-heading { margin: 20px 0; }
 .reiki-about-note { padding: 20px; border-left: 3px solid #B9A7D9; }
@@ -977,7 +974,6 @@ button { cursor: pointer; }
   .reiki-hero .page-hero-image { min-height: 0; }
   .reiki-hero .page-hero-title { font-size: 60px; letter-spacing: -1px; }
   .reiki-hero-subtitle { font-size: 24px; }
-  .reiki-badge { bottom: -55px; }
   .reiki-about { flex-direction: column; gap: 35px; padding: 100px 40px; }
   .reiki-about-heading, .reiki-about-copy { flex: none; width: 100%; }
   .reiki-about-note { padding: 38px; }
@@ -1000,7 +996,6 @@ button { cursor: pointer; }
   .reiki-hero .eyebrow-text { font-size: 11px; }
   .reiki-hero-subtitle { font-size: 24px; }
   .reiki-hero .page-hero-lead { margin-top: 30px; }
-  .reiki-badge { left: 20px; }
   .reiki-about { padding: 85px 24px; }
   .reiki-about-note { padding: 27px; }
   .reiki-training, .reiki-options, .reiki-testimonials { padding: 85px 24px; }
