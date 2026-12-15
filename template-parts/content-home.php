@@ -61,7 +61,7 @@
       </div>
     </article>
     <article class="journey-card">
-      <div class="journey-card-image"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/photo-1522075782449-e45a34f1ddfbcropentropycstinysrgbfitcropfmjpgq85w1100ext-2.jpg" alt="Spiritual mentorship" loading="lazy" width="1100" height="733" decoding="async"></div>
+      <div class="journey-card-image"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/image_main-1-1.png" alt="Spiritual mentorship with Alexandra Savithri Amba" loading="lazy" width="1065" height="1400" decoding="async"></div>
       <div class="journey-card-body">
         <h3>Spiritual Mentorship</h3>
         <p>Experience a highly personalized mentorship with ongoing guidance in real time as your life unfolds. Bring your questions, problems, and challenges into a dedicated private space where I offer spiritual guidance, intuitive insight, and energy healing practices designed specifically for you, helping you move beyond limitations and step into a new, powerful chapter of your life.</p>
