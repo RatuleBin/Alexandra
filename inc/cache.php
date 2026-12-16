@@ -237,3 +237,83 @@ function ara_daily_cache_clean() {
 	}
 }
 add_action( 'ara_daily_cache_clean', 'ara_daily_cache_clean' );
+
+/**
+ * Purge page caches after a plugin, theme or core upgrade completes.
+ *
+ * @param WP_Upgrader $upgrader   Upgrader instance.
+ * @param array       $hook_extra Extra data passed to the hook.
+ * @return void
+ */
+function ara_cache_purge_on_upgrade( $upgrader, $hook_extra = array() ) {
+	if ( ! ara_auto_purge_enabled() ) {
+		return;
+	}
+	$type = isset( $hook_extra['type'] ) ? $hook_extra['type'] : '';
+	if ( in_array( $type, array( 'plugin', 'theme', 'core' ), true ) ) {
+		ara_purge_page_caches();
+	}
+}
+add_action( 'upgrader_process_complete', 'ara_cache_purge_on_upgrade', 10, 2 );
+
+/**
+ * Purge page caches when the active theme changes.
+ *
+ * @return void
+ */
+function ara_cache_purge_on_switch() {
+	if ( ara_auto_purge_enabled() ) {
+		ara_purge_page_caches();
+	}
+}
+add_action( 'switch_theme', 'ara_cache_purge_on_switch' );
+
+/**
+ * Add a "Clear Cache" item to the WP admin bar (manual trigger).
+ *
+ * @param WP_Admin_Bar $bar Admin bar instance.
+ * @return void
+ */
+function ara_cache_admin_bar_button( $bar ) {
+	if ( ! is_admin_bar_showing() || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$cleared = get_transient( 'ara_cache_cleared_' . get_current_user_id() );
+	$bar->add_node(
+		array(
+			'id'     => 'ara-clear-cache',
+			'title'  => $cleared ? '✓ Cache Cleared' : 'Clear Cache',
+			'href'   => wp_nonce_url( admin_url( 'admin-post.php?action=ara_clear_cache' ), 'ara_clear_cache' ),
+			'meta'   => array(
+				'title' => $cleared ? 'Page caches were purged' : 'Purge all page caches now',
+			),
+		)
+	);
+	if ( $cleared ) {
+		delete_transient( 'ara_cache_cleared_' . get_current_user_id() );
+	}
+}
+add_action( 'admin_bar_menu', 'ara_cache_admin_bar_button', 100 );
+
+/**
+ * Handle the admin-bar "Clear Cache" click.
+ *
+ * @return void
+ */
+function ara_cache_handle_clear() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'You are not allowed to clear caches.', 'alexandra' ), '', array( 'response' => 403 ) );
+	}
+	check_admin_referer( 'ara_clear_cache' );
+
+	ara_purge_page_caches();
+	set_transient( 'ara_cache_cleared_' . get_current_user_id(), 1, 5 * MINUTE_IN_SECONDS );
+
+	$redirect = wp_get_referer();
+	if ( ! $redirect ) {
+		$redirect = is_admin() ? admin_url() : home_url( '/' );
+	}
+	wp_safe_redirect( $redirect );
+	exit;
+}
+add_action( 'admin_post_ara_clear_cache', 'ara_cache_handle_clear' );

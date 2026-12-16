@@ -71,6 +71,8 @@ The primary menu is hard-coded in `functions.php` (`ara_nav_items()`) and mirror
 
 - **Asset fingerprinting** — enqueued CSS/JS get a version string built from each file's modification time and size (`ara_asset_version()`), so editing `theme.css`, `motion.css`, `nav.js`, `legal.js` or `motion.js` automatically changes the query string and browsers fetch the new files. No more hand-editing `ALEXANDRA_VERSION` to bust the cache. Override with the `ara_asset_version` filter.
 - **Purging on change** — publishing, editing, trashing or commenting on content, updating a menu, or saving the Customizer clears page caches held by common plugins (WP Super Cache, W3 Total Cache, WP Rocket, LiteSpeed Cache, Cache Enabler, WP Fastest Cache, Cloudflare, Breeze). Each purger is guarded, so anything not installed is skipped; other plugins can hook `ara_purge_page_caches`. Disable with the `ara_auto_purge_enabled` filter.
+- **Manual trigger** — a **Clear Cache** item in the WP admin bar purges every supported page cache on demand (nonce-protected, admins only) and confirms with a ✓.
+- **Upgrade purges** — finishing a plugin, theme or core update, or switching themes, also clears page caches automatically.
 - **Nightly sweep** — a daily WP-Cron event (`ara_daily_cache_clean`) deletes expired transients, purges page caches (`ara_nightly_purge_page_caches` filter) and flushes the persistent object cache if one is present (`ara_nightly_flush_object_cache` filter).
 
 ## Recent design updates
