@@ -65,6 +65,14 @@ The original site was exported as a static HTML workspace. This theme keeps **ev
 
 The primary menu is hard-coded in `functions.php` (`ara_nav_items()`) and mirrored in `header.php` (Home, About, Private Sessions, American Reiki Academy, Vedic Healing Center, Podcast, and an Explore dropdown with Spiritual Mentorship, Gatherings, Pilgrimages to India, Digital Offerings and Blog). You can also assign a WordPress menu to the **Primary Menu** location.
 
+## Automatic cache management
+
+`inc/cache.php` keeps caches fresh without manual steps:
+
+- **Asset fingerprinting** — enqueued CSS/JS get a version string built from each file's modification time and size (`ara_asset_version()`), so editing `theme.css`, `motion.css`, `nav.js`, `legal.js` or `motion.js` automatically changes the query string and browsers fetch the new files. No more hand-editing `ALEXANDRA_VERSION` to bust the cache. Override with the `ara_asset_version` filter.
+- **Purging on change** — publishing, editing, trashing or commenting on content, updating a menu, or saving the Customizer clears page caches held by common plugins (WP Super Cache, W3 Total Cache, WP Rocket, LiteSpeed Cache, Cache Enabler, WP Fastest Cache, Cloudflare, Breeze). Each purger is guarded, so anything not installed is skipped; other plugins can hook `ara_purge_page_caches`. Disable with the `ara_auto_purge_enabled` filter.
+- **Nightly sweep** — a daily WP-Cron event (`ara_daily_cache_clean`) deletes expired transients, purges page caches (`ara_nightly_purge_page_caches` filter) and flushes the persistent object cache if one is present (`ara_nightly_flush_object_cache` filter).
+
 ## Recent design updates
 
 - **Favicon** — the site logo is used as the favicon (`favicon.ico`, 32/192/512 px PNGs and an Apple touch icon in `assets/images/`). A Site Icon chosen in the Customizer still takes precedence.
