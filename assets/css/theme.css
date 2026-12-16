@@ -1900,6 +1900,12 @@ button { cursor: pointer; }
 .quick-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border: 1px solid rgba(149,114,176,.35); border-radius: 999px; color: #493B53; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1.3px; text-transform: uppercase; text-decoration: none; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
 .quick-links a:hover { border-color: #85609E; color: #85609E; }
 ::selection { background: #EEE8F8; color: #30263D; }
+
+/* Scroll motion: parallax depth on hero art (JS writes --ara-px). */
+.home-hero-right img { transform: translate3d(0, var(--ara-px, 0px), 0); will-change: transform; }
+.hero-orbit { transform: translate3d(0, var(--ara-px, 0px), 0); }
+.page-hero-image > img { transform: translate3d(0, var(--ara-px, 0px), 0) scale(1.08); will-change: transform; }
+.about-hero .page-hero-image > img { transform: none; }
 @media (max-width: 767px) {
   .back-to-top { right: 16px; bottom: 16px; width: 44px; height: 44px; }
   .site-search { width: 100%; margin-left: 0; }
