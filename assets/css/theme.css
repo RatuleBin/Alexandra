@@ -831,7 +831,7 @@ button { cursor: pointer; }
   .about-hero .page-hero-content, .about-hero .page-hero-image, .gatherings-hero .page-hero-image, .gatherings-hero .page-hero-content { flex: none; width: 100%; }
   .about-hero .page-hero-content { padding: 85px 40px 70px; }
   .about-hero .page-hero-image { min-height: 520px; }
-  .about-badge { bottom: -55px; }
+  .about-badge { bottom: -55px; left: 20px; }
   .about-early, .about-studies, .about-today { padding: 85px 40px; }
   .about-section-head, .about-studies-heading { margin-bottom: 38px; }
   .about-early-columns, .about-studies-columns, .about-today { grid-template-columns: 1fr; gap: 44px; }
@@ -1088,12 +1088,14 @@ button { cursor: pointer; }
   .vedic-split-image { min-height: 520px; }
   .vedic-split-content { padding: 85px 40px 70px; }
   .vedic-heading { font-size: 52px; }
-  .vedic-training { padding: 100px 40px; }
+  .vedic-training { flex-wrap: wrap; padding: 100px 40px; }
   .vedic-training-intro { flex-basis: 100%; width: 100%; }
   .vedic-training-intro p, .vedic-training-note { max-width: 760px; }
+  .vedic-training-details { flex: none; width: 100%; }
   .vedic-training-details h3 { font-size: 24px; }
-  .vedic-temple { padding: 115px 40px 85px; }
+  .vedic-temple { flex-wrap: wrap; padding: 115px 40px 85px; }
   .vedic-temple-heading { flex-basis: 100%; width: 100%; }
+  .vedic-temple-copy { flex: none; width: 100%; }
   .vedic-preserving { padding: 115px 40px 85px; }
   .vedic-preserving-inner { flex-direction: column; gap: 38px; padding-top: 45px; }
   .vedic-preserving-heading, .vedic-preserving-copy { flex: none; width: 100%; }
