@@ -124,10 +124,38 @@
     scheduleProgress();
   }
 
+  function setupBackToTop() {
+    var button = document.querySelector('.back-to-top');
+    if (!button) return;
+    var hideTimer = 0;
+    var update = function () {
+      if (window.scrollY > 600) {
+        if (button.hidden) {
+          button.hidden = false;
+          window.requestAnimationFrame(function () { button.classList.add('is-visible'); });
+        }
+      } else if (!button.hidden) {
+        button.classList.remove('is-visible');
+        window.clearTimeout(hideTimer);
+        hideTimer = window.setTimeout(function () {
+          if (!button.classList.contains('is-visible')) button.hidden = true;
+        }, 260);
+      }
+    };
+    button.addEventListener('click', function () {
+      window.scrollTo(0, 0);
+      button.blur();
+    });
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+  }
+
   function init() {
     if (!document.querySelector('main')) return;
     setupReveals();
     setupProgress();
+    setupBackToTop();
     document.addEventListener('focusin', function (event) {
       var element = event.target && event.target.closest ? event.target.closest('[data-ara-reveal]') : null;
       if (element) {
