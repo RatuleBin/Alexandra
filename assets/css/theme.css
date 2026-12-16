@@ -162,7 +162,7 @@ button { cursor: pointer; }
 /* HOME HERO */
 .home-hero { display: flex; min-height: 980px; background: #EEE8F8; border-bottom: 1px solid #EEE8F8; overflow: hidden; }
 .home-hero-left { flex: 0 0 56%; width: 56%; padding: 200px 79px 90px; display: flex; flex-direction: column; justify-content: center; background: #EEE8F8; }
-.home-hero-right { position: relative; flex: 0 0 44%; width: 44%; min-height: 980px; display: flex; align-items: flex-end; justify-content: center; background: #EEE8F8; padding: 130px 72px 0 0; }
+.home-hero-right { position: relative; flex: 0 0 44%; width: 44%; min-height: 980px; display: flex; align-items: flex-end; justify-content: center; background: #EEE8F8; padding: 130px 72px 70px 0; }
 .home-hero-right img { display: block; width: 100%; max-width: 510px; height: 629px; min-height: 0; object-fit: cover; object-position: center; border-radius: 260px 260px 0 0; }
 .hero-orbit { position: absolute; top: 120px; right: -75px; width: 170px; height: 170px; border: 1px solid rgba(247,242,233,.55); border-radius: 50%; pointer-events: none; }
 .hero-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 26px; color: #493B53; font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: 1.6px; text-transform: uppercase; }
@@ -330,6 +330,7 @@ button { cursor: pointer; }
   .hero-eyebrow-items { flex-direction: column; align-items: flex-start; gap: 4px; }
   .hero-eyebrow-items > span + span::before { content: none; }
   .section-eyebrow .text { font-size: 16px; letter-spacing: 1.2px; }
+  .eyebrow-text, .about-eyebrow .text, .reiki-testimonials-label, .mentorship-invitation-label, .mentorship-rebirth-note p, .pilgrimage-since span, .digital-eyebrow .eyebrow-text { font-size: 16px; letter-spacing: 1.2px; }
   .founder-lines p { font-size: var(--body-size); }
   .journey-card-body { padding: 24px 24px 26px; }
   .journey-card h3, .journey-card:first-child h3 { font-size: 22px; }
@@ -412,8 +413,8 @@ button { cursor: pointer; }
 }
 .eyebrow-text {
   font-family: 'DM Sans', sans-serif;
-  font-size: 14px; font-weight: 600; line-height: 16px;
-  letter-spacing: 2px; color: #696852; text-transform: capitalize;
+  font-size: 18px; font-weight: 600; line-height: 1.4;
+  letter-spacing: 1.6px; color: #493B53; text-transform: uppercase;
 }
 .page-hero-title {
   font-family: 'Newsreader', serif;
@@ -502,15 +503,15 @@ button { cursor: pointer; }
 }
 .quote-label {
   font-family: 'DM Sans', sans-serif;
-  font-size: 14px; font-weight: 600; line-height: 16px;
-  letter-spacing: 2px; text-transform: capitalize; color: #493B53;
+  font-size: 18px; font-weight: 600; line-height: 1.4;
+  letter-spacing: 1.6px; text-transform: uppercase; color: #493B53;
   margin-bottom: 0;
 }
 .quote-rule {
   width: 100%;
   max-width: 980px;
   height: 1px;
-  background: #EEE8F8;
+  background: rgba(133,96,158,.4);
   margin: 28px auto 0 auto;
   border: 0;
 }
@@ -534,9 +535,9 @@ button { cursor: pointer; }
   align-items: flex-start;
   gap: 35px;
   padding: 35px 0 42px 0;
-  border-bottom: 1px solid #EEE8F8;
+  border-bottom: 1px solid rgba(133,96,158,.3);
 }
-.practice-item:first-child { border-top: 1px solid #EEE8F8; }
+.practice-item:first-child { border-top: 1px solid rgba(133,96,158,.3); }
 .practice-num {
   font-family: 'Newsreader', serif;
   font-size: 13px; font-weight: 400; line-height: 1.2em;
@@ -747,7 +748,7 @@ button { cursor: pointer; }
 .about-hero .page-hero-lead strong { font-weight: 700; }
 .about-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; }
 .about-eyebrow .line { flex: 0 0 30px; width: 30px; height: 1px; background: #696852; }
-.about-eyebrow .text { color: #696852; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; line-height: 16px; letter-spacing: 2px; text-transform: capitalize; }
+.about-eyebrow .text { color: #493B53; font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: 1.6px; text-transform: uppercase; }
 .about-badge { position: absolute; bottom: 70px; left: -60px; z-index: 3; display: flex; width: 120px; height: 120px; align-items: center; justify-content: center; padding: 50px 4px 50px 5px; border-radius: 50%; background: #B9A7D9; color: #493B53; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; line-height: 1.3em; letter-spacing: .8px; text-align: center; text-transform: uppercase; }
 .about-early, .about-studies, .about-today { padding: 115px 101px 125px; }
 .about-early { background: #EEE8F8; }
@@ -889,7 +890,6 @@ button { cursor: pointer; }
 .reiki-hero .page-hero-image { flex-basis: 47%; width: 47%; align-self: center; min-height: 0; aspect-ratio: 4 / 3; border-radius: 12px; }
 .reiki-hero .page-hero-image::after { opacity: .5; }
 .reiki-hero .eyebrow { margin-bottom: 30px; }
-.reiki-hero .eyebrow-text { color: #85609E; text-transform: uppercase; }
 .reiki-hero .page-hero-title { max-width: 650px; }
 .reiki-hero-subtitle { max-width: 640px; margin: 25px 0 18px; color: #493B53; font-family: 'Newsreader', serif; font-size: 24px; font-weight: 400; line-height: 1.12em; }
 .reiki-hero .page-hero-lead { max-width: 610px; margin: 0 0 30px; }
@@ -948,7 +948,7 @@ button { cursor: pointer; }
 .reiki-circles .btn-pill:hover { background: #4A3A59; }
 
 .reiki-testimonials { padding: 115px 101px 125px; background: #EEE8F8; }
-.reiki-testimonials-label { padding-bottom: 17px; border-bottom: 1px solid rgba(149,114,176,.2); color: #696852; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; line-height: 16px; letter-spacing: 2px; text-transform: capitalize; }
+.reiki-testimonials-label { padding-bottom: 17px; border-bottom: 1px solid rgba(149,114,176,.2); color: #493B53; font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: 1.6px; text-transform: uppercase; }
 .reiki-testimonials > .section-heading { max-width: 700px; margin: 56px 0 65px; }
 .reiki-testimonials-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #EEE8F8; }
 .reiki-testimonial { display: flex; min-width: 0; min-height: 300px; flex-direction: column; justify-content: space-between; padding: 38px; border-right: 1px solid rgba(149,114,176,.2); border-bottom: 1px solid rgba(149,114,176,.2); background: #fff; }
@@ -959,7 +959,7 @@ button { cursor: pointer; }
 .reiki-dedication p { margin: 0; padding: 20px; border-left: 2px solid #85609E; background: #fff; color: #493B53; font-family: 'Newsreader', serif; font-size: var(--body-size); font-weight: 400; line-height: var(--body-line); }
 .reiki-disclaimer { display: flex; align-items: center; justify-content: center; gap: 144px; padding: 60px 50px; border-bottom: 2px solid #fff; background: #30263D; }
 .reiki-disclaimer-heading { flex: 0 1 30%; width: 30%; min-width: 0; }
-.reiki-disclaimer-heading h2 { margin: 0 0 10px; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; line-height: 16px; letter-spacing: 2px; text-align: right; text-transform: capitalize; }
+.reiki-disclaimer-heading h2 { margin: 0 0 10px; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: 1.6px; text-align: right; text-transform: uppercase; }
 .reiki-disclaimer-copy { flex: 0 1 70%; width: 70%; min-width: 0; }
 .reiki-disclaimer-copy p { margin: 0; color: rgba(255,255,255,.61); font-family: 'Newsreader', serif; font-size: var(--body-size); font-weight: 400; line-height: var(--body-line); }
 
@@ -989,7 +989,6 @@ button { cursor: pointer; }
   .reiki-hero .page-hero-content { padding: 85px 24px 70px; }
   .reiki-hero .page-hero-image { min-height: 0; }
   .reiki-hero .page-hero-title { font-size: 52px; letter-spacing: -1px; }
-  .reiki-hero .eyebrow-text { font-size: 11px; }
   .reiki-hero-subtitle { font-size: 24px; }
   .reiki-hero .page-hero-lead { margin-top: 30px; }
   .reiki-about { padding: 85px 24px; }
@@ -1008,7 +1007,6 @@ button { cursor: pointer; }
   .reiki-option-label, .reiki-option-level { font-size: 11px; }
   .reiki-circles { padding: 85px 24px; }
   .reiki-circles-heading .section-heading { font-size: 44px; letter-spacing: -1.5px; }
-  .reiki-testimonials-label { font-size: 11px; }
   .reiki-testimonials-grid { grid-template-columns: minmax(0, 1fr); }
   .reiki-testimonial { padding: 28px; }
   .reiki-testimonial figcaption { font-size: 11px; }
@@ -1078,7 +1076,6 @@ button { cursor: pointer; }
 .vedic-preserving-copy { flex: 0 1 50.5%; width: 50.5%; min-width: 0; }
 .vedic-preserving-photo { max-width: 420px; margin: 42px 0 0; }
 .vedic-preserving-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1065 / 1400; object-fit: cover; }
-.vedic-preserving-photo figcaption { margin-top: 14px; color: #696852; font-family: 'DM Sans', sans-serif; font-size: 13px; line-height: 1.5em; }
 
 @media (max-width: 1024px) {
   .vedic-hero { min-height: 0; flex-direction: column; }
@@ -1106,7 +1103,6 @@ button { cursor: pointer; }
   .vedic-hero .page-hero-content { padding: 85px 24px 70px; }
   .vedic-hero .page-hero-image { min-height: 480px; }
   .vedic-hero .page-hero-title { font-size: 52px; letter-spacing: -1px; }
-  .vedic-hero .eyebrow-text { font-size: 11px; }
   .vedic-split-image { min-height: 480px; }
   .vedic-split-content { padding: 85px 24px 70px; }
   .vedic-heading { font-size: 45px; }
@@ -1128,11 +1124,10 @@ button { cursor: pointer; }
 .mentorship-hero .page-hero-image::after { background: linear-gradient(253deg, rgba(73,59,83,.2), transparent 55%); mix-blend-mode: overlay; }
 .mentorship-hero .page-hero-title { max-width: 650px; }
 .mentorship-hero .eyebrow-line { background: #493B53; }
-.mentorship-hero .eyebrow-text { color: #493B53; }
 .mentorship-hero-lead { max-width: 610px; margin: 30px 0; color: #493B53; font-family: 'Newsreader', serif; font-size: 24px; line-height: 36px; }
 .mentorship-hero-image p { position: absolute; z-index: 1; right: 20px; bottom: 20px; left: 20px; margin: 0; color: #FFFFFFCC; font: 400 9px/14px 'DM Sans', sans-serif; letter-spacing: 1.26px; text-transform: uppercase; }
 .mentorship-invitation { min-height: 520px; padding: 115px 101px 125px; background: #EEE8F8; }
-.mentorship-invitation-label { margin-bottom: 40px; padding-bottom: 15px; border-bottom: 1px solid #EEE8F8; color: #493B53; font: 600 14px/16px 'DM Sans', sans-serif; letter-spacing: 2px; text-transform: capitalize; }
+.mentorship-invitation-label { margin-bottom: 40px; padding-bottom: 15px; border-bottom: 1px solid #EEE8F8; color: #493B53; font: 600 18px/1.4 'DM Sans', sans-serif; letter-spacing: 1.6px; text-transform: uppercase; }
 .mentorship-invitation-grid, .mentorship-why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 50px 150px; }
 .mentorship-invitation h2, .mentorship-why h2, .mentorship-works h2 { margin: 0; color: #493B53; font: 400 68px/1.04 'Newsreader', serif; letter-spacing: -2.4px; }
 .mentorship-copy { color: #696852; font-family: 'Newsreader', serif; font-size: var(--body-size); line-height: var(--body-line); }
@@ -1147,16 +1142,17 @@ button { cursor: pointer; }
 .mentorship-rebirth .mentorship-copy p { margin-bottom: var(--body-gap); }
 .mentorship-rebirth .mentorship-copy p:last-child { margin-bottom: 0; }
 .mentorship-rebirth-note hr { height: 1px; margin: 0 0 15px; border: 0; background: #EEE8F8; }
-.mentorship-rebirth-note p { margin: 0; color: #493B53; font-family: 'Newsreader', serif; font-size: var(--body-size); line-height: var(--body-line); }
+.mentorship-rebirth-note p { margin: 0; color: #493B53; font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: 1.6px; text-transform: uppercase; }
 .mentorship-why { min-height: 520px; align-content: center; padding: 115px 101px 125px; background: #EEE8F8; }
-.mentorship-why .section-eyebrow { margin-bottom: 0; }
+.mentorship-why .section-eyebrow { margin-bottom: 18px; }
 .mentorship-why .section-eyebrow .line, .mentorship-works .section-eyebrow .line { background: #493B53; }
 .mentorship-why .section-eyebrow .text, .mentorship-works .section-eyebrow .text { color: #493B53; }
 .mentorship-works { display: grid; min-height: 520px; grid-template-columns: 45fr 55fr; gap: 150px; padding: 115px 101px 125px; background: #EEE8F8; }
-.mentorship-works .section-eyebrow { margin-bottom: 0; }
+.mentorship-works .section-eyebrow { margin-bottom: 18px; }
 .mentorship-works-intro { margin: 20px 0 0; color: #696852; font-family: 'Newsreader', serif; font-size: 24px; line-height: var(--body-line); }
 .mentorship-works .mentorship-copy p { margin-bottom: var(--body-gap); }
 .mentorship-works .mentorship-copy p:last-child { margin-bottom: 0; }
+.mentorship-why .mentorship-copy, .mentorship-works .mentorship-copy { background: #fff; border: 1px solid rgba(149,114,176,.18); border-radius: 16px; padding: 38px 42px; box-shadow: 0 18px 40px rgba(48,38,61,.06); }
 .mentorship-duration { margin-top: 30px; padding: 38px; border-left: 3px solid #B9A7D9; background: #EEE8F8; }
 .mentorship-duration span, .mentorship-duration p { color: #696852; font: 600 14px/16px 'DM Sans', sans-serif; letter-spacing: 2px; text-transform: capitalize; }
 .mentorship-duration span { color: #85609E; }
@@ -1185,16 +1181,17 @@ button { cursor: pointer; }
 .pilgrimage-hero-author { margin: 0; color: #fff; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1.87px; text-transform: uppercase; }
 .pilgrimage-story { display: grid; min-height: 520px; grid-template-columns: 35fr 65fr; gap: 150px; padding: 115px 101px 125px; background: #EEE8F8; }
 .pilgrimage-since { display: flex; flex-direction: column; align-items: flex-start; color: #85609E; }
-.pilgrimage-since span { font: 600 10px/1.4 'DM Sans', sans-serif; letter-spacing: 1.3px; text-transform: uppercase; }
+.pilgrimage-since span { color: #493B53; font: 600 18px/1.4 'DM Sans', sans-serif; letter-spacing: 1.6px; text-transform: uppercase; }
 .pilgrimage-since strong { font: 400 120px/120px 'Newsreader', serif; }
 .pilgrimage-story-copy { color: #696852; font-family: 'Newsreader', serif; font-size: var(--body-size); line-height: var(--body-line); }
 .pilgrimage-story-copy p { margin: 0 0 var(--body-gap); }
 .pilgrimage-note { margin-top: 30px; padding: 38px; border-left: 3px solid #B9A7D9; }
 .pilgrimage-note h2 { margin: 0; color: #493B53; font: 400 24px/1.55 'Newsreader', serif; }
 .pilgrimage-quotes { padding: 115px 101px 125px; background: #EEE8F8; }
-.pilgrimage-quotes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 142px; margin-bottom: 80px; }
+.pilgrimage-quotes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-bottom: 64px; }
 .pilgrimage-quotes blockquote { margin: 0 0 20px; color: #493B53; font: 400 46px/55px 'Newsreader', serif; }
-.pilgrimage-quotes-grid p { margin: 0; color: #493B53; font: 600 10px/1.4 'DM Sans', sans-serif; letter-spacing: 1.3px; text-transform: uppercase; }
+.pilgrimage-quotes-grid > div { background: #fff; border: 1px solid rgba(149,114,176,.18); border-radius: 16px; padding: 40px 44px; box-shadow: 0 18px 40px rgba(48,38,61,.05); }
+.pilgrimage-quotes-grid p { margin: 0; color: #493B53; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1.3px; text-transform: uppercase; }
 
 /* PODCAST PAGE */
 .podcast-page-hero { display: flex; align-items: center; gap: 90px; padding: 170px 101px 110px; background: #EEE8F8; }
@@ -1227,7 +1224,7 @@ button { cursor: pointer; }
 
 .digital-hero { position: relative; display: grid; min-height: 520px; place-items: center; overflow: hidden; padding: 90px 24px; background: #EEE8F8; }
 .digital-content { position: relative; z-index: 1; width: 100%; max-width: 700px; text-align: center; }
-.digital-badge { margin: 0 0 20px; color: #85609E; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1.87px; }
+.digital-eyebrow { justify-content: center; margin-bottom: 24px; }
 .digital-content h1 { margin: 0 0 20px; color: #493B53; font: 400 68px/.95 'Newsreader', serif; letter-spacing: -1px; }
 .digital-content h1 em { color: #85609E; }
 .digital-description, .digital-note { margin: 0; color: #696852; font-family: 'Newsreader', serif; font-size: var(--body-size); line-height: var(--body-line); }
@@ -1460,8 +1457,9 @@ button { cursor: pointer; }
   .mentorship-invitation h2, .mentorship-why h2, .mentorship-works h2 { font-size: 37px; }
   .mentorship-rebirth { padding: 85px 24px; }
   .mentorship-rebirth-grid { grid-template-columns: 1fr; gap: 40px; margin-bottom: 20px; }
-  .mentorship-rebirth-note p { font-size: var(--body-size); }
+  .mentorship-rebirth-note p { font-size: 16px; letter-spacing: 1.2px; }
   .mentorship-works { grid-template-columns: 1fr; gap: 20px; }
+  .mentorship-why .mentorship-copy, .mentorship-works .mentorship-copy { padding: 26px 24px; }
   .mentorship-duration { padding: 27px; }
   .mentorship-duration h3 { font-size: 20px; }
   .mentorship-cta h2 { font-size: 38px; }
@@ -1474,7 +1472,8 @@ button { cursor: pointer; }
   .pilgrimage-note { padding: 27px; }
   .pilgrimage-note h2 { font-size: 20px; }
   .pilgrimage-quotes { padding: 85px 24px; }
-  .pilgrimage-quotes-grid { grid-template-columns: 1fr; gap: 50px; margin-bottom: 30px; }
+  .pilgrimage-quotes-grid { grid-template-columns: 1fr; gap: 24px; margin-bottom: 30px; }
+  .pilgrimage-quotes-grid > div { padding: 28px 24px; }
   .pilgrimage-quotes blockquote { font-size: 24px; line-height: 40px; }
   .podcast-teachings { padding: 80px 24px 90px; }
   .podcast-page-hero { padding: 110px 24px 70px; }
@@ -1551,7 +1550,7 @@ button { cursor: pointer; }
 .post-list-item--compact h2 { font-size: 24px; }
 
 /* Gatherings page accents. */
-.gathering-theme-note { max-width: 420px; margin: 0; color: #696852; font-size: 14px; font-weight: 600; letter-spacing: 2px; line-height: 16px; text-transform: capitalize; }
+.gathering-theme-note { max-width: 420px; margin: 0; color: #696852; font-size: 14px; font-weight: 600; letter-spacing: 2px; line-height: 1.6; }
 .practices-lead { margin: 0 0 24px; color: #493B53; font-family: 'Newsreader', serif; font-size: 24px; font-weight: 400; line-height: 51px; }
 .col--raised { padding-top: 52px; }
 
@@ -1724,20 +1723,21 @@ button { cursor: pointer; }
   align-items: start;
   max-width: 1100px;
   margin: 66px 0 0;
-  padding: 30px 34px;
-  border: 1px solid rgba(149,114,176,.2);
-  border-left: 3px solid #85609E;
-  background: rgba(253,251,247,.78);
-  box-shadow: 0 16px 38px rgba(48,38,61,.055);
+  padding: 40px 44px;
+  border: 1px solid rgba(149,114,176,.22);
+  border-left: 4px solid #85609E;
+  border-radius: 16px;
+  background: #FBF9FD;
+  box-shadow: 0 18px 44px rgba(48,38,61,.07);
 }
 .about-studies-closing-label {
   margin: 3px 0 0;
   color: #85609E;
   font-family: 'DM Sans', sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 1.5px;
+  letter-spacing: 2px;
   text-transform: uppercase;
 }
 .about-studies-closing-copy {
@@ -1796,7 +1796,7 @@ button { cursor: pointer; }
     grid-template-columns: 1fr;
     gap: 12px;
     margin-top: 38px;
-    padding: 24px;
+    padding: 28px 24px;
   }
   .about-studies-closing-copy {
     font-size: var(--body-size);
