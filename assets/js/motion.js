@@ -151,11 +151,91 @@
     update();
   }
 
+  function setupParallax() {
+    if (isReduced()) return;
+    var targets = [];
+    function add(selector, depth) {
+      document.querySelectorAll(selector).forEach(function (element) {
+        targets.push({ element: element, depth: depth });
+      });
+    }
+    add('.home-hero-right img', 30);
+    add('.hero-orbit', 55);
+    add('.page-hero-image > img', 16);
+    if (!targets.length) return;
+
+    var queued = false;
+    function update() {
+      queued = false;
+      var viewport = window.innerHeight || document.documentElement.clientHeight || 1;
+      targets.forEach(function (target) {
+        var rect = target.element.getBoundingClientRect();
+        if (rect.bottom < -80 || rect.top > viewport + 80) return;
+        var progress = (rect.top + rect.height / 2 - viewport / 2) / viewport;
+        var shift = -progress * target.depth;
+        if (shift > target.depth) shift = target.depth;
+        if (shift < -target.depth) shift = -target.depth;
+        target.element.style.setProperty('--ara-px', shift.toFixed(1) + 'px');
+      });
+    }
+    function onScroll() {
+      if (!queued) {
+        queued = true;
+        window.requestAnimationFrame(update);
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    onScroll();
+  }
+
+  function setupCountUps() {
+    var nodes = document.querySelectorAll('.stat-num');
+    if (!nodes.length) return;
+
+    function animate(node) {
+      var match = (node.textContent || '').trim().match(/^(\d+)(\D*)$/);
+      if (!match) return;
+      var target = parseInt(match[1], 10);
+      var suffix = match[2];
+      if (isReduced() || !target) {
+        node.textContent = target + suffix;
+        return;
+      }
+      var start = 0;
+      var duration = 1100;
+      function step(timestamp) {
+        if (!start) start = timestamp;
+        var progress = Math.min(1, (timestamp - start) / duration);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        node.textContent = Math.round(target * eased) + suffix;
+        if (progress < 1) window.requestAnimationFrame(step);
+      }
+      node.textContent = '0' + suffix;
+      window.requestAnimationFrame(step);
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      nodes.forEach(animate);
+      return;
+    }
+    var countObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        countObserver.unobserve(entry.target);
+        animate(entry.target);
+      });
+    }, { threshold: 0.6 });
+    nodes.forEach(function (node) { countObserver.observe(node); });
+  }
+
   function init() {
     if (!document.querySelector('main')) return;
     setupReveals();
     setupProgress();
     setupBackToTop();
+    setupParallax();
+    setupCountUps();
     document.addEventListener('focusin', function (event) {
       var element = event.target && event.target.closest ? event.target.closest('[data-ara-reveal]') : null;
       if (element) {
