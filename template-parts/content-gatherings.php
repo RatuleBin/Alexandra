@@ -26,8 +26,8 @@
     <div class="two-col">
       <div class="col narrow">
         <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">What To Expect</span></div>
-        <h2 class="section-heading">Each gathering offers a unique experience,</h2>
-        <p class="body-text gathering-theme-note">Often Centered Around A Particular Spiritual Theme, Intention, Or Occasion.</p>
+        <h2 class="section-heading">Each gathering offers a unique experience</h2>
+        <p class="body-text gathering-theme-note">Often centered around a particular spiritual theme, intention, or occasion.</p>
       </div>
       <div class="col">
         <p class="practices-lead">Practices may include:</p>

@@ -104,7 +104,6 @@
       <h2 class="vedic-heading" id="vedic-preserving-title">Preserving Guruji&#39;s Teachings</h2>
       <figure class="vedic-preserving-photo">
         <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/image_main-4.png' ); ?>" alt="Alexandra Savithri Amba standing with Guruji Amritapadananda, seated in saffron and rudraksha beads, and Professor Sheshin" width="1065" height="1400" loading="lazy" decoding="async">
-        <figcaption>With Guruji Amritapadananda (Professor P. A. Seshan) and Professor Sheshin</figcaption>
       </figure>
     </div>
     <div class="vedic-preserving-copy">
