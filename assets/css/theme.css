@@ -1190,21 +1190,25 @@ button { cursor: pointer; }
 .pilgrimage-hero .section-eyebrow .line { background: #FFFFFFAD; }
 .pilgrimage-hero .section-eyebrow .text { color: #fff; font-size: 14px; line-height: 1.4; letter-spacing: 2px; text-transform: uppercase; }
 .pilgrimage-hero h1 { margin: 0 0 30px; color: #fff; font: 400 68px/.95 'Newsreader', serif; letter-spacing: -1px; }
-.pilgrimage-hero h1 em { color: #fff; }
+.pilgrimage-subheading { margin: 0 0 16px; color: white; font: 400 clamp(28px, 3vw, 38px)/1.2 'Newsreader', serif; }
+.pilgrimage-welcome { margin: 0 0 36px; max-width: 46ch; color: white; font: 400 18px/1.55 'DM Sans', sans-serif; }
 .pilgrimage-hero-quote { max-width: 640px; margin: 0 0 20px; color: #fff; font: 400 24px/1.12 'Newsreader', serif; }
 .pilgrimage-hero-author { margin: 0; color: #fff; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1.87px; text-transform: uppercase; }
-.pilgrimage-story { display: grid; min-height: 520px; grid-template-columns: 35fr 65fr; gap: 150px; padding: 115px 101px 125px; background: #EEE8F8; }
-.pilgrimage-since { display: flex; flex-direction: column; align-items: flex-start; color: #85609E; }
-.pilgrimage-since span { color: #493B53; font: 600 18px/1.4 'DM Sans', sans-serif; letter-spacing: 1.6px; text-transform: uppercase; }
-.pilgrimage-since strong { font: 400 120px/120px 'Newsreader', serif; }
+.pilgrimage-story { padding: 90px 6vw; background: #EEE8F8; }
+.pilgrimage-story-copy { max-width: 800px; margin: auto; }
 .pilgrimage-story-copy { color: #696852; font-family: 'Newsreader', serif; font-size: var(--body-size); line-height: var(--body-line); }
 .pilgrimage-story-copy p { margin: 0 0 var(--body-gap); }
-.pilgrimage-note { margin-top: 30px; padding: 38px; border-left: 3px solid #B9A7D9; }
-.pilgrimage-note h2 { margin: 0; color: #493B53; font: 400 24px/1.55 'Newsreader', serif; }
-.pilgrimage-quotes { padding: 115px 101px 125px; background: #EEE8F8; }
-.pilgrimage-quotes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-bottom: 64px; }
-.pilgrimage-quotes blockquote { margin: 0 0 20px; color: #493B53; font: 400 46px/55px 'Newsreader', serif; }
-.pilgrimage-quotes-grid > div { background: #fff; border: 1px solid rgba(149,114,176,.18); border-radius: 16px; padding: 40px 44px; box-shadow: 0 18px 40px rgba(48,38,61,.05); }
+.pilgrimage-story-copy p:last-child { margin-bottom: 0; }
+.pilgrimage-gallery, .pilgrimage-inquiry { text-align: center; padding: clamp(48px, 6vw, 88px) 24px; background: #FDFBF7; }
+.pilgrimage-gallery h2 { margin: 0; font-size: clamp(36px, 5vw, 58px); }
+.pilgrimage-gallery p { margin: 18px 0 0; color: #696852; }
+.pilgrimage-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; max-width: 1140px; margin: 36px auto; }
+.pilgrimage-photos:empty, .pilgrimage-gallery .pilgrimage-photos:not(:empty) + p { display: none; }
+.pilgrimage-photos img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 14px; }
+.pilgrimage-quotes { padding: 85px 6vw; background: #EEE8F8; }
+.pilgrimage-quotes-grid { max-width: 780px; margin: auto; text-align: center; }
+.pilgrimage-quotes-grid > div + div { margin-top: 36px; padding-top: 36px; border-top: 1px solid #B9A7D9; }
+.pilgrimage-quotes blockquote { margin: 0 0 18px; color: #493B53; font: italic 400 clamp(20px, 2vw, 24px)/1.5 'Newsreader', serif; }
 .pilgrimage-quotes-grid p { margin: 0; color: #493B53; font: 600 11px/1.4 'DM Sans', sans-serif; letter-spacing: 1.3px; text-transform: uppercase; }
 
 /* PODCAST PAGE */
@@ -1432,9 +1436,7 @@ button { cursor: pointer; }
   .pilgrimage-hero { padding: 100px 40px; }
   .pilgrimage-hero h1 { font-size: 60px; letter-spacing: -1px; }
   .pilgrimage-hero-quote { font-size: 22px; }
-  .pilgrimage-story { min-height: 460px; padding: 80px 40px; }
   .pilgrimage-quotes { padding: 100px 40px; }
-  .pilgrimage-quotes blockquote { font-size: 37px; }
   .podcast-teachings { padding: 100px 40px; }
   .podcast-player iframe { height: 620px; }
   .podcast-teachings h2 { font-size: 44px; }
@@ -1481,14 +1483,8 @@ button { cursor: pointer; }
   .pilgrimage-hero { min-height: 60vh; padding: 85px 24px; }
   .pilgrimage-hero h1 { font-size: 52px; letter-spacing: -1px; }
   .pilgrimage-hero-quote { font-size: 20px; letter-spacing: 0; }
-  .pilgrimage-story { grid-template-columns: 1fr; gap: 20px; padding: 60px 24px 40px; }
-  .pilgrimage-since strong { font-size: 50px; line-height: 50px; }
-  .pilgrimage-note { padding: 27px; }
-  .pilgrimage-note h2 { font-size: 20px; }
+  .pilgrimage-story { padding: 60px 24px; }
   .pilgrimage-quotes { padding: 85px 24px; }
-  .pilgrimage-quotes-grid { grid-template-columns: 1fr; gap: 24px; margin-bottom: 30px; }
-  .pilgrimage-quotes-grid > div { padding: 28px 24px; }
-  .pilgrimage-quotes blockquote { font-size: 24px; line-height: 40px; }
   .podcast-teachings { padding: 80px 24px 90px; }
   .podcast-page-hero { padding: 110px 24px 70px; }
   .podcast-page-art { width: 100%; max-width: 340px; }
