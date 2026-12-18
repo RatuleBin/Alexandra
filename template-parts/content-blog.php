@@ -1,5 +1,5 @@
 <?php
-/** Template part: Blog (The Journal). */
+/** Template part: Blog (Writings). */
 $ara_blog_state = ara_blog_filter_state();
 $ara_blog_archive = is_category() || is_tag();
 $ara_blog_filter = $ara_blog_state['slug'];
@@ -39,19 +39,14 @@ if ( ( $ara_blog_archive || is_home() ) && have_posts() ) {
 }
 
 $ara_blog_has_featured = ( ! $ara_blog_filter && ! $ara_blog_archive && $ara_blog_cards );
-$ara_blog_count_label = 1 === $ara_blog_count
-	? __( '1 essay', 'alexandra' )
-	/* translators: %d: number of journal essays. */
-	: sprintf( __( '%d essays', 'alexandra' ), $ara_blog_count );
 ?>
 <section class="ara-blog" aria-labelledby="ara-blog-title" data-active-filter="<?php echo esc_attr( $ara_blog_filter ); ?>" data-active-type="<?php echo esc_attr( $ara_blog_type ); ?>" data-tags="<?php echo esc_attr( implode( ',', ara_blog_tag_slugs() ) ); ?>" data-archive="<?php echo $ara_blog_archive ? '1' : '0'; ?>">
   <div class="ara-blog-hero">
     <span class="ara-blog-orb" aria-hidden="true"></span>
     <div class="ara-blog-hero-inner">
-      <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">The Journal</span></div>
+      <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">Writings</span></div>
       <h1 class="ara-blog-title" id="ara-blog-title">Reflections on <em>healing</em> &amp; the spiritual path</h1>
       <p class="ara-blog-lead">Reiki, Vedic healing, meditation, mantra, and the sacred arts &mdash; essays by Alexandra Savithri Amba.</p>
-      <p class="ara-blog-count"><?php echo esc_html( $ara_blog_count_label ); ?></p>
     </div>
   </div>
 
@@ -94,7 +89,7 @@ $ara_blog_count_label = 1 === $ara_blog_count
     <div class="ara-blog-subscribe">
       <div class="ara-blog-subscribe-copy">
         <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">Stay in touch</span></div>
-        <h2>New essays, by email</h2>
+        <h2>Stay Connected</h2>
         <p>Occasional letters with new writing, class announcements and gatherings from the American Reiki Academy and the Vedic Healing Center.</p>
       </div>
       <div class="ara-blog-subscribe-form">
