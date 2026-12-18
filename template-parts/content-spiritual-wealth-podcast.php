@@ -7,7 +7,7 @@
   <div class="podcast-page-copy">
     <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">The Podcast</span></div>
     <h1 class="podcast-page-title" id="podcast-title">Spiritual <em>Wealth</em></h1>
-    <p class="podcast-page-byline">With Alexandra Savithri Amba, M.A.</p>
+    <p class="podcast-page-byline">With Alexandra Savithri Amba, M.A.<br>Reiki Master, Vedic Healing Master, Clairaudient, Channel, and Healer.</p>
     <p class="podcast-page-lead">It all begins with energy.</p>
     <div class="podcast-page-body">
       <p>Drawing upon more than 35 years of healing, teaching, spiritual practice, and study, I share teachings on metaphysics, Reiki, Vedic Healing, meditation, Sanskrit mantra, intuition, manifestation, spiritual growth, and Feng Shui.</p>

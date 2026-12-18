@@ -802,15 +802,26 @@ button { cursor: pointer; }
 .healing-photo-placeholder-mark::before { color: #85609E; content: '+'; font: 400 30px/1 'Newsreader', serif; }
 .healing-photo-placeholder-label { color: #85609E; font: 600 10px/1.4 'DM Sans', sans-serif; letter-spacing: 1.2px; text-transform: uppercase; }
 .healing-section { display: flex; gap: 100px; padding: 115px 101px 125px; }
-.healing-reiki { background: #FDFBF7; }
+.healing-reiki {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: center;
+  gap: 56px 6vw;
+  background: #FDFBF7;
+}
+.healing-reiki .healing-testimonial { grid-column: 1 / -1; padding-top: 0; }
+.healing-reiki .healing-testimonial-card { padding-inline: clamp(24px, 7vw, 120px); }
+.healing-reiki .session-length { flex-flow: row wrap; align-items: center; gap: 8px 24px; }
+.healing-reiki .session-length span { font-size: 12px; }
+.healing-reiki .session-length strong { font-size: 23px; }
 .healing-soul { background: #EEE8F8; }
 .healing-info, .healing-testimonial { flex: 1 1 0; min-width: 0; }
 .healing-info .section-eyebrow { margin-bottom: 30px; }
 .healing-info .section-heading { margin-bottom: 0; }
 .healing-intro { margin: 30px 0; color: #696852; font-family: 'Newsreader', serif; font-size: 24px; line-height: 1.5em; }
 .healing-info .body-text { margin: 0 0 30px; }
-.healing-reiki-photo { margin: 26px 0 32px; }
-.healing-reiki-photo img { display: block; width: auto; max-width: 100%; max-height: 520px; margin: 0 auto 0 0; border-radius: 18px; box-shadow: 0 24px 50px -22px rgba(73,59,83,.38); object-fit: contain; }
+.healing-reiki-photo { margin: 0; justify-self: center; }
+.healing-reiki-photo img { display: block; width: 100%; max-width: 290px; height: auto; border-radius: 18px; box-shadow: 0 24px 50px -22px rgba(73,59,83,.38); object-fit: contain; }
 .session-length { display: flex; width: 520px; max-width: 100%; flex-direction: column; gap: 6px; margin: 6px 0 36px; padding: 18px 0; border-top: 1px solid rgba(149,114,176,.2); border-bottom: 1px solid rgba(149,114,176,.2); }
 .session-length span { color: #696852; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; line-height: 1.4em; letter-spacing: 1.26px; text-transform: uppercase; }
 .session-length strong { color: #493B53; font-family: 'Newsreader', serif; font-size: 18px; font-weight: 400; line-height: 1.4em; }
@@ -846,6 +857,7 @@ button { cursor: pointer; }
   .healing-hero { min-height: 0; flex-direction: column; }
   .healing-hero-content { flex: none; width: 100%; padding: 85px 40px 70px; }
   .healing-hero-gallery { flex: none; width: 100%; max-width: 640px; margin: 6px auto 56px; padding: 0 40px; }
+  .healing-reiki { grid-template-columns: 100%; }
   .healing-section { flex-direction: column; gap: 20px; padding: 100px 40px; }
   .healing-info, .healing-testimonial { flex: none; width: 100%; }
   .healing-testimonial { padding-top: 25px; }
@@ -876,7 +888,7 @@ button { cursor: pointer; }
   .healing-photo-placeholder-label { font-size: 10px; letter-spacing: .8px; }
   .healing-hero p { font-size: var(--body-size); }
   .healing-reiki-photo { margin: 22px 0 28px; }
-  .healing-reiki-photo img { max-height: 440px; margin-right: auto; margin-left: auto; }
+  .healing-reiki-photo img { max-width: 220px; }
   .healing-section { padding: 85px 24px; }
   .healing-info .section-heading { font-size: 44px; letter-spacing: -1.5px; }
   .healing-testimonial-card { padding: 27px; }
