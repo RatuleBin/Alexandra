@@ -21,7 +21,7 @@
 
 <section class="about-early">
   <div class="about-section-head">
-    <div class="about-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">The Early Years</span></div>
+    <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">The Early Years</span></div>
     <h2 class="about-section-title">Reiki and the Healing Arts</h2>
   </div>
   <div class="about-early-columns">
@@ -43,7 +43,7 @@
 
 <section class="about-studies" aria-labelledby="about-studies-title">
   <div class="about-section-head about-studies-heading">
-    <div class="about-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">South India, 1998</span></div>
+    <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">South India, 1998</span></div>
     <h2 class="about-section-title" id="about-studies-title">Studies in <em>Vedic Healing</em></h2>
   </div>
   <div class="about-studies-columns">
@@ -70,7 +70,7 @@
 
 <section class="about-today" aria-labelledby="about-today-title">
   <div class="about-today-heading">
-    <div class="about-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">The Work Today</span></div>
+    <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">The Work Today</span></div>
     <h2 class="about-section-title" id="about-today-title">Teaching <em>and Spiritual Practice</em></h2>
     <p class="about-feature-intro about-today-intro">Today, Alexandra brings together more than three decades of healing, teaching, and spiritual practice in her work.</p>
   </div>

@@ -64,6 +64,11 @@ $ara_blog_count_label = 1 === $ara_blog_count
           <a href="<?php echo esc_url( ara_blog_taxonomy_url( 'category', $ara_blog_category_slug ) ); ?>" data-filter="<?php echo esc_attr( $ara_blog_category_slug ); ?>"<?php if ( 'category' === $ara_blog_type && $ara_blog_filter === $ara_blog_category_slug ) : ?> aria-current="page"<?php endif; ?>><?php echo esc_html( $ara_blog_category_name ); ?></a>
         <?php endforeach; ?>
       </nav>
+      <form class="site-search" role="search" action="<?php echo esc_url( home_url( '/' ) ); ?>" method="get">
+        <label class="screen-reader-text" for="blog-search"><?php esc_attr_e( 'Search articles', 'alexandra' ); ?></label>
+        <input type="search" id="blog-search" name="s" placeholder="<?php esc_attr_e( 'Search articles&#8230;', 'alexandra' ); ?>" value="<?php echo esc_attr( get_search_query() ); ?>">
+        <button type="submit"><?php esc_html_e( 'Search', 'alexandra' ); ?></button>
+      </form>
     </div>
   </div>
 

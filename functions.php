@@ -1400,11 +1400,12 @@ function ara_favicon_tags() {
 add_action( 'wp_head', 'ara_favicon_tags', 5 );
 
 function alexandra_scripts() {
-	wp_enqueue_style( 'alexandra-theme', get_template_directory_uri() . '/assets/css/theme.css', array(), ALEXANDRA_VERSION );
-	wp_enqueue_style( 'alexandra-motion', get_template_directory_uri() . '/assets/css/motion.css', array( 'alexandra-theme' ), ALEXANDRA_VERSION );
-	wp_enqueue_script( 'alexandra-nav', get_template_directory_uri() . '/assets/js/nav.js', array(), ALEXANDRA_VERSION, true );
-	wp_enqueue_script( 'alexandra-legal', get_template_directory_uri() . '/assets/js/legal.js', array(), ALEXANDRA_VERSION, true );
-	wp_enqueue_script( 'alexandra-motion', get_template_directory_uri() . '/assets/js/motion.js', array( 'alexandra-nav' ), ALEXANDRA_VERSION, true );
+	$asset_version = ara_asset_version();
+	wp_enqueue_style( 'alexandra-theme', get_template_directory_uri() . '/assets/css/theme.css', array(), $asset_version );
+	wp_enqueue_style( 'alexandra-motion', get_template_directory_uri() . '/assets/css/motion.css', array( 'alexandra-theme' ), $asset_version );
+	wp_enqueue_script( 'alexandra-nav', get_template_directory_uri() . '/assets/js/nav.js', array(), $asset_version, true );
+	wp_enqueue_script( 'alexandra-legal', get_template_directory_uri() . '/assets/js/legal.js', array(), $asset_version, true );
+	wp_enqueue_script( 'alexandra-motion', get_template_directory_uri() . '/assets/js/motion.js', array( 'alexandra-nav' ), $asset_version, true );
 	if ( is_singular( 'post' ) && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
@@ -1441,3 +1442,4 @@ function alexandra_widgets() {
 add_action( 'widgets_init', 'alexandra_widgets' );
 
 require_once get_template_directory() . '/inc/media.php';
+require_once get_template_directory() . '/inc/cache.php';

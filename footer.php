@@ -6,7 +6,7 @@
 <footer class="site-footer">
   <div class="footer-branding">
   <div class="footer-logo-wrap">
-    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="American Reiki Academy home"><img class="footer-logo" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Alexandra_Savithri_Amba_logo.png' ); ?>" alt="American Reiki &amp; Sound Healing Academy logo" width="150" height="150" loading="lazy" decoding="async"></a>
+    <a href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="American Reiki Academy home"><img class="footer-logo" src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Alexandra_Savithri_Amba_logo.png' ); ?>" alt="American Reiki Academy logo" width="150" height="150" loading="lazy" decoding="async"></a>
   </div>
 
   <div class="whatsapp-btn-container">
@@ -42,8 +42,11 @@
   </nav>
   </div>
 
-  <div class="footer-copyright"><p class="footer-copy">&copy; 2026 Alexandra Savithri Amba, M.A. All rights reserved.</p></div>
+  <div class="footer-copyright"><p class="footer-copy">&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> Alexandra Savithri Amba, M.A. All rights reserved.</p></div>
 </footer>
+<button type="button" class="back-to-top" aria-label="<?php esc_attr_e( 'Back to top', 'alexandra' ); ?>" hidden>
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M12 5.24.9 12.3l1.5 1.5L11 9.2V19h2V9.2l4.6 4.6 1.5-1.5z"/></svg>
+</button>
 <?php wp_footer(); ?>
 </body>
 </html>

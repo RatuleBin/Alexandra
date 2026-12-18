@@ -101,6 +101,7 @@ html.ara-motion-ready [data-ara-reveal='right']:not(.ara-revealed) { transform: 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
   .ara-scroll-progress { display: none !important; }
+  .home-hero-right img, .hero-orbit, .page-hero-image > img { transform: none !important; }
   html.ara-motion-ready [data-ara-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
   .btn-pill, .btn-pill:hover, .btn-pill:focus-visible, .journey-card, .journey-card:hover, .ara-card, .ara-card:hover, .social-icon, .social-icon:hover, .social-icon:focus-visible, .whatsapp-btn, .whatsapp-btn:hover { transform: none !important; transition: none !important; }
   .btn-pill .btn-arrow, .btn-outline .arrow, .ara-card-read span, .journey-card-image img, .ara-card-image img { transform: none !important; transition: none !important; }
@@ -110,4 +111,5 @@ html.ara-motion-ready [data-ara-reveal='right']:not(.ara-revealed) { transform: 
 @media print {
   .ara-scroll-progress { display: none !important; }
   [data-ara-reveal] { opacity: 1 !important; transform: none !important; }
+  .home-hero-right img, .hero-orbit, .page-hero-image > img { transform: none !important; }
 }
