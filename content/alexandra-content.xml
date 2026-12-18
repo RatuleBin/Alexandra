@@ -727,15 +727,15 @@
     <h2 class="section-heading">Reiki Energy Healing Sessions</h2>
     <p class="healing-intro">Experience a deeply restorative healing session designed to bring balance, relaxation, and wellbeing to mind, body, and spirit.</p>
     <p class="body-text">Grounded in Reiki and shaped by more than three decades of experience with energy healing and spiritual practice, each session may include chakra balancing, crystal healing, craniosacral work, sound healing, and clairaudient angelic guidance.</p>
-    <figure class="healing-reiki-photo">
-      <img src="/wp-content/themes/alexandra/assets/images/healing-session-altar.jpg" alt="Alexandra Savithri Amba offering a Reiki healing session to a client in front of a devotional altar" width="710" height="1536" loading="lazy" decoding="async">
-    </figure>
-    <div class="session-length"><span>Session length</span><strong>Sessions are 60 minutes or 90 minutes.</strong></div>
-    <a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=Healing%20Session%20Request"><span>Request a Healing Session</span></a>
+    <div class="session-length"><span>Session length</span><strong>60 or 90 minutes</strong></div>
+    <a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=In-Person%20Reiki%20Session%20Request"><span>Request a Reiki Session</span></a>
   </div>
+  <figure class="healing-reiki-photo">
+    <img src="/wp-content/themes/alexandra/assets/images/healing-session-altar.jpg" alt="Alexandra Savithri Amba offering a Reiki healing session to a client in front of a devotional altar" width="710" height="1536" loading="lazy" decoding="async">
+  </figure>
   <div class="healing-testimonial">
     <div class="healing-testimonial-card">
-      <p class="healing-testimonial-label">Reiki Client:</p>
+      <p class="healing-testimonial-label">From a Reiki client</p>
       <div class="healing-testimonial-quote"><p>&ldquo;Alexandra&rsquo;s healing sessions connect us to our highest, brightest states of being where we are one with divinity.</p><p>Tranquility, bliss and renewed vitality permeate our beings during and following these healing sessions. The guidance provided is clear, precise and nurturing.</p><p>I recommend Alexandra, with confidence in her abilities and integrity.&rdquo;</p></div>
       <p class="healing-testimonial-author">&mdash; J. Wells, Counselor</p>
     </div>

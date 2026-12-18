@@ -417,7 +417,7 @@ function ara_content_title_aliases( $slug ) {
 }
 
 function ara_content_marker( $slug ) {
-	$markers = array( 'home' => 'home-hero', 'about' => 'about-hero', 'private-sessions' => 'healing-hero', 'gatherings' => 'gatherings-hero', 'reiki' => 'reiki-hero', 'vedic-healing' => 'vedic-hero', 'spiritual-mentorship' => 'mentorship-hero', 'pilgrimages-to-india' => 'pilgrimage-hero', 'spiritual-wealth-podcast' => 'podcast-hero', 'digital-offerings' => 'digital-hero', 'blog' => 'ara-blog', 'privacy-policy' => 'privacy-title', 'terms-conditions' => 'terms-title' );
+	$markers = array( 'home' => 'home-hero', 'about' => 'about-hero', 'private-sessions' => 'healing-hero', 'gatherings' => 'gatherings-hero', 'reiki' => 'reiki-hero', 'vedic-healing' => 'vedic-hero', 'spiritual-mentorship' => 'mentorship-hero', 'pilgrimages-to-india' => 'pilgrimage-hero', 'spiritual-wealth-podcast' => 'podcast-page-hero', 'digital-offerings' => 'digital-hero', 'blog' => 'ara-blog', 'privacy-policy' => 'privacy-title', 'terms-conditions' => 'terms-title' );
 	if ( isset( ara_content_posts()[ $slug ] ) ) {
 		return 'ara-article';
 	}
