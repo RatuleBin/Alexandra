@@ -178,8 +178,3 @@
 <section class="reiki-dedication" aria-label="Dedication">
   <p>The work of the American Reiki Academy is dedicated to the memory of Reiki Master Roxanne Vesey, CCH, whose wisdom and guidance continue to inspire my work.</p>
 </section>
-
-<section class="reiki-disclaimer" aria-labelledby="reiki-disclaimer-title">
-  <div class="reiki-disclaimer-heading"><h2 id="reiki-disclaimer-title">Reiki Disclaimer:</h2></div>
-  <div class="reiki-disclaimer-copy"><p>Reiki and Reiki treatments are not a substitute for medical or psychological diagnosis and treatment, and no medical claims are made regarding Reiki treatments. Reiki practitioners do not diagnose conditions, perform medical treatment, prescribe substances or interfere with the treatment of a licensed medical professional. Reiki is offered only as a complement to any other treatments. People with serious conditions should consult their doctor.</p></div>
-</section>
