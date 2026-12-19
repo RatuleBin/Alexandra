@@ -780,13 +780,16 @@ button { cursor: pointer; }
 .gatherings-hero .page-hero-image { flex-basis: 47%; width: 47%; }
 .gatherings-hero .page-hero-content { flex-basis: 53%; width: 53%; }
 .gatherings-hero .page-hero-image::after { opacity: .5; }
-.gatherings-quote { min-height: 520px; }
-.gatherings-practices, .gatherings-cta { background: #EEE8F8; }
-.gatherings-practices .two-col { gap: 80px; }
-.gatherings-practices .col.narrow { flex: 0 0 50%; max-width: 50%; }
-.gatherings-practices .practice-item { gap: 20px; padding: 20px 0; }
+.gatherings-cta { background: #EEE8F8; }
+.gatherings-practices { padding-block: clamp(44px, 5vw, 72px); background: #FDFBF7; }
+.gatherings-practice-content { max-width: 880px; margin-inline: auto; }
+.gatherings-practices .section-eyebrow { margin: 0 0 16px; }
+.gatherings-practices .practices-lead { margin: 16px 0; line-height: 1.25; }
+.gatherings-special .healing-photo-placeholder { width: 100%; aspect-ratio: 4 / 3; }
+.gatherings-practices .practice-item { padding: 14px 0; }
 .gatherings-practices .note-box { margin-top: 20px; }
-.gatherings-special .two-col { gap: 80px; }
+.gatherings-special .two-col { align-items: center; gap: clamp(32px, 5vw, 80px); }
+.gatherings-special .col { width: 100%; }
 .gatherings-cta .cta-card { min-height: 470px; padding: 38px 170px 38px 38px; }
 
 .healing-hero { position: relative; display: flex; align-items: stretch; min-height: 620px; overflow: hidden; background: #EEE8F8; }
@@ -853,7 +856,6 @@ button { cursor: pointer; }
   .about-studies-closing { margin-top: 40px; }
   .closing-quote { min-height: 430px; }
   .closing-quote h2 { font-size: 52px; }
-  .gatherings-quote { min-height: 460px; }
   .gatherings-cta .cta-card { min-height: 0; padding: 38px; }
   .healing-hero { min-height: 0; flex-direction: column; }
   .healing-hero-content { flex: none; width: 100%; padding: 85px 40px 70px; }
@@ -878,7 +880,6 @@ button { cursor: pointer; }
   .about-studies-closing { margin-top: 32px; }
   .closing-quote h2 { font-size: 45px; word-spacing: .1em; }
   .gatherings-hero .page-hero-image { min-height: 480px; }
-  .gatherings-practices .col.narrow { flex: none; max-width: 100%; }
   .gatherings-practices .practice-name { font-size: 22px; line-height: 32px; }
   .gatherings-practices .note-box { padding: 27px; }
   .gatherings-cta .cta-card { padding: 28px; }
@@ -1555,7 +1556,6 @@ button { cursor: pointer; }
 .post-list-item--compact h2 { font-size: 24px; }
 
 /* Gatherings page accents. */
-.gathering-theme-note { max-width: 420px; margin: 0; color: #696852; font-size: 14px; font-weight: 600; letter-spacing: 2px; line-height: 1.6; }
 .practices-lead { margin: 0 0 24px; color: #493B53; font-family: 'Newsreader', serif; font-size: 24px; font-weight: 400; line-height: 51px; }
 .col--raised { padding-top: 52px; }
 
