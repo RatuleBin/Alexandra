@@ -183,7 +183,7 @@
 <content:encoded><![CDATA[<section class="digital-hero" aria-labelledby="digital-title">
   <div class="digital-content">
     <p class="digital-badge">Coming Soon</p>
-    <h1 id="digital-title">Digital Offerings</h1>
+    <h1 id="digital-title">Digital <em>Offerings</em></h1>
     <p class="digital-description">A collection of guided meditations, mantra practices, spiritual teachings, and other resources to support your healing and spiritual journey.</p>
     <hr>
     <p class="digital-note">New offerings will be added here as they become available.</p>
@@ -592,7 +592,7 @@
   <img src="/wp-content/themes/alexandra/assets/images/image-3-scaled.png" alt="Alexandra in India, standing in front of the Taj Mahal" fetchpriority="high" width="1600" height="1217">
   <div class="pilgrimage-hero-content">
     <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">Guided Journeys Since 1999</span></div>
-    <h1 id="pilgrimage-title">Pilgrimages to India</h1>
+    <h1 id="pilgrimage-title">Pilgrimages to <em>India</em></h1>
     <p class="pilgrimage-subheading">Discover India. <em>Discover Yourself.</em></p>
     <p class="pilgrimage-welcome">Come experience India&rsquo;s sacred places in a small, thoughtfully guided group.</p>
     <p class="pilgrimage-hero-quote"><em>&ldquo;For centuries, India has been the symbol of the inner journey.&rdquo;</em></p>
@@ -705,8 +705,8 @@
 <wp:ping_status>closed</wp:ping_status>
 <content:encoded><![CDATA[<section class="healing-hero">
   <div class="healing-hero-content">
-    <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">A RETURN TO WHOLENESS</span></div>
-    <h1 class="page-hero-title">Private Sessions</h1>
+    <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">Individualized Healing &amp; Spiritual Support</span></div>
+    <h1 class="page-hero-title">Private <em>Sessions</em></h1>
     <p>Since 1990, I have been offering private healing sessions to individuals seeking physical, emotional and spiritual wellbeing. Drawing upon more than three decades of experience in energy healing and spiritual practice, I offer individualized sessions that honor each person&rsquo;s unique needs and journey.</p>
     <p>Healing means a return to wholeness. Receiving a healing session can help you reconnect with yourself, release what may be holding you back, and find greater peace and clarity in your life.</p>
     <div class="healing-hero-cta">
@@ -730,7 +730,7 @@
     <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">In person</span></div>
     <h2 class="section-heading">Reiki Energy Healing Sessions</h2>
     <p class="healing-intro">Experience a deeply restorative healing session designed to bring balance, relaxation, and wellbeing to mind, body, and spirit.</p>
-    <p class="body-text">Grounded in Reiki and shaped by more than three decades of experience with energy healing and spiritual practice, each session may include chakra balancing, crystal healing, craniosacral work, sound healing, and clairaudient angelic guidance.</p>
+    <p class="body-text">Grounded in Reiki, each session may include chakra balancing, crystal healing, craniosacral work, sound healing, and clairaudient angelic guidance.</p>
     <div class="session-length"><span>Session length</span><strong>60 or 90 minutes</strong></div>
     <a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=In-Person%20Reiki%20Session%20Request"><span>Request a Reiki Session</span></a>
   </div>
