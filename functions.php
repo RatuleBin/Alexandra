@@ -599,6 +599,12 @@ function ara_render_nav() {
 	echo '</nav>';
 }
 
+// The primary menu is rendered twice; keep its mobile item IDs distinct.
+function ara_mobile_menu_item_id( $id, $item, $args ) {
+	return $id && 'mobile-nav-inner' === ( $args->menu_class ?? '' ) ? 'mobile-' . $id : $id;
+}
+add_filter( 'nav_menu_item_id', 'ara_mobile_menu_item_id', 10, 3 );
+
 function ara_render_mobile_nav() {
 	if ( has_nav_menu( 'primary' ) ) {
 		wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => 'mobile-nav-inner', 'depth' => 2, 'fallback_cb' => false ) );

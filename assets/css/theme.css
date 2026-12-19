@@ -1352,6 +1352,7 @@ button { cursor: pointer; }
 .ara-card-featured .ara-card-body { justify-content: center; padding: 48px 48px 44px; }
 .ara-card-featured h3 { font-size: 24px; letter-spacing: -.9px; }
 .ara-card-featured p { max-width: 520px; font-size: var(--body-size); line-height: var(--body-line); }
+.ara-card-flag[hidden] { display: none; }
 .ara-card-flag { display: inline-flex; align-items: center; margin: 0 0 16px; padding: 6px 12px; border-radius: 999px; background: #EEE8F8; color: #85609E; font: 600 10px/1.2 'DM Sans', sans-serif; letter-spacing: 2px; text-transform: uppercase; }
 
 /* Related reading on article pages */
