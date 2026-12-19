@@ -5,7 +5,7 @@
   <img src="<?php echo esc_url( get_template_directory_uri() ); ?>/assets/images/image-3-scaled.png" alt="Alexandra in India, standing in front of the Taj Mahal" fetchpriority="high" width="1600" height="1217">
   <div class="pilgrimage-hero-content">
     <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">Guided Journeys Since 1999</span></div>
-    <h1 id="pilgrimage-title">Pilgrimages to India</h1>
+    <h1 id="pilgrimage-title">Pilgrimages to <em>India</em></h1>
     <p class="pilgrimage-subheading">Discover India. <em>Discover Yourself.</em></p>
     <p class="pilgrimage-welcome">Come experience India&rsquo;s sacred places in a small, thoughtfully guided group.</p>
     <p class="pilgrimage-hero-quote"><em>&ldquo;For centuries, India has been the symbol of the inner journey.&rdquo;</em></p>

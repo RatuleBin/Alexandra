@@ -5,8 +5,8 @@
 ?>
 <section class="healing-hero">
   <div class="healing-hero-content">
-    <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">A RETURN TO WHOLENESS</span></div>
-    <h1 class="page-hero-title">Private Sessions</h1>
+    <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">Individualized Healing &amp; Spiritual Support</span></div>
+    <h1 class="page-hero-title">Private <em>Sessions</em></h1>
     <p>Since 1990, I have been offering private healing sessions to individuals seeking physical, emotional and spiritual wellbeing. Drawing upon more than three decades of experience in energy healing and spiritual practice, I offer individualized sessions that honor each person&rsquo;s unique needs and journey.</p>
     <p>Healing means a return to wholeness. Receiving a healing session can help you reconnect with yourself, release what may be holding you back, and find greater peace and clarity in your life.</p>
     <div class="healing-hero-cta">
@@ -30,7 +30,7 @@
     <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">In person</span></div>
     <h2 class="section-heading">Reiki Energy Healing Sessions</h2>
     <p class="healing-intro">Experience a deeply restorative healing session designed to bring balance, relaxation, and wellbeing to mind, body, and spirit.</p>
-    <p class="body-text">Grounded in Reiki and shaped by more than three decades of experience with energy healing and spiritual practice, each session may include chakra balancing, crystal healing, craniosacral work, sound healing, and clairaudient angelic guidance.</p>
+    <p class="body-text">Grounded in Reiki, each session may include chakra balancing, crystal healing, craniosacral work, sound healing, and clairaudient angelic guidance.</p>
     <div class="session-length"><span>Session length</span><strong>60 or 90 minutes</strong></div>
     <a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=In-Person%20Reiki%20Session%20Request"><span>Request a Reiki Session</span></a>
   </div>
