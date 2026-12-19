@@ -78,7 +78,10 @@ $ara_blog_has_featured = ( ! $ara_blog_filter && ! $ara_blog_archive && $ara_blo
         }
         if ( $ara_blog_has_featured && 0 === $ara_blog_index ) {
           $ara_blog_html = preg_replace( '/class="ara-card([^"]*)"/', 'class="ara-card$1 ara-card-featured"', $ara_blog_html, 1 );
-          $ara_blog_html = str_replace( '<div class="ara-card-body">', '<div class="ara-card-body"><span class="ara-card-flag">Featured</span>', $ara_blog_html );
+        }
+        if ( ! $ara_blog_archive && 0 === $ara_blog_index ) {
+          $flag = '<span class="ara-card-flag"' . ( $ara_blog_has_featured ? '' : ' hidden' ) . '>Featured</span>';
+          $ara_blog_html = str_replace( '<div class="ara-card-body">', '<div class="ara-card-body">' . $flag, $ara_blog_html );
         }
         echo $ara_blog_html;
       endforeach;

@@ -123,12 +123,13 @@
     document.querySelectorAll('.newsletter-form').forEach(function (form) {
       form.addEventListener('submit', function (event) {
         if (!window.fetch || !window.FormData) return;
-        event.preventDefault();
         var button = form.querySelector('button[type="submit"]');
         var input = form.querySelector('input[type="email"]');
         var status = form.nextElementSibling;
         if (!status || !status.matches('.newsletter-status')) status = document.getElementById('newsletter-status');
-        if (!button || !input || !status || button.disabled) return;
+        if (!button || !input || !status) return;
+        event.preventDefault();
+        if (button.disabled) return;
         if (typeof form.reportValidity === 'function' && !form.reportValidity()) return;
 
         var label = button.textContent;
@@ -181,11 +182,19 @@
       var params = new URLSearchParams(window.location.search);
       var category = params.get('ara_blog_category');
       var tag = params.get('ara_blog_tag');
-      if (category && Array.prototype.some.call(links, function (link) { return link.getAttribute('data-filter') === category; })) return { type: 'category', slug: category };
+      if (category && category !== 'all' && Array.prototype.some.call(links, function (link) { return link.getAttribute('data-filter') === category; })) return { type: 'category', slug: category };
       if (tag && (knownTags.indexOf(tag) !== -1 || tag === 'demo' || Array.prototype.some.call(cards, function (card) { return card.getAttribute('data-tag') === tag; }))) return { type: 'tag', slug: tag };
       return { type: '', slug: '' };
     }
+    var grid = root.querySelector('.blog-grid');
+    var flag = grid && grid.querySelector('.ara-card-flag');
     function apply(state) {
+      // Match the server layout on filter changes and browser history navigation.
+      if (!archive && flag) {
+        grid.classList.toggle('has-featured', !state.slug);
+        flag.closest('.ara-card').classList.toggle('ara-card-featured', !state.slug);
+        flag.hidden = !!state.slug;
+      }
       var visible = 0;
       links.forEach(function (link) {
         var slug = link.getAttribute('data-filter');
