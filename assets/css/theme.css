@@ -428,6 +428,7 @@ button { cursor: pointer; }
   margin: 0;
 }
 .page-hero-title em { font-style: italic; color: #85609E; }
+.healing-hero h1 em, #pilgrimage-title em, #digital-title em { font-style: italic; }
 .page-hero-lead {
   font-family: 'Newsreader', serif;
   font-size: var(--body-size);
