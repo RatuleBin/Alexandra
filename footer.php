@@ -42,6 +42,8 @@
   </nav>
   </div>
 
+  <p class="footer-disclaimer"><strong>Disclaimer:</strong> All healing services, spiritual teachings, classes, and practices offered through this website are intended to support personal and spiritual well-being. They are not a substitute for medical or psychological diagnosis, treatment, or professional care. No medical claims are made, and no specific outcomes are guaranteed. Please consult a qualified healthcare professional regarding any medical or psychological concerns.</p>
+
   <div class="footer-copyright"><p class="footer-copy">&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> Alexandra Savithri Amba, M.A. All rights reserved.</p></div>
 </footer>
 <button type="button" class="back-to-top" aria-label="<?php esc_attr_e( 'Back to top', 'alexandra' ); ?>" hidden>
