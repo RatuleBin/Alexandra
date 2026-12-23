@@ -15,7 +15,7 @@
     { selector: '.about-teaser-left, .vedic-what-media, .vedic-what-figure, .reiki-about-heading', direction: 'left' },
     { selector: '.reiki-about-copy, .pilgrimage-story-copy', direction: 'right' },
     { selector: '.about-teaser-right, .about-today-copy, .podcast-right, .vedic-why-image, .vedic-split-content, .vedic-what-copy' },
-    { selector: '.podcast-left, .healing-info, .healing-testimonial-card, .gatherings-practice-content, .gatherings-special .col, .reiki-level, .reiki-options > .section-heading, .reiki-testimonials > .section-heading, .reiki-dedication, .vedic-training-intro, .mentorship-invitation-grid > *, .mentorship-rebirth-grid > *, .mentorship-rebirth-note, .mentorship-why > *, .mentorship-works > *, .pilgrimage-quotes-grid > *, .content-section > .two-col, .content-section > .practice-item, .legal-inner > section, .podcast-listen-links' },
+    { selector: '.podcast-left, .healing-info, .healing-testimonial-card, .gatherings-practice-content, .reiki-level, .reiki-options > .section-heading, .reiki-testimonials > .section-heading, .reiki-dedication, .vedic-training-intro, .mentorship-invitation-grid > *, .mentorship-rebirth-grid > *, .mentorship-rebirth-note, .mentorship-why > *, .mentorship-works > *, .pilgrimage-quotes-grid > *, .content-section > .two-col, .content-section > .practice-item, .legal-inner > section, .podcast-listen-links' },
     { selector: '.about-early-feature, .about-studies-feature', direction: 'left' },
     { selector: '.about-early-copy, .about-studies-copy', direction: 'right' },
     { selector: '.about-story-photo, .podcast-page-art', stagger: 90 }

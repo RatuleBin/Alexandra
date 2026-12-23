@@ -297,8 +297,10 @@
 
   <section class="content-section gatherings-practices">
     <div class="gatherings-practice-content">
-        <h2 class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">What to Expect</span></h2>
-        <p class="body-text">Each gathering offers a unique experience, often centered around a particular spiritual theme, intention, or occasion.</p>
+        <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">What to Expect</span></div>
+        <h2 class="section-heading">About Our <em>Gatherings</em></h2>
+        <p class="body-text">Drawing on my experience in Reiki, energy work, and the Vedic spiritual traditions of India, these gatherings offer an opportunity to release stagnant energy, deepen your spiritual awareness, and invite meaningful shifts in your life.</p>
+        <p class="body-text">Throughout the year, special gatherings may be inspired by full moons, solstices, traditional Vedic celebrations, and other spiritual occasions, with themes such as new beginnings, prosperity, creativity, healing, and gratitude.</p>
         <p class="practices-lead">Practices may include:</p>
         <ul class="practice-list">
           <li class="practice-item">
@@ -322,35 +324,25 @@
           <li class="practice-item">
             <div class="practice-body">
               <h3 class="practice-name">Sacred Sound Meditation</h3>
-              <p class="practice-desc">Our signature sacred sound meditation experience featuring the sounds and vibrations of the tambura, Indian bells, crystal singing bowls, and chimes.</p>
+              <p class="practice-desc">An immersive meditation experience featuring the sounds and vibrations of the tambura, Indian bells, crystal singing bowls, and chimes.</p>
             </div>
           </li>
           <li class="practice-item">
             <div class="practice-body">
               <h3 class="practice-name">Reiki and Energy Work</h3>
+              <p class="practice-desc">Gentle energy work to help release energetic blockages, restore balance, and promote inner harmony.</p>
+            </div>
+          </li>
+          <li class="practice-item">
+            <div class="practice-body">
+              <h3 class="practice-name">Vedic Rituals</h3>
+              <p class="practice-desc">Traditional sacred practices from India to honor spiritual intentions, shift energy, and deepen our connection with the Divine.</p>
             </div>
           </li>
         </ul>
         <div class="note-box">
           <p>No previous experience with meditation or chanting is necessary. All practices are introduced in a welcoming and accessible manner.</p>
         </div>
-    </div>
-  </section>
-
-  <section class="content-section lavender gatherings-special">
-    <div class="two-col">
-      <div class="col">
-        <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">Special Gatherings &amp; Celebrations</span></div>
-        <h2 class="section-heading">The Power of Gathering Together</h2>
-        <p class="body-text">Throughout the year, special gatherings may be inspired by the full moon, solstices, traditional Vedic celebrations, and other spiritual occasions, with themes such as new beginnings, prosperity, creativity, healing, and gratitude.</p>
-        <p class="body-text">There is great value in coming together as a community, chanting mantras, sharing spiritual practices, and experiencing the peace and power generated through the collective energy of the group.</p>
-      </div>
-      <div class="col" aria-hidden="true">
-        <div class="healing-photo-placeholder">
-          <span class="healing-photo-placeholder-mark"></span>
-          <span class="healing-photo-placeholder-label">Photo to come</span>
-        </div>
-      </div>
     </div>
   </section>
 
