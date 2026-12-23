@@ -91,14 +91,16 @@ function ara_purge_page_caches() {
 	}
 
 	// LiteSpeed Cache (current and legacy API class names).
-	if ( class_exists( 'LiteSpeed_Cache_API' ) ) {
+	if ( has_action( 'litespeed_purge_all' ) ) {
+		do_action( 'litespeed_purge_all' );
+	} elseif ( is_callable( array( 'LiteSpeed_Cache_API', 'purge_all' ) ) ) {
 		LiteSpeed_Cache_API::purge_all();
-	} elseif ( class_exists( 'LiteSpeed_Cache' ) ) {
+	} elseif ( is_callable( array( 'LiteSpeed_Cache', 'purge_all' ) ) ) {
 		LiteSpeed_Cache::purge_all();
 	}
 
 	// Cache Enabler.
-	if ( class_exists( 'Cache_Enabler' ) ) {
+	if ( is_callable( array( 'Cache_Enabler', 'clear_complete_cache' ) ) ) {
 		Cache_Enabler::clear_complete_cache();
 	}
 
@@ -199,7 +201,7 @@ function ara_cache_purge_on_customize() {
 		ara_purge_page_caches();
 	}
 }
-add_action( 'customize_save', 'ara_cache_purge_on_customize' );
+add_action( 'customize_save_after', 'ara_cache_purge_on_customize' );
 
 /**
  * Schedule the nightly cache clean-up (idempotent).
@@ -317,3 +319,32 @@ function ara_cache_handle_clear() {
 	exit;
 }
 add_action( 'admin_post_ara_clear_cache', 'ara_cache_handle_clear' );
+
+/** Detect direct deployments that bypass WordPress upgrader hooks. */
+function ara_check_theme_deployment() {
+	if ( ! ara_auto_purge_enabled() || get_transient( 'ara_deploy_checked' ) ) {
+		return;
+	}
+	$dir   = get_template_directory();
+	$files = array_merge(
+		ara_cache_asset_files(),
+		array( $dir . '/style.css' ),
+		glob( $dir . '/*.php' ) ?: array(),
+		glob( $dir . '/inc/*.php' ) ?: array(),
+		glob( $dir . '/template-parts/*.php' ) ?: array()
+	);
+	$parts = array();
+	foreach ( $files as $file ) {
+		if ( ! is_readable( $file ) ) {
+			return; // Retry after an incomplete upload.
+		}
+		$parts[ basename( dirname( $file ) ) . '/' . basename( $file ) ] = hash_file( 'sha256', $file );
+	}
+	$fingerprint = hash( 'sha256', wp_json_encode( $parts ) );
+	if ( get_option( 'ara_deploy_fingerprint' ) !== $fingerprint ) {
+		ara_purge_page_caches();
+		update_option( 'ara_deploy_fingerprint', $fingerprint, false );
+	}
+	set_transient( 'ara_deploy_checked', 1, 5 * MINUTE_IN_SECONDS );
+}
+add_action( 'wp_loaded', 'ara_check_theme_deployment', 20 );
