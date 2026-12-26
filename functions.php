@@ -576,6 +576,7 @@ function ara_render_nav() {
 	}
 
 	$current = ara_current_slug();
+	$dropdown = 0;
 	foreach ( ara_nav_items() as $item ) {
 		list( $label, $slug ) = $item;
 		if ( isset( $item[2] ) ) {
@@ -583,9 +584,11 @@ function ara_render_nav() {
 			foreach ( $item[2] as $sub ) {
 				$active = $active || ara_nav_active( $sub[1], $current );
 			}
+			$dropdown++;
+			$dropdown_id = 'explore-menu' . ( $dropdown > 1 ? '-' . $dropdown : '' );
 			echo '<div class="nav-item has-dropdown">';
-			echo '<button type="button" class="nav-link' . ( $active ? ' active' : '' ) . '" aria-expanded="false" aria-controls="explore-menu">' . esc_html( $label ) . '<span class="nav-caret" aria-hidden="true"><svg viewBox="0 0 10 6" xmlns="http://www.w3.org/2000/svg"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
-			echo '<div class="dropdown-menu" id="explore-menu" hidden>';
+			echo '<button type="button" class="nav-link' . ( $active ? ' active' : '' ) . '" aria-expanded="false" aria-controls="' . esc_attr( $dropdown_id ) . '">' . esc_html( $label ) . '<span class="nav-caret" aria-hidden="true"><svg viewBox="0 0 10 6" xmlns="http://www.w3.org/2000/svg"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
+			echo '<div class="dropdown-menu" id="' . esc_attr( $dropdown_id ) . '" hidden>';
 			foreach ( $item[2] as $sub ) {
 				$active = ara_nav_active( $sub[1], $current );
 				echo '<a class="dropdown-item' . ( $active ? ' active' : '' ) . '" href="' . esc_url( ara_content_url( $sub[1] ) ) . '"' . ( $active ? ' aria-current="page"' : '' ) . '>' . esc_html( $sub[0] ) . '</a>';
@@ -1411,7 +1414,9 @@ function alexandra_scripts() {
 	wp_enqueue_style( 'alexandra-motion', get_template_directory_uri() . '/assets/css/motion.css', array( 'alexandra-theme' ), $asset_version );
 	wp_enqueue_script( 'alexandra-nav', get_template_directory_uri() . '/assets/js/nav.js', array(), $asset_version, true );
 	wp_enqueue_script( 'alexandra-legal', get_template_directory_uri() . '/assets/js/legal.js', array(), $asset_version, true );
-	wp_enqueue_script( 'alexandra-motion', get_template_directory_uri() . '/assets/js/motion.js', array( 'alexandra-nav' ), $asset_version, true );
+	// Distinct handle: 'alexandra-motion' already names the motion stylesheet, and
+	// shared handles across the style/script registries confuse concatenation plugins.
+	wp_enqueue_script( 'alexandra-motion-js', get_template_directory_uri() . '/assets/js/motion.js', array( 'alexandra-nav' ), $asset_version, true );
 	if ( is_singular( 'post' ) && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
