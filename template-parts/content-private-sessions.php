@@ -8,16 +8,10 @@
     <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="eyebrow-text">Individualized Healing &amp; Spiritual Support</span></div>
     <h1 class="page-hero-title">Private <em>Sessions</em></h1>
     <p>Since 1990, I have been offering private healing sessions to individuals seeking physical, emotional and spiritual wellbeing. Drawing upon more than three decades of experience in energy healing and spiritual practice, I offer individualized sessions that honor each person&rsquo;s unique needs and journey.</p>
-    <p>Healing means a return to wholeness. Receiving a healing session can help you reconnect with yourself, release what may be holding you back, and find greater peace and clarity in your life.</p>
-    <div class="healing-hero-cta">
-      <a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=Healing%20Session%20Request"><span>Request a Healing Session</span></a>
-    </div>
+    <p class="healing-hero-statement">Healing means a return to wholeness.</p>
+    <p>Receiving a healing session can help you reconnect with yourself, release what may be holding you back, and find greater peace and clarity in your life.</p>
   </div>
-  <div class="healing-hero-gallery" role="group" aria-label="Additional private session photographs">
-    <div class="healing-photo-placeholder" role="img" aria-label="Photo placeholder for private sessions">
-      <span class="healing-photo-placeholder-mark" aria-hidden="true"></span>
-      <span class="healing-photo-placeholder-label" aria-hidden="true">Photo to come</span>
-    </div>
+  <div class="healing-hero-gallery" role="group" aria-label="Private session photograph">
     <div class="healing-photo-placeholder" role="img" aria-label="Photo placeholder for private sessions">
       <span class="healing-photo-placeholder-mark" aria-hidden="true"></span>
       <span class="healing-photo-placeholder-label" aria-hidden="true">Photo to come</span>
@@ -28,11 +22,11 @@
 <section class="healing-section healing-reiki">
   <div class="healing-info">
     <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">In person</span></div>
-    <h2 class="section-heading">Reiki Energy Healing Sessions</h2>
-    <p class="healing-intro">Experience a deeply restorative healing session designed to bring balance, relaxation, and wellbeing to mind, body, and spirit.</p>
-    <p class="body-text">Grounded in Reiki, each session may include chakra balancing, crystal healing, craniosacral work, sound healing, and clairaudient angelic guidance.</p>
-    <div class="session-length"><span>Session length</span><strong>60 or 90 minutes</strong></div>
-    <a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=In-Person%20Reiki%20Session%20Request"><span>Request a Reiki Session</span></a>
+    <h2 class="section-heading">Reiki <em>Energy Healing</em></h2>
+    <p class="healing-intro">Experience a healing session grounded in Reiki, drawing upon my experience in other forms of energy healing and spiritual practice.</p>
+    <p class="body-text">Depending on your needs, each session may include chakra balancing, crystal healing, craniosacral work, sound healing, and clairaudient angelic guidance. The intention is to release stagnant energy, restore balance, and support your physical, emotional, and spiritual wellbeing.</p>
+    <div class="session-length"><span>Session length</span><strong>60 minutes</strong></div>
+    <a class="btn-pill" href="mailto:hello@reikiacademy.org?subject=Reiki%20Energy%20Healing%20Request"><span>Request Reiki Energy Healing</span></a>
   </div>
   <figure class="healing-reiki-photo">
     <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/healing-session-altar.jpg' ); ?>" alt="Alexandra Savithri Amba offering a Reiki healing session to a client in front of a devotional altar" width="710" height="1536" loading="lazy" decoding="async">
@@ -49,7 +43,7 @@
 <section class="healing-section healing-soul">
   <div class="healing-info">
     <div class="section-eyebrow"><span class="line" aria-hidden="true"></span><span class="text">Via Zoom</span></div>
-    <h2 class="section-heading">Soul Pattern Clearing Sessions</h2>
+    <h2 class="section-heading">Soul <em>Pattern Clearing</em></h2>
     <p class="healing-intro">Soul Pattern Clearing offers a fascinating journey of discovery, uncovering hidden patterns and connections that may reveal why you feel stuck in a particular area of your life.</p>
     <p class="body-text">Using a guided process of inquiry, I help you trace a present difficulty to its root cause. The process may lead to earlier experiences in your present life or even a past life. As underlying patterns are brought into awareness and released, changes can begin to occur in areas such as love, money, work, relationships, or other deeply held desires.</p>
     <div class="session-length"><span>Session length</span><strong>Sessions are 60&ndash;75 minutes.</strong></div>
