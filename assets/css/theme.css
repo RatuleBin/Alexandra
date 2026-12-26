@@ -319,6 +319,7 @@ button { cursor: pointer; }
   .podcast-left, .podcast-right { flex: none; width: 100%; }
   .podcast-left { min-height: 580px; }
   .podcast-right { padding: 85px 40px; }
+  .sanskrit-banner { padding: 60px 40px; }
   .sanskrit-banner .sanskrit { font-size: 32px; }
   .stay-connected { grid-template-columns: 1fr; gap: 45px; padding: 100px 40px; }
 }
